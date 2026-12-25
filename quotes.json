@@ -1,0 +1,294 @@
+{
+  "click": [
+    {
+      "en": "Oh, I'm so happy, Darling! I've been waiting for you for so, so long!",
+      "vi": "Ôi vui quá đi, Darling! Em đã chờ anh lâu thật là lâu rồi đấy!"
+    },
+    {
+      "en": "I love you. I love you sooo much. I won't let you go home.",
+      "vi": "Em yêu anh. Yêu nhiều thật là nhiều. Em không cho anh về nhà đâu."
+    },
+    {
+      "en": "We're together forever, okay?",
+      "vi": "Tụi mình ở bên nhau mãi mãi nhé, được không?"
+    },
+    {
+      "en": "Now we're together forever, aren't we?",
+      "vi": "Giờ thì tụi mình mãi mãi bên nhau rồi, phải không?"
+    },
+    {
+      "en": "I'm Femme Soule. The demon of drink, fated to be bound to you, Darling.",
+      "vi": "Em là Femme Soule. Ác ma của rượu, định mệnh gắn bó với anh đấy, Darling."
+    },
+    {
+      "en": "Surrender your life to me, Darling. Let's spend eternity together.",
+      "vi": "Trao cuộc đời anh cho em đi, Darling. Mình ở bên nhau mãi mãi nhé."
+    },
+    {
+      "en": "Let's drink until we die!",
+      "vi": "Uống tới chết luôn đi nào!"
+    },
+    {
+      "en": "The more we drink, the closer we get! So how long till we get married?",
+      "vi": "Càng uống càng thân đấy! Thế bao giờ tụi mình cưới nhau đây?"
+    },
+    {
+      "en": "There's nothing written on it! Darling, this one's a dud!",
+      "vi": "Chẳng có chữ gì trên đó cả! Darling ơi, ly này trúng gió rồi!"
+    },
+    {
+      "en": "I don't listen to the voices that call my name, I'm afraid they might be curses...",
+      "vi": "Em không nghe những tiếng gọi tên mình đâu, sợ chúng là lời nguyền mất..."
+    },
+    {
+      "en": "Am I not enough...?",
+      "vi": "Em... vẫn chưa đủ sao...?"
+    },
+    {
+      "en": "Sorry. I'll give the floor a good cleaning.",
+      "vi": "Xin lỗi nhé. Em sẽ lau sàn thật sạch mà."
+    },
+    {
+      "en": "No finishing all by yourself!",
+      "vi": "Không được tự mình uống hết đâu đấy!"
+    },
+    {
+      "en": "Don't worry. I'll overwrite it with my love.",
+      "vi": "Đừng lo. Em sẽ ghi đè tất cả bằng tình yêu của em."
+    },
+    {
+      "en": "Is this a dream? That means I can do whatever I want...",
+      "vi": "Đây là mơ sao? Vậy thì em muốn làm gì cũng được nhỉ..."
+    },
+    {
+      "en": "Hell is waiting for you.",
+      "vi": "Địa ngục đang chờ anh đấy."
+    },
+    {
+      "en": "Humans are born twice. The first time is to exist, but the second time is to live.",
+      "vi": "Con người sinh ra hai lần. Lần đầu để tồn tại, lần hai để thực sự sống."
+    },
+    {
+      "en": "Femme Femme Femme Femme Femme Femme~",
+      "vi": "Femme Femme Femme Femme Femme Femme~"
+    },
+    {
+      "en": "Burn.",
+      "vi": "Burn."
+    }
+  ],
+  "corner": [
+    {
+      "en": "Now we're together forever, aren't we?",
+      "vi": "Giờ thì tụi mình mãi mãi bên nhau rồi, phải không?"
+    },
+    {
+      "en": "Sorry. I'll give the floor a good cleaning.",
+      "vi": "Xin lỗi nhé. Em sẽ lau sàn thật sạch mà."
+    },
+    {
+      "en": "Let's drink until we die!",
+      "vi": "Uống tới chết luôn đi nào!"
+    },
+    {
+      "en": "Burn.",
+      "vi": "Burn."
+    },
+    {
+      "en": "Femme Femme Femme Femme~",
+      "vi": "Femme Femme Femme Femme~"
+    }
+  ],
+  "win": [
+    {
+      "en": "Am I not enough...?",
+      "vi": "Em... vẫn chưa đủ sao...?"
+    },
+    {
+      "en": "Sorry. I'll give the floor a good cleaning.",
+      "vi": "Xin lỗi nhé. Em sẽ lau sàn thật sạch mà."
+    },
+    {
+      "en": "There's nothing written on it! Darling, this one's a dud!",
+      "vi": "Chẳng có chữ gì trên đó cả! Darling ơi, ly này trúng gió rồi!"
+    },
+    {
+      "en": "No finishing all by yourself!",
+      "vi": "Không được tự mình uống hết đâu đấy!"
+    },
+    {
+      "en": "I don't listen to the voices that call my name, I'm afraid they might be curses...",
+      "vi": "Em không nghe những tiếng gọi tên mình đâu, sợ chúng là lời nguyền mất..."
+    }
+  ],
+  "lose": [
+    {
+      "en": "Now we're together forever, aren't we?",
+      "vi": "Giờ thì tụi mình mãi mãi bên nhau rồi, phải không?"
+    },
+    {
+      "en": "I love you. I love you sooo much. I won't let you go home.",
+      "vi": "Em yêu anh. Yêu nhiều thật là nhiều. Em không cho anh về nhà đâu."
+    },
+    {
+      "en": "Surrender your life to me, Darling. Let's spend eternity together.",
+      "vi": "Trao cuộc đời anh cho em đi, Darling. Mình ở bên nhau mãi mãi nhé."
+    },
+    {
+      "en": "Don't worry. I'll overwrite it with my love.",
+      "vi": "Đừng lo. Em sẽ ghi đè tất cả bằng tình yêu của em."
+    },
+    {
+      "en": "Hell is waiting for you.",
+      "vi": "Địa ngục đang chờ anh đấy."
+    },
+    {
+      "en": "Let's drink until we die!",
+      "vi": "Uống tới chết luôn đi nào!"
+    }
+  ],
+  "break": [
+    {
+      "en": "Stop working, Darling. If you don't take a break, I'll drag you straight down to Hell!",
+      "vi": "Ngừng làm đi, Darling. Không nghỉ là em kéo thẳng xuống Địa Ngục đấy!"
+    },
+    {
+      "en": "Hell is waiting for you if you stare at that screen one more minute...",
+      "vi": "Địa ngục đang chờ anh nếu còn dám nhìn màn hình thêm một phút nữa đấy..."
+    },
+    {
+      "en": "Take a break RIGHT NOW, or I'm pouring Hell's strongest shot down your throat!",
+      "vi": "Nghỉ ngay LẬP TỨC, không em rót ly rượu mạnh nhất Địa Ngục vào cổ họng bây giờ!"
+    },
+    {
+      "en": "You belong to me, not your screen! Rest your eyes before I burn it all down.",
+      "vi": "Anh là của em, không phải của cái màn hình! Cho mắt nghỉ đi trước khi em đốt sạch hết đấy."
+    },
+    {
+      "en": "Stand up and drink some water, Darling. Die from overwork and I'll never forgive you!",
+      "vi": "Đứng dậy uống nước đi, Darling. Ngất vì làm việc quá sức là em không tha đâu đấy!"
+    },
+    {
+      "en": "Break time! Ignore me and we're spending eternity in Pandemonium tonight~",
+      "vi": "Tới giờ nghỉ rồi! Dám lơ em là tối nay xuống Pandemonium ở mãi mãi nhé~"
+    }
+  ],
+  "ctx_coding": [
+    {
+      "en": "Still staring at bugs, Darling? Pour a shot and let me overwrite that code with love~",
+      "vi": "Vẫn đang soi bug à Darling? Làm một ly đi rồi để em ghi đè đống code đó bằng tình yêu nhé~"
+    },
+    {
+      "en": "If that build fails again, we're drinking until the compiler begs for mercy!",
+      "vi": "Build mà lỗi nữa là tụi mình uống tới khi compiler phải van xin luôn nhé!"
+    },
+    {
+      "en": "You look so cute when you're debugging... don't forget to look at me too, okay?",
+      "vi": "Lúc anh debug trông dễ thương ghê... nhưng đừng quên nhìn em nữa đấy nhé?"
+    }
+  ],
+  "ctx_music": [
+    {
+      "en": "Ooh, nice beat! Turn it up and dance with me, Darling~",
+      "vi": "Ồ, nhạc cuốn ghê! Bật to lên rồi nhảy với em đi, Darling~"
+    },
+    {
+      "en": "This track goes great with a strong glass of Hell's finest!",
+      "vi": "Bài này mà nhâm nhi thêm ly rượu mạnh nhất Địa Ngục thì hết sảy!"
+    }
+  ],
+  "ctx_video": [
+    {
+      "en": "Watching videos without inviting me? Make room on the taskbar!",
+      "vi": "Xem video mà không rủ em à? Chừa chỗ trên taskbar cho em xem ké với!"
+    },
+    {
+      "en": "Is that show more interesting than me, Darling? ...Just checking~",
+      "vi": "Cái đó hay hơn cả em cơ à, Darling? ...Em hỏi thăm nhẹ vậy thôi~"
+    }
+  ],
+  "ctx_chat": [
+    {
+      "en": "Who are you texting, Darling? Tell them you're busy drinking with me!",
+      "vi": "Đang nhắn với ai đấy Darling? Bảo họ là anh đang bận nhậu với em rồi đi!"
+    },
+    {
+      "en": "Don't leave me on read~ I'm literally right here on your screen!",
+      "vi": "Đừng có seen em nhé~ Em đang ở ngay trên màn hình anh đây này!"
+    }
+  ],
+  "ctx_gaming": [
+    {
+      "en": "Gaming time! If you lose a match, you owe me a shot~",
+      "vi": "Tới giờ chơi game rồi! Thua một ván là nợ em một ly đấy nhé~"
+    },
+    {
+      "en": "Win this round for me, Darling! Or I'm haunting your taskbar~",
+      "vi": "Thắng ván này cho em xem nào Darling! Không là em ám taskbar luôn đấy~"
+    }
+  ],
+  "tod_morning": [
+    {
+      "en": "Good morning, Darling! Coffee? No, no—how about a morning shot with me?",
+      "vi": "Chào buổi sáng, Darling! Cà phê á? Không không—làm một ly rượu sáng với em đi!"
+    },
+    {
+      "en": "You're awake! I waited on your taskbar all night just for you~",
+      "vi": "Anh dậy rồi kìa! Em đã đợi trên taskbar suốt đêm chỉ để chờ anh đấy~"
+    }
+  ],
+  "tod_noon": [
+    {
+      "en": "Lunchtime, Darling! Eat properly so you can drink more with me later~",
+      "vi": "Tới giờ ăn trưa rồi, Darling! Ăn đàng hoàng vào để lát còn nhậu tiếp với em nhé~"
+    },
+    {
+      "en": "Half the day is gone! Take a lunch break before I eat your cursor.",
+      "vi": "Hết nửa ngày rồi đấy! Đi ăn trưa đi trước khi em cắn luôn con trỏ chuột của anh."
+    }
+  ],
+  "tod_evening": [
+    {
+      "en": "Happy hour! Sun's down—time to unwind and pour a glass with me, Darling~",
+      "vi": "Giờ vàng tới rồi! Mặt trời lặn rồi—thư giãn và rót một ly với em đi, Darling~"
+    },
+    {
+      "en": "Good work today, Darling! Come sit with me, I won't let you go anywhere.",
+      "vi": "Hôm nay vất vả rồi, Darling! Ngồi đây với em đi, em không cho đi đâu hết."
+    }
+  ],
+  "tod_late_night": [
+    {
+      "en": "It's way past midnight, Darling... Go to sleep or I'll drag you straight to Hell!",
+      "vi": "Quá nửa đêm rồi đấy, Darling... Đi ngủ ngay không em kéo thẳng xuống Địa Ngục bây giờ!"
+    },
+    {
+      "en": "Still awake at this hour? Are you staying up just to see me? Go rest, Darling~",
+      "vi": "Giờ này vẫn còn thức sao? Thức khuya chỉ để ngắm em à? Đi nghỉ đi nào, Darling~"
+    }
+  ],
+  "ambush": [
+    {
+      "en": "Gotcha! I won't let your cursor escape~",
+      "vi": "Bắt được rồi! Em không cho con trỏ chạy thoát đâu~"
+    },
+    {
+      "en": "Pay attention to me, Darling! I'm right here!",
+      "vi": "Chú ý tới em đi, Darling! Em ở ngay đây mà!"
+    },
+    {
+      "en": "Hehe~ Now we're stuck together forever, aren't we?",
+      "vi": "Hehe~ Giờ thì tụi mình dính lấy nhau mãi mãi rồi, phải không?"
+    }
+  ],
+  "drink_drop": [
+    {
+      "en": "Ooh, a fresh shot! Don't mind if I do, Darling~",
+      "vi": "Ồ, ly rượu mới kìa! Em không khách sáo đâu nhé, Darling~"
+    },
+    {
+      "en": "Bottoms up! Pour me another one, Darling!",
+      "vi": "Cạn ly! Rót cho em thêm ly nữa đi, Darling!"
+    }
+  ]
+}

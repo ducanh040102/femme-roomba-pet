@@ -1,0 +1,17 @@
+# Python & PyInstaller build artifacts
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+
+# Per-machine runtime config & auto-generated SFX
+config.json
+audio/bonk.wav
+audio/corner_hit.wav
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
