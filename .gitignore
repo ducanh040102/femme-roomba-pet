@@ -5,10 +5,9 @@ build/
 dist/
 *.spec
 
-# Per-machine runtime config & auto-generated SFX
+# Per-machine runtime config & extracted/generated audio (~470 MB)
 config.json
-audio/bonk.wav
-audio/corner_hit.wav
+audio/
 
 # OS / Editor
 .DS_Store

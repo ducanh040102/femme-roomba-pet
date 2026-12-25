@@ -1,0 +1,3312 @@
+{
+  "BATTLE_B-CANCEL_PHASE000_000": {
+    "wav": "BATTLE_B-CANCEL_PHASE000_000.wav",
+    "jp": "ふふふ。",
+    "en": "Hee hee."
+  },
+  "BATTLE_B-CANCEL_PHASE000_010": {
+    "wav": "BATTLE_B-CANCEL_PHASE000_010.wav",
+    "jp": "いーよ？",
+    "en": "Fine by me."
+  },
+  "BATTLE_B-CANCEL_PHASE000_020": {
+    "wav": "BATTLE_B-CANCEL_PHASE000_020.wav",
+    "jp": "これは？",
+    "en": "This one?"
+  },
+  "BATTLE_B-CANCEL_PHASE000_030": {
+    "wav": "BATTLE_B-CANCEL_PHASE000_030.wav",
+    "jp": "どうかな？",
+    "en": "Well?"
+  },
+  "BATTLE_B-CANCEL_PHASE020_000": {
+    "wav": "BATTLE_B-CANCEL_PHASE020_000.wav",
+    "jp": "ほいほい。",
+    "en": "Okie-dokie."
+  },
+  "BATTLE_B-CANCEL_PHASE020_010": {
+    "wav": "BATTLE_B-CANCEL_PHASE020_010.wav",
+    "jp": "ふーん？",
+    "en": "Oh?"
+  },
+  "BATTLE_B-CANCEL_PHASE020_020": {
+    "wav": "BATTLE_B-CANCEL_PHASE020_020.wav",
+    "jp": "逃げるの？",
+    "en": "Running away?"
+  },
+  "BATTLE_B-CANCEL_PHASE020_030": {
+    "wav": "BATTLE_B-CANCEL_PHASE020_030.wav",
+    "jp": "早く飲もうよ！",
+    "en": "Come on, let's drink already!"
+  },
+  "BATTLE_B-CANCEL_PHASE040_000": {
+    "wav": "BATTLE_B-CANCEL_PHASE040_000.wav",
+    "jp": "ヨワヨワ虫。",
+    "en": "You little wimp."
+  },
+  "BATTLE_B-CANCEL_PHASE040_010": {
+    "wav": "BATTLE_B-CANCEL_PHASE040_010.wav",
+    "jp": "運命はかわらないよ。",
+    "en": "You can't change fate."
+  },
+  "BATTLE_B-CANCEL_PHASE040_020": {
+    "wav": "BATTLE_B-CANCEL_PHASE040_020.wav",
+    "jp": "ダーリンはわたしのもの。",
+    "en": "You're mine, Darling."
+  },
+  "BATTLE_B-CANCEL_PHASE040_030": {
+    "wav": "BATTLE_B-CANCEL_PHASE040_030.wav",
+    "jp": "ふふふふふ。",
+    "en": "Heh heh heh heh."
+  },
+  "BATTLE_B-CANCEL_PHASE040_040": {
+    "wav": "BATTLE_B-CANCEL_PHASE040_040.wav",
+    "jp": "逃げ切れないよ。",
+    "en": "You'll never get away."
+  },
+  "BATTLE_B-CANCEL_PHASE040_050": {
+    "wav": "BATTLE_B-CANCEL_PHASE040_050.wav",
+    "jp": "なにを選んでも地獄。",
+    "en": "Whatever you pick, you're still in Hell."
+  },
+  "BATTLE_B-CHOICE_PHASE000_000": {
+    "wav": "BATTLE_B-CHOICE_PHASE000_000.wav",
+    "jp": "ふふ。はじまりの一杯だね。",
+    "en": "Hee hee, the first drink of the round."
+  },
+  "BATTLE_B-CHOICE_PHASE000_010": {
+    "wav": "BATTLE_B-CHOICE_PHASE000_010.wav",
+    "jp": "さぁ、ダーリンから選んでいいよ？",
+    "en": "Go on, Darling, you can pick first."
+  },
+  "BATTLE_B-CHOICE_PHASE000_020": {
+    "wav": "BATTLE_B-CHOICE_PHASE000_020.wav",
+    "jp": "ダーリン、選んで。",
+    "en": "Choose, Darling."
+  },
+  "BATTLE_B-CHOICE_PHASE000_030": {
+    "wav": "BATTLE_B-CHOICE_PHASE000_030.wav",
+    "jp": "刺激的な夜にしようね。",
+    "en": "Let's make it an exciting night."
+  },
+  "BATTLE_B-CHOICE_PHASE000_040": {
+    "wav": "BATTLE_B-CHOICE_PHASE000_040.wav",
+    "jp": "ふたりで気持ちよくなろ？",
+    "en": "Let's make each other feel good, okay?"
+  },
+  "BATTLE_B-CHOICE_PHASE000_050": {
+    "wav": "BATTLE_B-CHOICE_PHASE000_050.wav",
+    "jp": "悪魔は自由意志を尊ぶの。",
+    "en": "Demons respect free will, you know."
+  },
+  "BATTLE_B-CONFIRM_PHASE000_000": {
+    "wav": "BATTLE_B-CONFIRM_PHASE000_000.wav",
+    "jp": "ふふ。",
+    "en": "Hee hee."
+  },
+  "BATTLE_B-CONFIRM_PHASE000_010": {
+    "wav": "BATTLE_B-CONFIRM_PHASE000_010.wav",
+    "jp": "愉しも。",
+    "en": "Let's have some fun."
+  },
+  "BATTLE_B-CONFIRM_PHASE000_020": {
+    "wav": "BATTLE_B-CONFIRM_PHASE000_020.wav",
+    "jp": "いいね！",
+    "en": "Nice!"
+  },
+  "BATTLE_B-CONFIRM_PHASE000_030": {
+    "wav": "BATTLE_B-CONFIRM_PHASE000_030.wav",
+    "jp": "オッケー！",
+    "en": "Okay!"
+  },
+  "BATTLE_B-CONFIRM_PHASE020_000": {
+    "wav": "BATTLE_B-CONFIRM_PHASE020_000.wav",
+    "jp": "よし！",
+    "en": "All right!"
+  },
+  "BATTLE_B-CONFIRM_PHASE020_010": {
+    "wav": "BATTLE_B-CONFIRM_PHASE020_010.wav",
+    "jp": "いくよ！",
+    "en": "Here we go!"
+  },
+  "BATTLE_B-CONFIRM_PHASE020_020": {
+    "wav": "BATTLE_B-CONFIRM_PHASE020_020.wav",
+    "jp": "飲むぞ！",
+    "en": "Let's drink!"
+  },
+  "BATTLE_B-CONFIRM_PHASE020_030": {
+    "wav": "BATTLE_B-CONFIRM_PHASE020_030.wav",
+    "jp": "いぇい！",
+    "en": "Yay!"
+  },
+  "BATTLE_B-CONFIRM_PHASE040_000": {
+    "wav": "BATTLE_B-CONFIRM_PHASE040_000.wav",
+    "jp": "一緒に溺れよ。",
+    "en": "Let's drown together."
+  },
+  "BATTLE_B-CONFIRM_PHASE040_010": {
+    "wav": "BATTLE_B-CONFIRM_PHASE040_010.wav",
+    "jp": "わかった。",
+    "en": "Got it."
+  },
+  "BATTLE_B-CONFIRM_PHASE040_020": {
+    "wav": "BATTLE_B-CONFIRM_PHASE040_020.wav",
+    "jp": "ダーリンの選択だから。",
+    "en": "It's your choice, Darling."
+  },
+  "BATTLE_B-CONFIRM_PHASE040_030": {
+    "wav": "BATTLE_B-CONFIRM_PHASE040_030.wav",
+    "jp": "決定。",
+    "en": "Done deal."
+  },
+  "BATTLE_B-CONFIRM_PHASE040_040": {
+    "wav": "BATTLE_B-CONFIRM_PHASE040_040.wav",
+    "jp": "後悔しない？",
+    "en": "No regrets?"
+  },
+  "BATTLE_B-CONFIRM_PHASE040_050": {
+    "wav": "BATTLE_B-CONFIRM_PHASE040_050.wav",
+    "jp": "美味しい地獄を。",
+    "en": "Here's to a tasty Hell."
+  },
+  "BATTLE_BOTTLE_PHASE000_000": {
+    "wav": "BATTLE_BOTTLE_PHASE000_000.wav",
+    "jp": "地獄のお酒でロシアンルーレット。",
+    "en": "Russian roulette, with Hell's liquor."
+  },
+  "BATTLE_BOTTLE_PHASE000_010": {
+    "wav": "BATTLE_BOTTLE_PHASE000_010.wav",
+    "jp": "ダーリン。こういうの、キライ？",
+    "en": "Darling, not a fan of this sort of thing?"
+  },
+  "BATTLE_BOTTLE_PHASE000_020": {
+    "wav": "BATTLE_BOTTLE_PHASE000_020.wav",
+    "jp": "どのお酒で逝きたいの？",
+    "en": "So, which one do you want to finish you off?"
+  },
+  "BATTLE_BOTTLE_PHASE000_030": {
+    "wav": "BATTLE_BOTTLE_PHASE000_030.wav",
+    "jp": "気に入ってくれるかな？",
+    "en": "Think you'll like it?"
+  },
+  "BATTLE_BOTTLE_PHASE000_040": {
+    "wav": "BATTLE_BOTTLE_PHASE000_040.wav",
+    "jp": "こういう組み合わせは、どう？",
+    "en": "How about a combo like this?"
+  },
+  "BATTLE_BOTTLE_PHASE000_100": {
+    "wav": "BATTLE_BOTTLE_PHASE000_100.wav",
+    "jp": "いけないこと、大好きでしょ？",
+    "en": "Come on, let's play till we die!"
+  },
+  "BATTLE_BOTTLE_PHASE000_110": {
+    "wav": "BATTLE_BOTTLE_PHASE000_110.wav",
+    "jp": "どれがダーリンのお好みかな？",
+    "en": "Which one's to your taste, Darling?"
+  },
+  "BATTLE_BOTTLE_PHASE000_120": {
+    "wav": "BATTLE_BOTTLE_PHASE000_120.wav",
+    "jp": "もっと地獄を味わってほしいな。",
+    "en": "I want you to savor even more of Hell."
+  },
+  "BATTLE_BOTTLE_PHASE000_130": {
+    "wav": "BATTLE_BOTTLE_PHASE000_130.wav",
+    "jp": "わたしの愛情、足りてる？",
+    "en": "Are you getting enough of my love?"
+  },
+  "BATTLE_BOTTLE_PHASE000_140": {
+    "wav": "BATTLE_BOTTLE_PHASE000_140.wav",
+    "jp": "ふふ、もっと乱れちゃおうね！",
+    "en": "Hee hee. Let's get even wilder!"
+  },
+  "BATTLE_BOTTLE_PHASE000_200": {
+    "wav": "BATTLE_BOTTLE_PHASE000_200.wav",
+    "jp": "地獄のお酒、もっと堪能して？",
+    "en": "This time, you'll die for me, won't you?"
+  },
+  "BATTLE_BOTTLE_PHASE000_210": {
+    "wav": "BATTLE_BOTTLE_PHASE000_210.wav",
+    "jp": "わたしの愛情、ぜんぶ受け止めて？",
+    "en": "Take all my love, okay?"
+  },
+  "BATTLE_BOTTLE_PHASE000_220": {
+    "wav": "BATTLE_BOTTLE_PHASE000_220.wav",
+    "jp": "今度こそ、逝かせてあげるから。",
+    "en": "This time, I'll finish you off."
+  },
+  "BATTLE_BOTTLE_PHASE000_230": {
+    "wav": "BATTLE_BOTTLE_PHASE000_230.wav",
+    "jp": "わたしの愛情、ぜんぶ飲み干して？",
+    "en": "Drink up all my love, okay?"
+  },
+  "BATTLE_BOTTLE_PHASE000_240": {
+    "wav": "BATTLE_BOTTLE_PHASE000_240.wav",
+    "jp": "ふたりで、永遠に乾杯しよ？",
+    "en": "Shall we keep toasting together forever?"
+  },
+  "BATTLE_BOTTLE_PHASE000_400": {
+    "wav": "BATTLE_BOTTLE_PHASE000_400.wav",
+    "jp": "りむ・で・らてんと！",
+    "en": "Rim de Lacent!"
+  },
+  "BATTLE_BOTTLE_PHASE000_410": {
+    "wav": "BATTLE_BOTTLE_PHASE000_410.wav",
+    "jp": "おろろろ乾杯デスゲーム！",
+    "en": "Bleeeurgh! A toast to the death!"
+  },
+  "BATTLE_BOTTLE_PHASE000_420": {
+    "wav": "BATTLE_BOTTLE_PHASE000_420.wav",
+    "jp": "どれもおすすめ！",
+    "en": "They're all to die for!"
+  },
+  "BATTLE_BOTTLE_PHASE000_430": {
+    "wav": "BATTLE_BOTTLE_PHASE000_430.wav",
+    "jp": "あたりはどーれだ？",
+    "en": "Which one's the winner?"
+  },
+  "BATTLE_BOTTLE_PHASE000_440": {
+    "wav": "BATTLE_BOTTLE_PHASE000_440.wav",
+    "jp": "れっつ乾杯！",
+    "en": "Let's say cheers!"
+  },
+  "BATTLE_BOTTLE_PHASE000_450": {
+    "wav": "BATTLE_BOTTLE_PHASE000_450.wav",
+    "jp": "お好きな地獄を！",
+    "en": "Pick your favorite Hell!"
+  },
+  "BATTLE_BOTTLE_PHASE000_460": {
+    "wav": "BATTLE_BOTTLE_PHASE000_460.wav",
+    "jp": "勇気を出して、逝ってみよー！",
+    "en": "Be brave! Let's go out with a bang!"
+  },
+  "BATTLE_BOTTLE_PHASE000_470": {
+    "wav": "BATTLE_BOTTLE_PHASE000_470.wav",
+    "jp": "さぁ、お飲みなさい。",
+    "en": "Go on, drink up."
+  },
+  "BATTLE_BOTTLE_PHASE000_480": {
+    "wav": "BATTLE_BOTTLE_PHASE000_480.wav",
+    "jp": "じゃじゃーん！",
+    "en": "Ta-daaa!"
+  },
+  "BATTLE_BOTTLE_PHASE000_490": {
+    "wav": "BATTLE_BOTTLE_PHASE000_490.wav",
+    "jp": "酔う準備はいい？",
+    "en": "Ready to get drunk?"
+  },
+  "BATTLE_BOTTLE_PHASE010_000": {
+    "wav": "BATTLE_BOTTLE_PHASE010_000.wav",
+    "jp": "地獄のお酒で、死ぬほど気持ちよくなってね？",
+    "en": "Let Hell's liquor make you feel good enough to die, okay?"
+  },
+  "BATTLE_BOTTLE_PHASE010_010": {
+    "wav": "BATTLE_BOTTLE_PHASE010_010.wav",
+    "jp": "刺激的なの、好きでしょ？",
+    "en": "You like a thrill, don't you?"
+  },
+  "BATTLE_BOTTLE_PHASE010_020": {
+    "wav": "BATTLE_BOTTLE_PHASE010_020.wav",
+    "jp": "これでダーリンと、したいな？",
+    "en": "I want to do it with this one, Darling."
+  },
+  "BATTLE_BOTTLE_PHASE020_000": {
+    "wav": "BATTLE_BOTTLE_PHASE020_000.wav",
+    "jp": "どれにしようかな〜？",
+    "en": "Hmm, which one shall I pick?"
+  },
+  "BATTLE_BOTTLE_PHASE020_010": {
+    "wav": "BATTLE_BOTTLE_PHASE020_010.wav",
+    "jp": "わくわく、ドキドキ〜？",
+    "en": "Ooh, feeling tingly? Heart racing?"
+  },
+  "BATTLE_BOTTLE_PHASE020_020": {
+    "wav": "BATTLE_BOTTLE_PHASE020_020.wav",
+    "jp": "ふふ。とっておきだよ〜？",
+    "en": "Hee hee. I saved this one just for you."
+  },
+  "BATTLE_BOTTLE_PHASE020_030": {
+    "wav": "BATTLE_BOTTLE_PHASE020_030.wav",
+    "jp": "フィーリングも大事だよ〜？",
+    "en": "Sometimes you just have to feel it!"
+  },
+  "BATTLE_BOTTLE_PHASE030_000": {
+    "wav": "BATTLE_BOTTLE_PHASE030_000.wav",
+    "jp": "サンバルンバリオデジャネイロ！",
+    "en": "Samba, rumba, Rio de Janeiro!"
+  },
+  "BATTLE_BOTTLE_PHASE030_010": {
+    "wav": "BATTLE_BOTTLE_PHASE030_010.wav",
+    "jp": "飲むぞ飲むぞ飲むぞ飲むぞ〜！",
+    "en": "Drink, drink, drink, driiink!"
+  },
+  "BATTLE_BOTTLE_PHASE030_020": {
+    "wav": "BATTLE_BOTTLE_PHASE030_020.wav",
+    "jp": "うぇいうぇいうぇいうぇい！",
+    "en": "Whoo whoo whoo whoo!"
+  },
+  "BATTLE_BOTTLE_PHASE030_030": {
+    "wav": "BATTLE_BOTTLE_PHASE030_030.wav",
+    "jp": "なにがでるかな、なにがでるかな！",
+    "en": "What will it be? What will it be?!"
+  },
+  "BATTLE_BOTTLE_PHASE040_000": {
+    "wav": "BATTLE_BOTTLE_PHASE040_000.wav",
+    "jp": "選んで。",
+    "en": "Choose."
+  },
+  "BATTLE_BOTTLE_PHASE040_010": {
+    "wav": "BATTLE_BOTTLE_PHASE040_010.wav",
+    "jp": "とびきりの地獄を。",
+    "en": "The finest Hell there is."
+  },
+  "BATTLE_BOTTLE_PHASE040_020": {
+    "wav": "BATTLE_BOTTLE_PHASE040_020.wav",
+    "jp": "どれで死にたい？",
+    "en": "Which one do you want to die from?"
+  },
+  "BATTLE_BOTTLE_PHASE040_030": {
+    "wav": "BATTLE_BOTTLE_PHASE040_030.wav",
+    "jp": "ロシアンルーレット。",
+    "en": "Russian roulette."
+  },
+  "BATTLE_BOTTLE_PHASE040_040": {
+    "wav": "BATTLE_BOTTLE_PHASE040_040.wav",
+    "jp": "早く早く早く。",
+    "en": "Hurry, hurry, hurry."
+  },
+  "BATTLE_BOTTLE_PHASE040_100": {
+    "wav": "BATTLE_BOTTLE_PHASE040_100.wav",
+    "jp": "もっと。もっと。あなたに地獄を。",
+    "en": "More! More! More Hell for you!"
+  },
+  "BATTLE_BOTTLE_PHASE040_110": {
+    "wav": "BATTLE_BOTTLE_PHASE040_110.wav",
+    "jp": "ダーリンには、地獄が必要なの。",
+    "en": "What you need is Hell, Darling."
+  },
+  "BATTLE_BOTTLE_PHASE040_120": {
+    "wav": "BATTLE_BOTTLE_PHASE040_120.wav",
+    "jp": "絶対に――絶対に大丈夫だから。",
+    "en": "It'll be okay. I promise, it'll be okay."
+  },
+  "BATTLE_BOTTLE_PHASE040_130": {
+    "wav": "BATTLE_BOTTLE_PHASE040_130.wav",
+    "jp": "現実を忘れさせてあげる。",
+    "en": "I'll make you forget reality."
+  },
+  "BATTLE_BOTTLE_PHASE040_140": {
+    "wav": "BATTLE_BOTTLE_PHASE040_140.wav",
+    "jp": "幸せになろ？",
+    "en": "Let's be happy, okay?"
+  },
+  "BATTLE_CHEERS_PHASE000_000": {
+    "wav": "BATTLE_CHEERS_PHASE000_000.wav",
+    "jp": "かんぱい。",
+    "en": "Cheers."
+  },
+  "BATTLE_CHEERS_PHASE000_010": {
+    "wav": "BATTLE_CHEERS_PHASE000_010.wav",
+    "jp": "愛と運命に。",
+    "en": "To love and fate."
+  },
+  "BATTLE_CHEERS_PHASE000_020": {
+    "wav": "BATTLE_CHEERS_PHASE000_020.wav",
+    "jp": "ダーリンとわたしに。",
+    "en": "To you and me, Darling."
+  },
+  "BATTLE_CHEERS_PHASE000_030": {
+    "wav": "BATTLE_CHEERS_PHASE000_030.wav",
+    "jp": "たくさん酔わせてね。",
+    "en": "Get me good and drunk, okay?"
+  },
+  "BATTLE_CHEERS_PHASE000_040": {
+    "wav": "BATTLE_CHEERS_PHASE000_040.wav",
+    "jp": "飲むか、死ぬか。",
+    "en": "Drink, or die."
+  },
+  "BATTLE_CHEERS_PHASE020_000": {
+    "wav": "BATTLE_CHEERS_PHASE020_000.wav",
+    "jp": "かんぱぁい！",
+    "en": "Cheeers!"
+  },
+  "BATTLE_CHEERS_PHASE020_010": {
+    "wav": "BATTLE_CHEERS_PHASE020_010.wav",
+    "jp": "ドキドキするね！",
+    "en": "My heart's racing!"
+  },
+  "BATTLE_CHEERS_PHASE020_020": {
+    "wav": "BATTLE_CHEERS_PHASE020_020.wav",
+    "jp": "愛と運命に！",
+    "en": "To love and fate!"
+  },
+  "BATTLE_CHEERS_PHASE020_030": {
+    "wav": "BATTLE_CHEERS_PHASE020_030.wav",
+    "jp": "とろけちゃお！",
+    "en": "Let's melt away!"
+  },
+  "BATTLE_CHEERS_PHASE020_040": {
+    "wav": "BATTLE_CHEERS_PHASE020_040.wav",
+    "jp": "いぇーーい！",
+    "en": "Yaaay!"
+  },
+  "BATTLE_CHEERS_PHASE020_050": {
+    "wav": "BATTLE_CHEERS_PHASE020_050.wav",
+    "jp": "うぇいうぇい！",
+    "en": "Whoo whoo!"
+  },
+  "BATTLE_CHEERS_PHASE040_000": {
+    "wav": "BATTLE_CHEERS_PHASE040_000.wav",
+    "jp": "飲むぞ〜〜〜！！",
+    "en": "Let's driiink!"
+  },
+  "BATTLE_CHEERS_PHASE040_010": {
+    "wav": "BATTLE_CHEERS_PHASE040_010.wav",
+    "jp": "ドキドキするね！！",
+    "en": "My heart's racing!"
+  },
+  "BATTLE_CHEERS_PHASE040_020": {
+    "wav": "BATTLE_CHEERS_PHASE040_020.wav",
+    "jp": "愛と運命に！！",
+    "en": "To love and fate!"
+  },
+  "BATTLE_CHEERS_PHASE040_030": {
+    "wav": "BATTLE_CHEERS_PHASE040_030.wav",
+    "jp": "ダーリンに、死を！！",
+    "en": "To your death, Darling!"
+  },
+  "BATTLE_CHEERS_PHASE040_040": {
+    "wav": "BATTLE_CHEERS_PHASE040_040.wav",
+    "jp": "あはははは！！",
+    "en": "Ahahaha!"
+  },
+  "BATTLE_CHEERS_PHASE040_050": {
+    "wav": "BATTLE_CHEERS_PHASE040_050.wav",
+    "jp": "ふたりの永遠に！！",
+    "en": "To our eternity!"
+  },
+  "BATTLE_CHEERS_PHASE999_000": {
+    "wav": "BATTLE_CHEERS_PHASE999_000.wav",
+    "jp": "ダーリンの幸せに。",
+    "en": "To your happiness, Darling."
+  },
+  "BATTLE_D-HIGH_PHASE000_000": {
+    "wav": "BATTLE_D-HIGH_PHASE000_000.wav",
+    "jp": "んー！",
+    "en": "Mmm!"
+  },
+  "BATTLE_D-HIGH_PHASE000_010": {
+    "wav": "BATTLE_D-HIGH_PHASE000_010.wav",
+    "jp": "効く〜！",
+    "en": "That hits the spot!"
+  },
+  "BATTLE_D-HIGH_PHASE000_020": {
+    "wav": "BATTLE_D-HIGH_PHASE000_020.wav",
+    "jp": "染みる〜！",
+    "en": "Ooh, that burns so good!"
+  },
+  "BATTLE_D-HIGH_PHASE000_030": {
+    "wav": "BATTLE_D-HIGH_PHASE000_030.wav",
+    "jp": "これこれ〜！",
+    "en": "That's the stuff!"
+  },
+  "BATTLE_D-HIGH_PHASE000_040": {
+    "wav": "BATTLE_D-HIGH_PHASE000_040.wav",
+    "jp": "昂ぶってきた〜！",
+    "en": "I'm getting all worked up!"
+  },
+  "BATTLE_D-HIGH_PHASE040_000": {
+    "wav": "BATTLE_D-HIGH_PHASE040_000.wav",
+    "jp": "ビバ、酒〜！！",
+    "en": "Viva liquor!"
+  },
+  "BATTLE_D-HIGH_PHASE040_010": {
+    "wav": "BATTLE_D-HIGH_PHASE040_010.wav",
+    "jp": "アハハ〜！！",
+    "en": "Ahaha!"
+  },
+  "BATTLE_D-HIGH_PHASE040_020": {
+    "wav": "BATTLE_D-HIGH_PHASE040_020.wav",
+    "jp": "ハハハハ！！",
+    "en": "Hahaha!"
+  },
+  "BATTLE_D-HIGH_PHASE040_030": {
+    "wav": "BATTLE_D-HIGH_PHASE040_030.wav",
+    "jp": "助かる〜！！",
+    "en": "Oh, I needed that!"
+  },
+  "BATTLE_D-HIGH_PHASE040_040": {
+    "wav": "BATTLE_D-HIGH_PHASE040_040.wav",
+    "jp": "キタキタ〜！！",
+    "en": "It's kicking in!"
+  },
+  "BATTLE_D-HIGH_PHASE040_050": {
+    "wav": "BATTLE_D-HIGH_PHASE040_050.wav",
+    "jp": "魂が震える〜！！",
+    "en": "My soul's quivering!"
+  },
+  "BATTLE_D-LOW_PHASE000_000": {
+    "wav": "BATTLE_D-LOW_PHASE000_000.wav",
+    "jp": "んー？",
+    "en": "Hmm?"
+  },
+  "BATTLE_D-LOW_PHASE000_010": {
+    "wav": "BATTLE_D-LOW_PHASE000_010.wav",
+    "jp": "うーん。",
+    "en": "Hmm."
+  },
+  "BATTLE_D-LOW_PHASE000_020": {
+    "wav": "BATTLE_D-LOW_PHASE000_020.wav",
+    "jp": "むぅ〜。",
+    "en": "Meh."
+  },
+  "BATTLE_D-LOW_PHASE000_030": {
+    "wav": "BATTLE_D-LOW_PHASE000_030.wav",
+    "jp": "あ〜。",
+    "en": "Aww."
+  },
+  "BATTLE_D-LOW_PHASE040_000": {
+    "wav": "BATTLE_D-LOW_PHASE040_000.wav",
+    "jp": "あ”ー？",
+    "en": "Huh?"
+  },
+  "BATTLE_D-LOW_PHASE040_010": {
+    "wav": "BATTLE_D-LOW_PHASE040_010.wav",
+    "jp": "むー？",
+    "en": "Mm?"
+  },
+  "BATTLE_D-LOW_PHASE040_020": {
+    "wav": "BATTLE_D-LOW_PHASE040_020.wav",
+    "jp": "みずか〜？",
+    "en": "Just water?"
+  },
+  "BATTLE_D-LOW_PHASE040_030": {
+    "wav": "BATTLE_D-LOW_PHASE040_030.wav",
+    "jp": "微妙〜。",
+    "en": "So lame."
+  },
+  "BATTLE_D-TRICK_PHASE000_000": {
+    "wav": "BATTLE_D-TRICK_PHASE000_000.wav",
+    "jp": "ふふ。酔って、なにか思いついた？",
+    "en": "Hee hee. Did the drink give you an idea?"
+  },
+  "BATTLE_D-TRICK_PHASE000_010": {
+    "wav": "BATTLE_D-TRICK_PHASE000_010.wav",
+    "jp": "どんなプレイも許してあげる。",
+    "en": "I'll let you play any way you like."
+  },
+  "BATTLE_D-TRICK_PHASE000_020": {
+    "wav": "BATTLE_D-TRICK_PHASE000_020.wav",
+    "jp": "お酒のせいにしていいよ？",
+    "en": "Feel free to blame it on the drink."
+  },
+  "BATTLE_D-TRICK_PHASE000_030": {
+    "wav": "BATTLE_D-TRICK_PHASE000_030.wav",
+    "jp": "ぜ〜んぶ受け止めてあげる。",
+    "en": "I'll take it all. Every last bit."
+  },
+  "BATTLE_D-TRICK_PHASE020_000": {
+    "wav": "BATTLE_D-TRICK_PHASE020_000.wav",
+    "jp": "ダーリンの好きにしていいよ！",
+    "en": "Do whatever you like, Darling!"
+  },
+  "BATTLE_D-TRICK_PHASE020_010": {
+    "wav": "BATTLE_D-TRICK_PHASE020_010.wav",
+    "jp": "ダーリンのエゴ、ぶつけてほしいの！",
+    "en": "Hit me with all you got, Darling!"
+  },
+  "BATTLE_D-TRICK_PHASE020_020": {
+    "wav": "BATTLE_D-TRICK_PHASE020_020.wav",
+    "jp": "ゴーゴーレッツゴー！",
+    "en": "Go, go, let's go!"
+  },
+  "BATTLE_D-TRICK_PHASE020_030": {
+    "wav": "BATTLE_D-TRICK_PHASE020_030.wav",
+    "jp": "背徳的なこと、だーいすき。",
+    "en": "I just looove being bad."
+  },
+  "BATTLE_D-TRICK_PHASE040_000": {
+    "wav": "BATTLE_D-TRICK_PHASE040_000.wav",
+    "jp": "ふふ。あはははは。",
+    "en": "Hee hee. Ahahaha."
+  },
+  "BATTLE_D-TRICK_PHASE040_010": {
+    "wav": "BATTLE_D-TRICK_PHASE040_010.wav",
+    "jp": "運命には抗えないよ。",
+    "en": "You can't fight fate."
+  },
+  "BATTLE_D-TRICK_PHASE040_020": {
+    "wav": "BATTLE_D-TRICK_PHASE040_020.wav",
+    "jp": "どんな罪でも許してあげる。",
+    "en": "I'll forgive any sin."
+  },
+  "BATTLE_D-TRICK_PHASE040_030": {
+    "wav": "BATTLE_D-TRICK_PHASE040_030.wav",
+    "jp": "悪魔はどんな魂でも受け容れるの。",
+    "en": "Demons accept every soul, you know."
+  },
+  "BATTLE_DRAW_000": {
+    "wav": "BATTLE_DRAW_000.wav",
+    "jp": "……締まらない決着になっちゃったね、ダーリン……。 ……もう一度、プレイしなおそっか……。",
+    "en": "Well, that was an anticlimactic way to finish, Darling... Shall we go again?"
+  },
+  "BATTLE_DRAW_010": {
+    "wav": "BATTLE_DRAW_010.wav",
+    "jp": "……ふふ。仲良く引き分け、だね……。 ……もう一回、わたしと遊んでくれるよね……？",
+    "en": "Hee hee. A draw... how friendly of us. You'll play with me one more time, won't you?"
+  },
+  "BATTLE_DRAW_020": {
+    "wav": "BATTLE_DRAW_020.wav",
+    "jp": "……こんな終わり方じゃ、スッキリできないよね……。 ……今度こそダーリンを逝かせてあげるから……。",
+    "en": "An ending like this leaves us both unsatisfied... Next time, I promise I'll make you finish."
+  },
+  "BATTLE_DRAW_030": {
+    "wav": "BATTLE_DRAW_030.wav",
+    "jp": "……引き分け……？ ……もう一回。今度はちゃんと、決着つけよ……？",
+    "en": "A draw...? One more time. This time, we settle it for real."
+  },
+  "BATTLE_DRAW_040": {
+    "wav": "BATTLE_DRAW_040.wav",
+    "jp": "……ダメ。ダメダメダメダメ……。 ……もう一回するからね、ダーリン……。",
+    "en": "No. No, no, no, no... We're going again, Darling..."
+  },
+  "BATTLE_F-TRICK_ARMAGEDDON_000": {
+    "wav": "BATTLE_F-TRICK_ARMAGEDDON_000.wav",
+    "jp": "天国と地獄の最終戦争！！",
+    "en": "The final war between Heaven and Hell!"
+  },
+  "BATTLE_F-TRICK_ARMAGEDDON_010": {
+    "wav": "BATTLE_F-TRICK_ARMAGEDDON_010.wav",
+    "jp": "一か八かだね！！",
+    "en": "It's all or nothing!"
+  },
+  "BATTLE_F-TRICK_ASTARQUIL_000": {
+    "wav": "BATTLE_F-TRICK_ASTARQUIL_000.wav",
+    "jp": "わたしをたっぷり味わってね！",
+    "en": "Savor every drop of me!"
+  },
+  "BATTLE_F-TRICK_ASTARQUIL_010": {
+    "wav": "BATTLE_F-TRICK_ASTARQUIL_010.wav",
+    "jp": "ふたりでもっと、気持ちよくなろ？",
+    "en": "Let's make each other feel even better, okay?"
+  },
+  "BATTLE_F-TRICK_BLESS_000": {
+    "wav": "BATTLE_F-TRICK_BLESS_000.wav",
+    "jp": "ダーリンに、健やかな死を。",
+    "en": "A healthy death to you, Darling."
+  },
+  "BATTLE_F-TRICK_BLESS_010": {
+    "wav": "BATTLE_F-TRICK_BLESS_010.wav",
+    "jp": "あなたに女神の祈りを。",
+    "en": "A goddess's prayer, just for you."
+  },
+  "BATTLE_F-TRICK_BLIND_000": {
+    "wav": "BATTLE_F-TRICK_BLIND_000.wav",
+    "jp": "見えないのって、ドキドキするよね。",
+    "en": "Not being able to see makes it so much more thrilling."
+  },
+  "BATTLE_F-TRICK_BLIND_010": {
+    "wav": "BATTLE_F-TRICK_BLIND_010.wav",
+    "jp": "目隠しで、愉しんでね。",
+    "en": "Have fun with the blindfold on."
+  },
+  "BATTLE_F-TRICK_CHAOS_000": {
+    "wav": "BATTLE_F-TRICK_CHAOS_000.wav",
+    "jp": "めちゃくちゃにしてあげる！",
+    "en": "I'll wreck you!"
+  },
+  "BATTLE_F-TRICK_CHAOS_010": {
+    "wav": "BATTLE_F-TRICK_CHAOS_010.wav",
+    "jp": "マンネリ防止もたいせつじゃない？",
+    "en": "Can't let things get stale, right?"
+  },
+  "BATTLE_F-TRICK_CHASER_000": {
+    "wav": "BATTLE_F-TRICK_CHASER_000.wav",
+    "jp": "コレが欲しかったんでしょ？",
+    "en": "This is what you wanted, isn't it?"
+  },
+  "BATTLE_F-TRICK_CHASER_010": {
+    "wav": "BATTLE_F-TRICK_CHASER_010.wav",
+    "jp": "お・み・ず〜！",
+    "en": "W-a-t-e-r!"
+  },
+  "BATTLE_F-TRICK_COMBO_000": {
+    "wav": "BATTLE_F-TRICK_COMBO_000.wav",
+    "jp": "悪魔の本気を見せてあげる！",
+    "en": "I'll show you what a demon can really do!"
+  },
+  "BATTLE_F-TRICK_COMBO_010": {
+    "wav": "BATTLE_F-TRICK_COMBO_010.wav",
+    "jp": "これが地獄のおもてなし！",
+    "en": "Here's a taste of Hell's hospitality!"
+  },
+  "BATTLE_F-TRICK_COMBO_020": {
+    "wav": "BATTLE_F-TRICK_COMBO_020.wav",
+    "jp": "ダーリン、欲張っちゃお！",
+    "en": "Let's get greedy, Darling!"
+  },
+  "BATTLE_F-TRICK_COMBO_030": {
+    "wav": "BATTLE_F-TRICK_COMBO_030.wav",
+    "jp": "もっと激しくシェイクしよ！",
+    "en": "Let's shake things even harder!"
+  },
+  "BATTLE_F-TRICK_COMBO_040": {
+    "wav": "BATTLE_F-TRICK_COMBO_040.wav",
+    "jp": "たっぷりイジメてあげる！",
+    "en": "I'll torment you good and hard!"
+  },
+  "BATTLE_F-TRICK_COMBO_050": {
+    "wav": "BATTLE_F-TRICK_COMBO_050.wav",
+    "jp": "お愉しみはこれから！",
+    "en": "The fun's just getting started!"
+  },
+  "BATTLE_F-TRICK_COMBO_060": {
+    "wav": "BATTLE_F-TRICK_COMBO_060.wav",
+    "jp": "まだ逝っちゃダメだよ！",
+    "en": "Don't you dare finish yet!"
+  },
+  "BATTLE_F-TRICK_COMBO_070": {
+    "wav": "BATTLE_F-TRICK_COMBO_070.wav",
+    "jp": "もっと激しくしてあげる！",
+    "en": "I'll make it even rougher!"
+  },
+  "BATTLE_F-TRICK_COMBO_080": {
+    "wav": "BATTLE_F-TRICK_COMBO_080.wav",
+    "jp": "忘れられない夜にしよ！",
+    "en": "Let's make it a night we'll never forget!"
+  },
+  "BATTLE_F-TRICK_COMBO_090": {
+    "wav": "BATTLE_F-TRICK_COMBO_090.wav",
+    "jp": "いっしょに蕩けちゃお！",
+    "en": "Let's melt away together!"
+  },
+  "BATTLE_F-TRICK_DECREE_000": {
+    "wav": "BATTLE_F-TRICK_DECREE_000.wav",
+    "jp": "わたしがルールだよ！",
+    "en": "I make the rules here!"
+  },
+  "BATTLE_F-TRICK_DECREE_010": {
+    "wav": "BATTLE_F-TRICK_DECREE_010.wav",
+    "jp": "お酒、足りてないんじゃなーい？",
+    "en": "You haven't had enough to drink, have you?"
+  },
+  "BATTLE_F-TRICK_DOUBLE_000": {
+    "wav": "BATTLE_F-TRICK_DOUBLE_000.wav",
+    "jp": "濃いの、好きでしょ？",
+    "en": "You like it strong, don't you?"
+  },
+  "BATTLE_F-TRICK_DOUBLE_010": {
+    "wav": "BATTLE_F-TRICK_DOUBLE_010.wav",
+    "jp": "２倍、愉しもうね！",
+    "en": "Let's have twice the fun!"
+  },
+  "BATTLE_F-TRICK_FIRST_000": {
+    "wav": "BATTLE_F-TRICK_FIRST_000.wav",
+    "jp": "えへへ。飽きないように、 ゲームをもっと、愉しくしてみない？",
+    "en": "Ehehe. Why don't we make the game a bit more fun, so you don't get bored?"
+  },
+  "BATTLE_F-TRICK_FOG_000": {
+    "wav": "BATTLE_F-TRICK_FOG_000.wav",
+    "jp": "もっと、ふわふわになろ？",
+    "en": "Let's float a little higher, okay?"
+  },
+  "BATTLE_F-TRICK_FOG_010": {
+    "wav": "BATTLE_F-TRICK_FOG_010.wav",
+    "jp": "頭のモヤも、酔いで解決！",
+    "en": "Brain fog? Just drink it away!"
+  },
+  "BATTLE_F-TRICK_HANGOVER_000": {
+    "wav": "BATTLE_F-TRICK_HANGOVER_000.wav",
+    "jp": "二日酔いは、幸せのスパイス！",
+    "en": "A hangover is the spice of happiness!"
+  },
+  "BATTLE_F-TRICK_HANGOVER_010": {
+    "wav": "BATTLE_F-TRICK_HANGOVER_010.wav",
+    "jp": "越えられない試練はない！",
+    "en": "There's no trial you can't overcome!"
+  },
+  "BATTLE_F-TRICK_LAST_000": {
+    "wav": "BATTLE_F-TRICK_LAST_000.wav",
+    "jp": "最後の乾杯！",
+    "en": "One last toast!"
+  },
+  "BATTLE_F-TRICK_LAST_010": {
+    "wav": "BATTLE_F-TRICK_LAST_010.wav",
+    "jp": "味わって、飲もうね！",
+    "en": "Savor it as you drink!"
+  },
+  "BATTLE_F-TRICK_LIMIT_000": {
+    "wav": "BATTLE_F-TRICK_LIMIT_000.wav",
+    "jp": "縛られるの、好きでしょ？",
+    "en": "You like being tied down, don't you?"
+  },
+  "BATTLE_F-TRICK_LIMIT_010": {
+    "wav": "BATTLE_F-TRICK_LIMIT_010.wav",
+    "jp": "わたしに、縛らせて？",
+    "en": "Let me tie you down, okay?"
+  },
+  "BATTLE_F-TRICK_NG_000": {
+    "wav": "BATTLE_F-TRICK_NG_000.wav",
+    "jp": "ダーメ。ダメダメ。許してあげない。",
+    "en": "No, no, no. I won't allow that."
+  },
+  "BATTLE_F-TRICK_NG_010": {
+    "wav": "BATTLE_F-TRICK_NG_010.wav",
+    "jp": "おいたはだめだよ？",
+    "en": "No misbehaving, okay?"
+  },
+  "BATTLE_F-TRICK_SEVEN_000": {
+    "wav": "BATTLE_F-TRICK_SEVEN_000.wav",
+    "jp": "背徳的なこと、好きでしょ？",
+    "en": "You like being bad, don't you?"
+  },
+  "BATTLE_F-TRICK_SEVEN_010": {
+    "wav": "BATTLE_F-TRICK_SEVEN_010.wav",
+    "jp": "エロイム、エッサイム！",
+    "en": "Eloim, Essaim!"
+  },
+  "BATTLE_F-TRICK_SPIRYTUS_000": {
+    "wav": "BATTLE_F-TRICK_SPIRYTUS_000.wav",
+    "jp": "刺激的なの、好きでしょ？",
+    "en": "You like a thrill, don't you?"
+  },
+  "BATTLE_F-TRICK_SPIRYTUS_010": {
+    "wav": "BATTLE_F-TRICK_SPIRYTUS_010.wav",
+    "jp": "オープン・ザ・ヘル！",
+    "en": "Open the gates of Hell!"
+  },
+  "BATTLE_F-TRICK_SUDDENDEATH_000": {
+    "wav": "BATTLE_F-TRICK_SUDDENDEATH_000.wav",
+    "jp": "生きるか死ぬか？ 飲んで死ぬか！",
+    "en": "Do or die? Drink and die!"
+  },
+  "BATTLE_F-TRICK_SUDDENDEATH_010": {
+    "wav": "BATTLE_F-TRICK_SUDDENDEATH_010.wav",
+    "jp": "死ぬ気で飲もうね。死んでいいから！",
+    "en": "Drink like your life depends on it. Dying's allowed, too!"
+  },
+  "BATTLE_F-TRICK_TAX_000": {
+    "wav": "BATTLE_F-TRICK_TAX_000.wav",
+    "jp": "裏切りには、対価を。",
+    "en": "Betrayal has its price."
+  },
+  "BATTLE_F-TRICK_TAX_010": {
+    "wav": "BATTLE_F-TRICK_TAX_010.wav",
+    "jp": "地獄の沙汰もお金次第。",
+    "en": "Even in Hell, money talks."
+  },
+  "BATTLE_F-TRICK_TRIPLE_000": {
+    "wav": "BATTLE_F-TRICK_TRIPLE_000.wav",
+    "jp": "濃いの、好きでしょ！？",
+    "en": "You like it strong, don't you?!"
+  },
+  "BATTLE_F-TRICK_TRIPLE_010": {
+    "wav": "BATTLE_F-TRICK_TRIPLE_010.wav",
+    "jp": "３倍、愉しもうね！",
+    "en": "Let's have three times the fun!"
+  },
+  "BATTLE_TRICK_BREAKTHROUGH_000": {
+    "wav": "BATTLE_TRICK_BREAKTHROUGH_000.wav",
+    "jp": "乱暴なの、好き。",
+    "en": "I like it rough."
+  },
+  "BATTLE_TRICK_BREAKTHROUGH_010": {
+    "wav": "BATTLE_TRICK_BREAKTHROUGH_010.wav",
+    "jp": "もっと、強くして。",
+    "en": "Do it harder."
+  },
+  "BATTLE_TRICK_BREAKTHROUGH_020": {
+    "wav": "BATTLE_TRICK_BREAKTHROUGH_020.wav",
+    "jp": "手加減、しないで。",
+    "en": "Don't go easy on me."
+  },
+  "BATTLE_TRICK_BREAKTHROUGH_030": {
+    "wav": "BATTLE_TRICK_BREAKTHROUGH_030.wav",
+    "jp": "めちゃくちゃにして。",
+    "en": "Wreck me."
+  },
+  "BATTLE_TRICK_CHECK_000": {
+    "wav": "BATTLE_TRICK_CHECK_000.wav",
+    "jp": "ばーん。",
+    "en": "Burn."
+  },
+  "BATTLE_TRICK_CHECK_010": {
+    "wav": "BATTLE_TRICK_CHECK_010.wav",
+    "jp": "良く燃えるでしょ？",
+    "en": "Burns nicely, doesn't it?"
+  },
+  "BATTLE_TRICK_CHECK_020": {
+    "wav": "BATTLE_TRICK_CHECK_020.wav",
+    "jp": "ふぁいあ。",
+    "en": "FIRE."
+  },
+  "BATTLE_TRICK_CHECK_030": {
+    "wav": "BATTLE_TRICK_CHECK_030.wav",
+    "jp": "BOMB！",
+    "en": "BOMB!"
+  },
+  "BATTLE_TRICK_COOLDOWN_000": {
+    "wav": "BATTLE_TRICK_COOLDOWN_000.wav",
+    "jp": "スッキリした？",
+    "en": "Feeling better now?"
+  },
+  "BATTLE_TRICK_COOLDOWN_010": {
+    "wav": "BATTLE_TRICK_COOLDOWN_010.wav",
+    "jp": "いっぱいでたね。",
+    "en": "Look how much came out."
+  },
+  "BATTLE_TRICK_COOLDOWN_020": {
+    "wav": "BATTLE_TRICK_COOLDOWN_020.wav",
+    "jp": "元気になったね。",
+    "en": "You've perked right back up."
+  },
+  "BATTLE_TRICK_COOLDOWN_030": {
+    "wav": "BATTLE_TRICK_COOLDOWN_030.wav",
+    "jp": "まだイけるよね？",
+    "en": "You can go again, can't you?"
+  },
+  "BATTLE_TRICK_DEMONBLESSING_000": {
+    "wav": "BATTLE_TRICK_DEMONBLESSING_000.wav",
+    "jp": "もっとダメにして。",
+    "en": "Ruin me even more."
+  },
+  "BATTLE_TRICK_DEMONBLESSING_010": {
+    "wav": "BATTLE_TRICK_DEMONBLESSING_010.wav",
+    "jp": "もっと堕ちちゃえ。",
+    "en": "Go on, fall deeper."
+  },
+  "BATTLE_TRICK_DEMONBLESSING_020": {
+    "wav": "BATTLE_TRICK_DEMONBLESSING_020.wav",
+    "jp": "ふふ。悪い子。",
+    "en": "Hee hee. Naughty, naughty!"
+  },
+  "BATTLE_TRICK_DEMONBLESSING_030": {
+    "wav": "BATTLE_TRICK_DEMONBLESSING_030.wav",
+    "jp": "もう戻れないよ。",
+    "en": "There's no going back now."
+  },
+  "BATTLE_TRICK_DOPING_000": {
+    "wav": "BATTLE_TRICK_DOPING_000.wav",
+    "jp": "いっぱい入った？",
+    "en": "Did it all go in?"
+  },
+  "BATTLE_TRICK_DOPING_010": {
+    "wav": "BATTLE_TRICK_DOPING_010.wav",
+    "jp": "また、いじるの？",
+    "en": "Playing with it again?"
+  },
+  "BATTLE_TRICK_DOPING_020": {
+    "wav": "BATTLE_TRICK_DOPING_020.wav",
+    "jp": "身体、覚えた？",
+    "en": "Your body remembers it now, doesn't it?"
+  },
+  "BATTLE_TRICK_DOPING_030": {
+    "wav": "BATTLE_TRICK_DOPING_030.wav",
+    "jp": "魔改造だね。",
+    "en": "Talk about a demonic makeover."
+  },
+  "BATTLE_TRICK_HEAVENHELL_000": {
+    "wav": "BATTLE_TRICK_HEAVENHELL_000.wav",
+    "jp": "神様のいうとおり？",
+    "en": "Leaving it up to the gods?"
+  },
+  "BATTLE_TRICK_HEAVENHELL_010": {
+    "wav": "BATTLE_TRICK_HEAVENHELL_010.wav",
+    "jp": "お祈り、届いた？",
+    "en": "Did your prayer get through?"
+  },
+  "BATTLE_TRICK_HEAVENHELL_020": {
+    "wav": "BATTLE_TRICK_HEAVENHELL_020.wav",
+    "jp": "冒涜って良いよね？",
+    "en": "Blasphemy feels good, doesn't it?"
+  },
+  "BATTLE_TRICK_HEAVENHELL_030": {
+    "wav": "BATTLE_TRICK_HEAVENHELL_030.wav",
+    "jp": "神様って、チョロいよね。",
+    "en": "The gods are such pushovers."
+  },
+  "BATTLE_TRICK_MADNESSBELL_000": {
+    "wav": "BATTLE_TRICK_MADNESSBELL_000.wav",
+    "jp": "変になりそう……。",
+    "en": "I'm starting to feel strange..."
+  },
+  "BATTLE_TRICK_MADNESSBELL_010": {
+    "wav": "BATTLE_TRICK_MADNESSBELL_010.wav",
+    "jp": "乱されちゃうかも……。",
+    "en": "I might come undone..."
+  },
+  "BATTLE_TRICK_MADNESSBELL_020": {
+    "wav": "BATTLE_TRICK_MADNESSBELL_020.wav",
+    "jp": "頭、とろけちゃう……。",
+    "en": "My head's melting..."
+  },
+  "BATTLE_TRICK_MADNESSBELL_030": {
+    "wav": "BATTLE_TRICK_MADNESSBELL_030.wav",
+    "jp": "頭、ばかになっちゃう……。",
+    "en": "My brain's turning to mush..."
+  },
+  "BATTLE_TRICK_PUKEYKISS_000": {
+    "wav": "BATTLE_TRICK_PUKEYKISS_000.wav",
+    "jp": "……ダーリン……？",
+    "en": "Darling...?"
+  },
+  "BATTLE_TRICK_PUKEYKISS_001": {
+    "wav": "BATTLE_TRICK_PUKEYKISS_001.wav",
+    "jp": "……えっ……！？ ちょっ……まっ……キス……！？",
+    "en": "Huh?! W-Wait... a kiss?!"
+  },
+  "BATTLE_TRICK_PUKEYKISS_010": {
+    "wav": "BATTLE_TRICK_PUKEYKISS_010.wav",
+    "jp": "……吐きそう……？",
+    "en": "Feeling sick...?"
+  },
+  "BATTLE_TRICK_PUKEYKISS_011": {
+    "wav": "BATTLE_TRICK_PUKEYKISS_011.wav",
+    "jp": "……ほぇ……！？ ちょっ……まっ……コッチ……！？",
+    "en": "Wha?! W-Wait, over here?!"
+  },
+  "BATTLE_TRICK_PUKEYKISS_020": {
+    "wav": "BATTLE_TRICK_PUKEYKISS_020.wav",
+    "jp": "……ダーリン……？",
+    "en": "Darling...?"
+  },
+  "BATTLE_TRICK_PUKEYKISS_021": {
+    "wav": "BATTLE_TRICK_PUKEYKISS_021.wav",
+    "jp": "……えっ……！？ 待っ……目が……怖いけど……！？",
+    "en": "Huh?! W-Wait, your eyes... You're scaring me!"
+  },
+  "BATTLE_TRICK_PUKEYKISS_030": {
+    "wav": "BATTLE_TRICK_PUKEYKISS_030.wav",
+    "jp": "……逝きそう……？",
+    "en": "About to... finish?"
+  },
+  "BATTLE_TRICK_PUKEYKISS_031": {
+    "wav": "BATTLE_TRICK_PUKEYKISS_031.wav",
+    "jp": "……なに？ えっ……そこ……ダメ……！？",
+    "en": "What? Huh... not there... no!"
+  },
+  "BATTLE_TRICK_RESETSHOT_000": {
+    "wav": "BATTLE_TRICK_RESETSHOT_000.wav",
+    "jp": "いい案、出た？",
+    "en": "Any bright ideas pop out?"
+  },
+  "BATTLE_TRICK_RESETSHOT_010": {
+    "wav": "BATTLE_TRICK_RESETSHOT_010.wav",
+    "jp": "キマっちゃった？",
+    "en": "Did that do the trick?"
+  },
+  "BATTLE_TRICK_RESETSHOT_020": {
+    "wav": "BATTLE_TRICK_RESETSHOT_020.wav",
+    "jp": "いいの、当たった？",
+    "en": "Did you hit a good one?"
+  },
+  "BATTLE_TRICK_RESETSHOT_030": {
+    "wav": "BATTLE_TRICK_RESETSHOT_030.wav",
+    "jp": "ぶっとんじゃった？",
+    "en": "Blew your mind?"
+  },
+  "BATTLE_TRICK_TWOHAND_000": {
+    "wav": "BATTLE_TRICK_TWOHAND_000.wav",
+    "jp": "欲張りさん。",
+    "en": "Someone's greedy."
+  },
+  "BATTLE_TRICK_TWOHAND_010": {
+    "wav": "BATTLE_TRICK_TWOHAND_010.wav",
+    "jp": "両手で愛して。",
+    "en": "Love me with both hands."
+  },
+  "BATTLE_TRICK_TWOHAND_020": {
+    "wav": "BATTLE_TRICK_TWOHAND_020.wav",
+    "jp": "我慢しないで……。",
+    "en": "Don't hold back..."
+  },
+  "BATTLE_TRICK_TWOHAND_030": {
+    "wav": "BATTLE_TRICK_TWOHAND_030.wav",
+    "jp": "いっぱい求めて。",
+    "en": "Crave more. Lots more."
+  },
+  "BATTLE_WIN_PHASE000_000": {
+    "wav": "BATTLE_WIN_PHASE000_000.wav",
+    "jp": "おろろろろ……。",
+    "en": "Bleeeurgh..."
+  },
+  "BATTLE_WIN_PHASE000_010": {
+    "wav": "BATTLE_WIN_PHASE000_010.wav",
+    "jp": "うぉぇ〜〜〜……。",
+    "en": "Uuurgh..."
+  },
+  "BATTLE_WIN_PHASE000_020": {
+    "wav": "BATTLE_WIN_PHASE000_020.wav",
+    "jp": "うげぇ〜〜〜……。",
+    "en": "Hueeergh..."
+  },
+  "BATTLE_WIN_PHASE010_000": {
+    "wav": "BATTLE_WIN_PHASE010_000.wav",
+    "jp": "ウッ……！！",
+    "en": "Hurk!"
+  },
+  "BATTLE_WIN_PHASE010_010": {
+    "wav": "BATTLE_WIN_PHASE010_010.wav",
+    "jp": "無理……！！",
+    "en": "Too much!"
+  },
+  "BATTLE_WIN_PHASE010_020": {
+    "wav": "BATTLE_WIN_PHASE010_020.wav",
+    "jp": "うぷ……！！",
+    "en": "Urp!"
+  },
+  "BATTLE_WIN_PHASE010_030": {
+    "wav": "BATTLE_WIN_PHASE010_030.wav",
+    "jp": "ギブ……。",
+    "en": "I give up..."
+  },
+  "BATTLE_WIN_PHASE010_040": {
+    "wav": "BATTLE_WIN_PHASE010_040.wav",
+    "jp": "ぐぅぅ……！！",
+    "en": "Nnngh!"
+  },
+  "BATTLE_WIN_PHASE040_000": {
+    "wav": "BATTLE_WIN_PHASE040_000.wav",
+    "jp": "うぎゃぁ……！！",
+    "en": "Aaaagh!"
+  },
+  "BATTLE_WIN_PHASE040_010": {
+    "wav": "BATTLE_WIN_PHASE040_010.wav",
+    "jp": "ダメ……！！",
+    "en": "No!"
+  },
+  "BAR_TALK_CHALLENGE_000_000": {
+    "wav": "BAR_TALK_CHALLENGE_000_000.wav",
+    "jp": "ダーリンには、わたしを欲張りにする才能があるね。",
+    "en": "You have a knack for making me greedy, Darling."
+  },
+  "BAR_TALK_CHALLENGE_000_010": {
+    "wav": "BAR_TALK_CHALLENGE_000_010.wav",
+    "jp": "好きになるだけじゃ足りなくて、好きになってほしくなっちゃう。",
+    "en": "Loving you isn't enough. I can't help wanting you to love me back."
+  },
+  "BAR_TALK_CHALLENGE_010_000": {
+    "wav": "BAR_TALK_CHALLENGE_010_000.wav",
+    "jp": "現実って、おかしいよね。",
+    "en": "Reality's got it all wrong, hasn't it?"
+  },
+  "BAR_TALK_CHALLENGE_010_010": {
+    "wav": "BAR_TALK_CHALLENGE_010_010.wav",
+    "jp": "悪魔のわたしにはわかるのに。 あなたの魂が、こんなにも綺麗だってこと。",
+    "en": "Even a demon like me can see how beautiful your soul is."
+  },
+  "BAR_TALK_CHALLENGE_020_000": {
+    "wav": "BAR_TALK_CHALLENGE_020_000.wav",
+    "jp": "ダーリンのこと、知りたいな。ひとつわかったら、きっと、もっと知りたくなるんだろうね。",
+    "en": "I want to know all about you, Darling. I bet every little thing I learn will just make me want to know more."
+  },
+  "BAR_TALK_CHALLENGE_020_010": {
+    "wav": "BAR_TALK_CHALLENGE_020_010.wav",
+    "jp": "全部わかったら？ えへへ。その全部を、大好きになりたいな。",
+    "en": "And once I know everything? Ehehe! I want to love every bit of it."
+  },
+  "BAR_TALK_CHALLENGE_030_000": {
+    "wav": "BAR_TALK_CHALLENGE_030_000.wav",
+    "jp": "ダーリンへの愛情、ちょっと濃すぎるかな？ でも、薄めたくないんだよね。",
+    "en": "Is my love for you a little too strong, Darling? I don't want to water it down, though."
+  },
+  "BAR_TALK_CHALLENGE_030_010": {
+    "wav": "BAR_TALK_CHALLENGE_030_010.wav",
+    "jp": "わたしを原液で味わって欲しいから。",
+    "en": "I want you to savor me undiluted."
+  },
+  "BAR_TALK_CHALLENGE_040_000": {
+    "wav": "BAR_TALK_CHALLENGE_040_000.wav",
+    "jp": "わたしの前では、かっこつけなくてもいいんだよ。",
+    "en": "You don't have to try to look cool around me, you know."
+  },
+  "BAR_TALK_CHALLENGE_040_010": {
+    "wav": "BAR_TALK_CHALLENGE_040_010.wav",
+    "jp": "……かっこよく見えちゃうのは、わたしの都合だから。",
+    "en": "If you look cool to me anyway, that's on me."
+  },
+  "BAR_TALK_CHALLENGE_080_000": {
+    "wav": "BAR_TALK_CHALLENGE_080_000.wav",
+    "jp": "お酒は百薬の長って言うよね……。",
+    "en": "They call liquor the best of a hundred medicines..."
+  },
+  "BAR_TALK_CHALLENGE_080_010": {
+    "wav": "BAR_TALK_CHALLENGE_080_010.wav",
+    "jp": "つまり、お酒を百種類混ぜたら最強のお薬になるってことじゃない？",
+    "en": "So if we mix a hundred kinds of liquor, wouldn't that make the strongest medicine of all?"
+  },
+  "BAR_TALK_CHALLENGE_081_000": {
+    "wav": "BAR_TALK_CHALLENGE_081_000.wav",
+    "jp": "わたし、ボトルキープするの得意なの。",
+    "en": "I'm really good at holding my liquor."
+  },
+  "BAR_TALK_CHALLENGE_081_010": {
+    "wav": "BAR_TALK_CHALLENGE_081_010.wav",
+    "jp": "一晩で何本でも、ボトルの中身をわたしのなかに保管できちゃうから。",
+    "en": "I can hold any number of bottles in a single night. Every last drop, right here inside me."
+  },
+  "BAR_TALK_CHALLENGE_082_000": {
+    "wav": "BAR_TALK_CHALLENGE_082_000.wav",
+    "jp": "空きっ腹にお酒は良くないって知ってる？",
+    "en": "Did you know it's bad to drink on an empty stomach?"
+  },
+  "BAR_TALK_CHALLENGE_082_010": {
+    "wav": "BAR_TALK_CHALLENGE_082_010.wav",
+    "jp": "ダーリン。お酒でお腹いっぱいにしてから飲もうね。",
+    "en": "Let's fill up on liquor before we drink, Darling."
+  },
+  "BAR_TALK_CHALLENGE_083_000": {
+    "wav": "BAR_TALK_CHALLENGE_083_000.wav",
+    "jp": "酔いが回るって言うでしょ？",
+    "en": "They say a drink can make your head spin, right?"
+  },
+  "BAR_TALK_CHALLENGE_083_010": {
+    "wav": "BAR_TALK_CHALLENGE_083_010.wav",
+    "jp": "反対向きにぐるぐる回れば元に戻ると思わない？",
+    "en": "So if you spin round and round the other way, wouldn't that undo it?"
+  },
+  "BAR_TALK_CHALLENGE_084_000": {
+    "wav": "BAR_TALK_CHALLENGE_084_000.wav",
+    "jp": "ダーリン、飲みニケーションって知ってる？",
+    "en": "Ever heard of \"booze bonding,\" Darling?"
+  },
+  "BAR_TALK_CHALLENGE_084_010": {
+    "wav": "BAR_TALK_CHALLENGE_084_010.wav",
+    "jp": "つまり、飲めば飲むほど仲良し！ じゃあ、結婚まであと何杯かな？",
+    "en": "The more we drink, the closer we get! So how many drinks till we get married?"
+  },
+  "BAR_TALK_CHALLENGE_085_000": {
+    "wav": "BAR_TALK_CHALLENGE_085_000.wav",
+    "jp": "二日酔いは昨日の自分からの贈り物……。",
+    "en": "A hangover is a gift from yesterday's you..."
+  },
+  "BAR_TALK_CHALLENGE_085_010": {
+    "wav": "BAR_TALK_CHALLENGE_085_010.wav",
+    "jp": "返品！ 返品を要求しまーす！",
+    "en": "Return to sender! I want a refund!"
+  },
+  "BAR_TALK_CHALLENGE_086_000": {
+    "wav": "BAR_TALK_CHALLENGE_086_000.wav",
+    "jp": "わたし、飲み込みが早いんだ。",
+    "en": "I absorb new things like a sponge."
+  },
+  "BAR_TALK_CHALLENGE_086_010": {
+    "wav": "BAR_TALK_CHALLENGE_086_010.wav",
+    "jp": "お酒に限るけどね！",
+    "en": "Only when it's liquor, though!"
+  },
+  "BAR_TALK_CHALLENGE_087_000": {
+    "wav": "BAR_TALK_CHALLENGE_087_000.wav",
+    "jp": "乾杯！ 完敗！ もう一回乾杯！",
+    "en": "Toast! We're toast! One more toast!"
+  },
+  "BAR_TALK_CHALLENGE_087_010": {
+    "wav": "BAR_TALK_CHALLENGE_087_010.wav",
+    "jp": "負けても勝っても、乾杯できるなんて、地獄って天国だよね！",
+    "en": "Win or lose, we still get to toast. Hell really is Heaven!"
+  },
+  "BAR_TALK_CHALLENGE_088_000": {
+    "wav": "BAR_TALK_CHALLENGE_088_000.wav",
+    "jp": "どんどこどんどこ！ どんどこどーん！",
+    "en": "Dum-daka dum-daka! Dum-daka duuum!"
+  },
+  "BAR_TALK_CHALLENGE_088_010": {
+    "wav": "BAR_TALK_CHALLENGE_088_010.wav",
+    "jp": "えへへ。なんかこう、地獄のお祭りっぽくない？",
+    "en": "Ehehe! Doesn't it have that Hell festival feel?"
+  },
+  "BAR_TALK_CHALLENGE_089_000": {
+    "wav": "BAR_TALK_CHALLENGE_089_000.wav",
+    "jp": "わたし、酔っても絶対に記憶なくさないんだよ！",
+    "en": "I never, ever black out when I'm drunk!"
+  },
+  "BAR_TALK_CHALLENGE_089_010": {
+    "wav": "BAR_TALK_CHALLENGE_089_010.wav",
+    "jp": "なくした記憶なんて覚えてないから！",
+    "en": "Because I don't remember ever blacking out!"
+  },
+  "BAR_TALK_CHALLENGE_090_000": {
+    "wav": "BAR_TALK_CHALLENGE_090_000.wav",
+    "jp": "お酒を飲むと、同じ話を何回もしちゃう人いるよね。",
+    "en": "Some people tell the same story over and over when they drink."
+  },
+  "BAR_TALK_CHALLENGE_090_010": {
+    "wav": "BAR_TALK_CHALLENGE_090_010.wav",
+    "jp": "ところでダーリン、この話何回目だろう？",
+    "en": "By the way, Darling, how many times have I told you this one?"
+  },
+  "BAR_TALK_CHALLENGE_091_000": {
+    "wav": "BAR_TALK_CHALLENGE_091_000.wav",
+    "jp": "わたしは、酔っぱらってもまっすぐ歩けるタイプなんだよ。",
+    "en": "I'm the sort who can walk in a straight line, even when I'm drunk."
+  },
+  "BAR_TALK_CHALLENGE_091_010": {
+    "wav": "BAR_TALK_CHALLENGE_091_010.wav",
+    "jp": "でも、進行方向は選べません。ご容赦ください。",
+    "en": "Direction of travel cannot be selected, however. Thank you for your understanding."
+  },
+  "BAR_TALK_CHALLENGE_092_000": {
+    "wav": "BAR_TALK_CHALLENGE_092_000.wav",
+    "jp": "ダーリン、わたしたちって相性ぴったりだよね？",
+    "en": "We're a perfect match, aren't we, Darling?"
+  },
+  "BAR_TALK_CHALLENGE_092_010": {
+    "wav": "BAR_TALK_CHALLENGE_092_010.wav",
+    "jp": "だってダーリンは飲む係で、わたしも飲む係。完全分業制だね。",
+    "en": "You're in charge of drinking, and I'm in charge of drinking. A perfect division of labor."
+  },
+  "BAR_TALK_CHALLENGE_093_000": {
+    "wav": "BAR_TALK_CHALLENGE_093_000.wav",
+    "jp": "ダーリン！ わたし、今日はもうダメかもしれない……。",
+    "en": "Darling! I think I might be done for tonight..."
+  },
+  "BAR_TALK_CHALLENGE_093_010": {
+    "wav": "BAR_TALK_CHALLENGE_093_010.wav",
+    "jp": "お酒が……お酒が美味しすぎる……。これは深刻な事態かも？",
+    "en": "The liquor... it tastes too good... This could be serious."
+  },
+  "BAR_TALK_CHALLENGE_094_000": {
+    "wav": "BAR_TALK_CHALLENGE_094_000.wav",
+    "jp": "ダーリンへの愛情は、カロリーゼロ。",
+    "en": "My love for you has zero calories, Darling."
+  },
+  "BAR_TALK_CHALLENGE_094_010": {
+    "wav": "BAR_TALK_CHALLENGE_094_010.wav",
+    "jp": "つまり、いくら摂取しても大丈夫。無限飲み放題ってこと。",
+    "en": "So you can have as much as you like. An endless open bar."
+  },
+  "BAR_TALK_CHALLENGE_095_000": {
+    "wav": "BAR_TALK_CHALLENGE_095_000.wav",
+    "jp": "ダーリンのハートを射止めたいなぁ……。",
+    "en": "I'd love to aim straight for your heart, Darling..."
+  },
+  "BAR_TALK_CHALLENGE_095_010": {
+    "wav": "BAR_TALK_CHALLENGE_095_010.wav",
+    "jp": "でも、あなたのハートってどこにあるんだろ？ 肝臓ならわかるんだけどなぁ。",
+    "en": "But where is your heart, anyway? I only know where to find your liver."
+  },
+  "BAR_TALK_CHALLENGE_096_000": {
+    "wav": "BAR_TALK_CHALLENGE_096_000.wav",
+    "jp": "酒は憂いを払う玉箒って言うんだって！",
+    "en": "They say liquor's a jeweled broom that sweeps your worries away!"
+  },
+  "BAR_TALK_CHALLENGE_096_010": {
+    "wav": "BAR_TALK_CHALLENGE_096_010.wav",
+    "jp": "ふふ、なに言ってるのかわからないよね。",
+    "en": "Hee hee. No idea what that's supposed to mean, huh?"
+  },
+  "BAR_TALK_CHALLENGE_097_000": {
+    "wav": "BAR_TALK_CHALLENGE_097_000.wav",
+    "jp": "恋に落ちるのと、酔って倒れるのって、ちょっと似てるよね。",
+    "en": "Falling in love and falling over drunk... they're kinda similar, aren't they?"
+  },
+  "BAR_TALK_CHALLENGE_097_010": {
+    "wav": "BAR_TALK_CHALLENGE_097_010.wav",
+    "jp": "どっちもダーリンのせい、ってことにしていい？",
+    "en": "Can I blame you for both, Darling?"
+  },
+  "BAR_TALK_CHALLENGE_099_000": {
+    "wav": "BAR_TALK_CHALLENGE_099_000.wav",
+    "jp": "ダーリン、わたし、お酒の悪魔を引退したらどうなるのかな？",
+    "en": "What would happen if I retired from being the demon of drink, Darling?"
+  },
+  "BAR_TALK_CHALLENGE_099_010": {
+    "wav": "BAR_TALK_CHALLENGE_099_010.wav",
+    "jp": "ただの女の子になっちゃう？ ……えへへ、それならダーリンのお嫁さんに就職しようかな！",
+    "en": "Would I just be an ordinary girl? Ehehe... Then I could get a new job as your wife!"
+  },
+  "BAR_TALK_CHALLENGE_100_000": {
+    "wav": "BAR_TALK_CHALLENGE_100_000.wav",
+    "jp": "「酔生夢死」っていう四字熟語、知ってる？",
+    "en": "Ever heard the old saying \"Live drunk, die dreaming\"?"
+  },
+  "BAR_TALK_CHALLENGE_100_010": {
+    "wav": "BAR_TALK_CHALLENGE_100_010.wav",
+    "jp": "酔って、夢を見て、死ぬ……。あれ？ わたしたちのデートプランと一緒じゃない？",
+    "en": "Get drunk, dream, die... Huh? Isn't that our date plan?"
+  },
+  "BAR_TALK_CHALLENGE_101_000": {
+    "wav": "BAR_TALK_CHALLENGE_101_000.wav",
+    "jp": "ふぁむふぁむふぁむふぁむ。",
+    "en": "Femme femme femme femme."
+  },
+  "BAR_TALK_CHALLENGE_101_010": {
+    "wav": "BAR_TALK_CHALLENGE_101_010.wav",
+    "jp": "ふぁむ。",
+    "en": "Femme."
+  },
+  "BAR_TALK_CHALLENGE_103_000": {
+    "wav": "BAR_TALK_CHALLENGE_103_000.wav",
+    "jp": "ダーリン、乾杯するときにグラスを高く掲げるのって、どうしてだろう？",
+    "en": "Why do people raise their glasses so high when they toast, Darling?"
+  },
+  "BAR_TALK_CHALLENGE_103_010": {
+    "wav": "BAR_TALK_CHALLENGE_103_010.wav",
+    "jp": "あっ、わかった！ 天国に見せびらかしてるんだね！ もっと高く、もっと高く！",
+    "en": "Oh, I know! They're showing off to Heaven! Higher, higher!"
+  },
+  "BAR_TALK_PHASE000_000_000": {
+    "wav": "BAR_TALK_PHASE000_000_000.wav",
+    "jp": "ダーリンは、パンデモニウムでうさぎを見たことある？ あのうさぎって……。",
+    "en": "Darling, have you ever seen a bunny in Pandemonium? That bunny..."
+  },
+  "BAR_TALK_PHASE000_000_010": {
+    "wav": "BAR_TALK_PHASE000_000_010.wav",
+    "jp": "一体、なんなんだろうね？",
+    "en": "What on earth is it, anyway?"
+  },
+  "BAR_TALK_PHASE000_010_000": {
+    "wav": "BAR_TALK_PHASE000_010_000.wav",
+    "jp": "あなたと乾杯できる、この時間がしあわせ。",
+    "en": "These moments, sharing a toast with you... they make me happy."
+  },
+  "BAR_TALK_PHASE000_010_010": {
+    "wav": "BAR_TALK_PHASE000_010_010.wav",
+    "jp": "こんなこと、ほかの誰にも言わないよ。 わたし、安い悪魔じゃないんだから。",
+    "en": "I don't say that to just anyone, you know. I'm not some cheap demon."
+  },
+  "BAR_TALK_PHASE000_020_000": {
+    "wav": "BAR_TALK_PHASE000_020_000.wav",
+    "jp": "ダーリン。ダーリン。ダーリン。",
+    "en": "Darling. Darling. Darling."
+  },
+  "BAR_TALK_PHASE000_020_010": {
+    "wav": "BAR_TALK_PHASE000_020_010.wav",
+    "jp": "えへへ、ちょっと呼んでみただけ。 だ〜いすきだよ。",
+    "en": "Ehehe! I just felt like saying your name. I looove you."
+  },
+  "BAR_TALK_PHASE000_030_000": {
+    "wav": "BAR_TALK_PHASE000_030_000.wav",
+    "jp": "乾杯って、不思議だよね。ひとりでもお酒は飲めるのに。",
+    "en": "Toasting is funny, isn't it? You can drink perfectly well on your own."
+  },
+  "BAR_TALK_PHASE000_030_010": {
+    "wav": "BAR_TALK_PHASE000_030_010.wav",
+    "jp": "ふたりでグラスを合わせるだけで、このひとときがより美味しくなるんだから。",
+    "en": "But just clinking our glasses together makes the moment taste even sweeter."
+  },
+  "BAR_TALK_PHASE000_040_000": {
+    "wav": "BAR_TALK_PHASE000_040_000.wav",
+    "jp": "ダーリン、苦手なお酒はある？",
+    "en": "Are there any drinks you don't like, Darling?"
+  },
+  "BAR_TALK_PHASE000_040_010": {
+    "wav": "BAR_TALK_PHASE000_040_010.wav",
+    "jp": "好きなものだけじゃなくて、嫌いなものも知りたいな。",
+    "en": "I want to know what you hate, too. Not just what you love."
+  },
+  "BAR_TALK_PHASE000_050_000": {
+    "wav": "BAR_TALK_PHASE000_050_000.wav",
+    "jp": "『休肝日』って、肝臓を休ませる日ってことだよね？",
+    "en": "Everyone says your liver needs a day off now and then, right?"
+  },
+  "BAR_TALK_PHASE000_050_010": {
+    "wav": "BAR_TALK_PHASE000_050_010.wav",
+    "jp": "せっかくの休みなんだから、楽しく飲まないと嘘だよね！",
+    "en": "But what's a day off without a nice drink to enjoy it?"
+  },
+  "BAR_TALK_PHASE000_060_000": {
+    "wav": "BAR_TALK_PHASE000_060_000.wav",
+    "jp": "地獄のお酒はお気に召した？",
+    "en": "Is Hell's liquor to your liking?"
+  },
+  "BAR_TALK_PHASE000_060_010": {
+    "wav": "BAR_TALK_PHASE000_060_010.wav",
+    "jp": "罪こそが、蜜の味。 とくべつなスピリットを原料にしているからね。",
+    "en": "Sin tastes sweeter than honey. We make it with some very special spirits, you see."
+  },
+  "BAR_TALK_PHASE000_070_000": {
+    "wav": "BAR_TALK_PHASE000_070_000.wav",
+    "jp": "がんばることも、まともなことも、悪くはないよ。 でも、がんばらないことも、狂ってることも、悪くはないよね。",
+    "en": "There's nothing wrong with working hard or being sensible. But there's nothing wrong with taking it easy or going crazy, either."
+  },
+  "BAR_TALK_PHASE000_070_010": {
+    "wav": "BAR_TALK_PHASE000_070_010.wav",
+    "jp": "あなたは、あなたのままで、なにも悪くない。",
+    "en": "There's nothing wrong with you, just the way you are."
+  },
+  "BAR_TALK_PHASE000_080_000": {
+    "wav": "BAR_TALK_PHASE000_080_000.wav",
+    "jp": "あの奥の部屋には、あんまり入ってほしくないな。",
+    "en": "I'd rather you didn't go into that back room."
+  },
+  "BAR_TALK_PHASE000_080_010": {
+    "wav": "BAR_TALK_PHASE000_080_010.wav",
+    "jp": "見られたくないものがあるの。今のわたしには、もう似合わないもの。",
+    "en": "There are things I don't want you to see. Things that don't suit who I am anymore."
+  },
+  "BAR_TALK_PHASE000_090_000": {
+    "wav": "BAR_TALK_PHASE000_090_000.wav",
+    "jp": "お酒は飲んでも飲まれるな、って言うけど……。",
+    "en": "They say you should drink the liquor, not let the liquor drink you..."
+  },
+  "BAR_TALK_PHASE000_090_010": {
+    "wav": "BAR_TALK_PHASE000_090_010.wav",
+    "jp": "ダーリン、わたしになら飲まれても良いと思わない？",
+    "en": "But you wouldn't mind letting me drink you up, would you, Darling?"
+  },
+  "BAR_TALK_PHASE000_100_000": {
+    "wav": "BAR_TALK_PHASE000_100_000.wav",
+    "jp": "ニンゲンはそれぞれの地獄を頭のなかに飼ってるの。 そして、地獄に応じた悪魔がいるの。",
+    "en": "Humans keep their own little Hells inside their heads. And each Hell has a demon to match."
+  },
+  "BAR_TALK_PHASE000_100_010": {
+    "wav": "BAR_TALK_PHASE000_100_010.wav",
+    "jp": "お酒であったり、恋愛であったり、 電波であったり……いろいろとね？",
+    "en": "Drink, romance, radio waves... all sorts, you know?"
+  },
+  "BAR_TALK_PHASE000_110_000": {
+    "wav": "BAR_TALK_PHASE000_110_000.wav",
+    "jp": "ねぇ、ダーリン。わたし、気づいちゃった。",
+    "en": "Hey, Darling, I've just realized something."
+  },
+  "BAR_TALK_PHASE000_110_010": {
+    "wav": "BAR_TALK_PHASE000_110_010.wav",
+    "jp": "お酒を注ぐとグラスが重くなるのに、飲むと気持ちが軽くなるのって、この世の神秘だよね。",
+    "en": "Pouring a drink makes your glass heavier, but drinking it makes your heart lighter. One of life's great mysteries."
+  },
+  "BAR_TALK_PHASE000_120_000": {
+    "wav": "BAR_TALK_PHASE000_120_000.wav",
+    "jp": "ダーリン、ハッピーアワーって知ってる？",
+    "en": "Have you heard of happy hour, Darling?"
+  },
+  "BAR_TALK_PHASE000_120_010": {
+    "wav": "BAR_TALK_PHASE000_120_010.wav",
+    "jp": "パンデモニウムは２４時間ハッピーアワーだよ？ 毎日ハッピー！",
+    "en": "That's one happy hour, right? Repeat it twenty-four times, and every day's a happy day!"
+  },
+  "BAR_TALK_PHASE000_130_000": {
+    "wav": "BAR_TALK_PHASE000_130_000.wav",
+    "jp": "ダーリン！ お酒って「寝かせる」と美味しくなるんだって。",
+    "en": "Darling! They say liquor tastes better if you let it rest."
+  },
+  "BAR_TALK_PHASE000_130_010": {
+    "wav": "BAR_TALK_PHASE000_130_010.wav",
+    "jp": "わたしも――寝れば寝るほど、魅力的な悪魔になるかも？",
+    "en": "So if I get lots of beauty sleep, maybe I'll be an even more irresistible demon?"
+  },
+  "BAR_TALK_PHASE000_140_000": {
+    "wav": "BAR_TALK_PHASE000_140_000.wav",
+    "jp": "一日一杯が目標？",
+    "en": "Aiming for one drink a day?"
+  },
+  "BAR_TALK_PHASE000_140_010": {
+    "wav": "BAR_TALK_PHASE000_140_010.wav",
+    "jp": "……よし！ 一杯目のノルマ達成！ 次の一杯に進もー！",
+    "en": "All right! Quota met! On to the next one!"
+  },
+  "BAR_TALK_PHASE000_150_000": {
+    "wav": "BAR_TALK_PHASE000_150_000.wav",
+    "jp": "うぇいうぇいうぇいうぇーい！ うぇーい！",
+    "en": "Whoo whoo whoo whooo! Whooo!"
+  },
+  "BAR_TALK_PHASE000_150_010": {
+    "wav": "BAR_TALK_PHASE000_150_010.wav",
+    "jp": "……ねぇ、ダーリン。「うぇい」って、いったいなんなの？",
+    "en": "Hey, Darling... what does \"whoo\" even mean?"
+  },
+  "BAR_TALK_PHASE000_160_000": {
+    "wav": "BAR_TALK_PHASE000_160_000.wav",
+    "jp": "ダーリン、ストレートって、正直者のお酒なんだよね？",
+    "en": "Drinking straight is for straight shooters, right, Darling?"
+  },
+  "BAR_TALK_PHASE000_160_010": {
+    "wav": "BAR_TALK_PHASE000_160_010.wav",
+    "jp": "じゃあ、わたしもストレートに言うね！ だぁい好き！",
+    "en": "Then I'll tell it to you straight, too! I looove you!"
+  },
+  "BAR_TALK_PHASE000_170_000": {
+    "wav": "BAR_TALK_PHASE000_170_000.wav",
+    "jp": "ちょい飲みって、ちょっとだけ飲むことなんでしょ？",
+    "en": "A quick drink means you only have a little, right?"
+  },
+  "BAR_TALK_PHASE000_170_010": {
+    "wav": "BAR_TALK_PHASE000_170_010.wav",
+    "jp": "じゃあ、ちょっとをいっぱい集めたら……いっぱい飲める！ 数学！",
+    "en": "So if I have lots of quick drinks... that adds up to a lot! Math!"
+  },
+  "BAR_TALK_PHASE000_180_000": {
+    "wav": "BAR_TALK_PHASE000_180_000.wav",
+    "jp": "ダーリン。二日酔いって、二日目になるから起こるんだよね？",
+    "en": "A hangover only happens the morning after, right, Darling?"
+  },
+  "BAR_TALK_PHASE000_180_010": {
+    "wav": "BAR_TALK_PHASE000_180_010.wav",
+    "jp": "つまり今日を終わらせなければいいんだよ。ふふ、これで無限に乾杯できるね！",
+    "en": "So we just have to keep today from ending. Hee hee! Now we can toast forever!"
+  },
+  "BAR_TALK_PHASE000_190_000": {
+    "wav": "BAR_TALK_PHASE000_190_000.wav",
+    "jp": "ダーリン、三択問題だよ。 わたしのこと、好き？ 大好き？ それとも愛してる？",
+    "en": "Here's a multiple-choice question, Darling. Do you like me? Really like me? Or love me?"
+  },
+  "BAR_TALK_PHASE000_190_010": {
+    "wav": "BAR_TALK_PHASE000_190_010.wav",
+    "jp": "……あれ？ 全部正解だった？",
+    "en": "Oh? Were all the answers right?"
+  },
+  "BAR_TALK_PHASE000_200_000": {
+    "wav": "BAR_TALK_PHASE000_200_000.wav",
+    "jp": "ニンゲンの頭の中では、天使と悪魔が常にケンカしてるんでしょ？",
+    "en": "There's always an angel and a demon fighting inside every human's head, right?"
+  },
+  "BAR_TALK_PHASE000_200_010": {
+    "wav": "BAR_TALK_PHASE000_200_010.wav",
+    "jp": "天使は「もう一杯！」、悪魔は「もう二杯！」って、ね。",
+    "en": "The angel says, \"One more drink!\" And the demon says, \"Two more drinks!\""
+  },
+  "BAR_TALK_PHASE000_210_000": {
+    "wav": "BAR_TALK_PHASE000_210_000.wav",
+    "jp": "お酒は節度を持って飲みましょうって言うけど……。",
+    "en": "They say to drink in moderation..."
+  },
+  "BAR_TALK_PHASE000_210_010": {
+    "wav": "BAR_TALK_PHASE000_210_010.wav",
+    "jp": "ねぇ、ダーリン。節度ってどこに売ってるの？",
+    "en": "Hey, Darling, where can I buy some moderation?"
+  },
+  "BAR_TALK_PHASE000_220_000": {
+    "wav": "BAR_TALK_PHASE000_220_000.wav",
+    "jp": "ダーリンは、お酒の弱点って知ってる？",
+    "en": "Do you know liquor's one weakness, Darling?"
+  },
+  "BAR_TALK_PHASE000_220_010": {
+    "wav": "BAR_TALK_PHASE000_220_010.wav",
+    "jp": "飲めばなくなる！ つまり、わたしはお酒より強い！",
+    "en": "Drink it, and it's gone! That means I'm stronger than liquor!"
+  },
+  "BAR_TALK_PHASE000_230_000": {
+    "wav": "BAR_TALK_PHASE000_230_000.wav",
+    "jp": "「乾杯！」って言いすぎて、ゲシュタルト崩壊してきたんだよね。 なにか別のコールを思いつければいいんだけど……。",
+    "en": "I've said \"Cheers!\" so much the word's starting to lose all meaning. If only I could come up with something else to say..."
+  },
+  "BAR_TALK_PHASE000_230_010": {
+    "wav": "BAR_TALK_PHASE000_230_010.wav",
+    "jp": "りむ・で・らてんと！ とか？ あはは。これじゃ別の悪魔の決め台詞になっちゃうね。",
+    "en": "Rim de Lacent! How about that? Ahaha. That'd be another demon's catchphrase."
+  },
+  "BAR_TALK_PHASE000_240_000": {
+    "wav": "BAR_TALK_PHASE000_240_000.wav",
+    "jp": "ウイスキーには「天使の分け前」っていうものがあるんだって。",
+    "en": "Apparently, whisky has something called the \"angel's share.\""
+  },
+  "BAR_TALK_PHASE000_240_010": {
+    "wav": "BAR_TALK_PHASE000_240_010.wav",
+    "jp": "……悪魔の取り分は！？",
+    "en": "Where's the demon's share?!"
+  },
+  "BAR_TALK_PHASE000_250_000": {
+    "wav": "BAR_TALK_PHASE000_250_000.wav",
+    "jp": "昔のわたしはニンゲンの祈りに応えるのがお仕事だったんだ。",
+    "en": "It used to be my job to answer human prayers."
+  },
+  "BAR_TALK_PHASE000_250_010": {
+    "wav": "BAR_TALK_PHASE000_250_010.wav",
+    "jp": "だからダーリンの願い事は、聞く前にわかっちゃう！ ……わたしといたい、でしょ？",
+    "en": "So I know what you wish for before you even ask, Darling! You want to stay with me, right?"
+  },
+  "BAR_TALK_PHASE010_000_000": {
+    "wav": "BAR_TALK_PHASE010_000_000.wav",
+    "jp": "パンデモニウムに訪れる魂はみんな、 現実の苦しみからの救いを求めてるの。",
+    "en": "Every soul that comes to Pandemonium is looking for relief from the pain of reality."
+  },
+  "BAR_TALK_PHASE010_000_010": {
+    "wav": "BAR_TALK_PHASE010_000_010.wav",
+    "jp": "ダーリンの魂は、こんなにも綺麗なのに。 現実って、理不尽なところなんだね。",
+    "en": "Your soul is so beautiful, Darling. Reality really is an unfair place, isn't it?"
+  },
+  "BAR_TALK_PHASE010_010_000": {
+    "wav": "BAR_TALK_PHASE010_010_000.wav",
+    "jp": "救われたいと言われて、望まれて手を伸ばしたはずなのに、 みんな、お酒のことを悪く言うの。",
+    "en": "They asked me to save them. I only reached out because they wanted me to. But everyone speaks so badly of liquor."
+  },
+  "BAR_TALK_PHASE010_010_010": {
+    "wav": "BAR_TALK_PHASE010_010_010.wav",
+    "jp": "わたしはただ、救いを求めるニンゲンに、 グラスを勧めただけなのにね。",
+    "en": "All I did was offer a glass to humans looking for salvation."
+  },
+  "BAR_TALK_PHASE010_020_000": {
+    "wav": "BAR_TALK_PHASE010_020_000.wav",
+    "jp": "昔はね、祈ってくれたニンゲンに、明日も笑ってほしかったの。",
+    "en": "I used to want the humans who prayed to me to smile again tomorrow."
+  },
+  "BAR_TALK_PHASE010_020_010": {
+    "wav": "BAR_TALK_PHASE010_020_010.wav",
+    "jp": "今は明日なんて来なくてもいいから、笑ってほしいと思ってる。おかしいよね。",
+    "en": "Now I just want them to smile, even if tomorrow never comes. Funny, isn't it?"
+  },
+  "BAR_TALK_PHASE010_030_000": {
+    "wav": "BAR_TALK_PHASE010_030_000.wav",
+    "jp": "ねぇ、ダーリン。わたし、あなたと何度もお別れした夢を見るの。",
+    "en": "Hey, Darling. I keep dreaming that we've said goodbye, over and over."
+  },
+  "BAR_TALK_PHASE010_030_010": {
+    "wav": "BAR_TALK_PHASE010_030_010.wav",
+    "jp": "でも、いつも最後には、またここで乾杯するんだよね。不思議な夢でしょ？",
+    "en": "But in the end, we always wind up toasting here again. Strange dreams, huh?"
+  },
+  "BAR_TALK_PHASE010_040_000": {
+    "wav": "BAR_TALK_PHASE010_040_000.wav",
+    "jp": "昔はね、わたしの名前を呼ぶ声が、祈りに聞こえたの。",
+    "en": "Once, the voices calling my name sounded like prayers."
+  },
+  "BAR_TALK_PHASE010_040_010": {
+    "wav": "BAR_TALK_PHASE010_040_010.wav",
+    "jp": "今は、祈りなのか呪いなのか、ちょっと聞き分けるのが怖いな。",
+    "en": "Now I'm a little afraid to listen closely enough to tell whether they're prayers or curses."
+  },
+  "BAR_TALK_PHASE010_050_000": {
+    "wav": "BAR_TALK_PHASE010_050_000.wav",
+    "jp": "誰かを幸せにしたかっただけなのに、どうしてだろうね。",
+    "en": "All I wanted was to make someone happy. Why does it turn out like this?"
+  },
+  "BAR_TALK_PHASE010_050_010": {
+    "wav": "BAR_TALK_PHASE010_050_010.wav",
+    "jp": "わたしが差し出すものは、いつも、誰かを不幸にしちゃう。",
+    "en": "Whatever I offer always ends up making someone miserable."
+  },
+  "BAR_TALK_PHASE010_060_000": {
+    "wav": "BAR_TALK_PHASE010_060_000.wav",
+    "jp": "天国で奴隷となるより、地獄で王となるほうがよい なんて言葉があるけど……。",
+    "en": "\"Better to reign in Hell than serve in Heaven.\" That's how the saying goes, but..."
+  },
+  "BAR_TALK_PHASE010_060_010": {
+    "wav": "BAR_TALK_PHASE010_060_010.wav",
+    "jp": "現実で奴隷となるより、地獄でダーリンとなるほうがよい って思わない？",
+    "en": "\"Better to be my Darling in Hell than serve in reality.\" Don't you think?"
+  },
+  "BAR_TALK_PHASE010_070_000": {
+    "wav": "BAR_TALK_PHASE010_070_000.wav",
+    "jp": "ニンゲンって愚かだよね。",
+    "en": "Humans are so foolish, aren't they?"
+  },
+  "BAR_TALK_PHASE010_070_010": {
+    "wav": "BAR_TALK_PHASE010_070_010.wav",
+    "jp": "神に祈るより、 グラスを掲げたほうが幸せになれるのに。",
+    "en": "They'd be happier raising a glass than praying to a god."
+  },
+  "BAR_TALK_PHASE010_080_000": {
+    "wav": "BAR_TALK_PHASE010_080_000.wav",
+    "jp": "ダーリンって、美味しそうにお酒を飲むよね。",
+    "en": "You always look like you're really enjoying your drink, Darling."
+  },
+  "BAR_TALK_PHASE010_080_010": {
+    "wav": "BAR_TALK_PHASE010_080_010.wav",
+    "jp": "ふふ、嬉しい。わたし、 悪魔でも、誰かを救えるって証明したかったから。",
+    "en": "Hee hee! That makes me happy. I wanted to prove that even a demon could save someone."
+  },
+  "BAR_TALK_PHASE010_090_000": {
+    "wav": "BAR_TALK_PHASE010_090_000.wav",
+    "jp": "こうやって、ただ誰かと愉しむために、 一杯を飲み交わすなんて、いつ以来かな。",
+    "en": "When was the last time I shared a drink like this, just to enjoy someone's company?"
+  },
+  "BAR_TALK_PHASE010_090_010": {
+    "wav": "BAR_TALK_PHASE010_090_010.wav",
+    "jp": "ダーリン、ありがとう。 悪魔になってから、ずっと忘れてたよ。こういう時間。",
+    "en": "Thank you, Darling. Ever since I became a demon, I'd forgotten what moments like these felt like."
+  },
+  "BAR_TALK_PHASE010_100_000": {
+    "wav": "BAR_TALK_PHASE010_100_000.wav",
+    "jp": "ダーリンが存在してくれて、うれしい。",
+    "en": "I'm so glad you exist, Darling."
+  },
+  "BAR_TALK_PHASE010_100_010": {
+    "wav": "BAR_TALK_PHASE010_100_010.wav",
+    "jp": "わたしには記念日なんてないけど、 あなたとはじめて乾杯できた日は、記念日かも？",
+    "en": "I don't have any anniversaries, but maybe the day we first toasted together could be one?"
+  },
+  "BAR_TALK_PHASE010_110_000": {
+    "wav": "BAR_TALK_PHASE010_110_000.wav",
+    "jp": "ダーリン。わたしは乾杯が好き。 ダーリン。わたしは乾杯が大好き！",
+    "en": "Darling, I like toasts. No, Darling, I LOVE TOASTS!"
+  },
+  "BAR_TALK_PHASE010_110_010": {
+    "wav": "BAR_TALK_PHASE010_110_010.wav",
+    "jp": "祝杯も！ やけ酒も！ 迎え酒も！ ぜんぶ、ぜーんぶ！ ……え、ダーリンも？ よろしい、ならば乾杯だ！",
+    "en": "Celebrating! Drowning our sorrows! Hair of the dog! All of it, aaall of it! Huh? You too, Darling? Very well. Then a \"toast\" is what you shall have!"
+  },
+  "BAR_TALK_PHASE010_120_000": {
+    "wav": "BAR_TALK_PHASE010_120_000.wav",
+    "jp": "苦しんでいるニンゲンは、明日を幸せにしてほしいのかな。",
+    "en": "Do humans who are suffering want someone to make tomorrow happier?"
+  },
+  "BAR_TALK_PHASE010_120_010": {
+    "wav": "BAR_TALK_PHASE010_120_010.wav",
+    "jp": "それとも、今夜だけでも苦しみを忘れたいのかな。",
+    "en": "Or do they just want to forget the pain, even if it's only for tonight?"
+  },
+  "BAR_TALK_PHASE010_130_000": {
+    "wav": "BAR_TALK_PHASE010_130_000.wav",
+    "jp": "ニンゲンって、赦してほしいときほど、自分を責めるの。",
+    "en": "The more humans want forgiveness, the harder they are on themselves."
+  },
+  "BAR_TALK_PHASE010_130_010": {
+    "wav": "BAR_TALK_PHASE010_130_010.wav",
+    "jp": "わたしが何杯飲ませたって、自分のことだけは赦せないままなんだよね。",
+    "en": "No matter how many drinks I give them, they still can't forgive themselves."
+  },
+  "BAR_TALK_PHASE010_140_000": {
+    "wav": "BAR_TALK_PHASE010_140_000.wav",
+    "jp": "ダーリン。わたし、ニンゲンのことは詳しいつもりなんだ。",
+    "en": "I like to think I know a lot about humans, Darling."
+  },
+  "BAR_TALK_PHASE010_140_010": {
+    "wav": "BAR_TALK_PHASE010_140_010.wav",
+    "jp": "でも、現実でニンゲンが幸せになる方法だけは、今でもよくわからないの。",
+    "en": "But the one thing I still can't figure out is how they can be happy."
+  },
+  "BAR_TALK_PHASE010_150_000": {
+    "wav": "BAR_TALK_PHASE010_150_000.wav",
+    "jp": "ダーリン、お酒を飲むと顔が赤くなるニンゲンがいるでしょ？",
+    "en": "Some humans go red in the face when they drink, right, Darling?"
+  },
+  "BAR_TALK_PHASE010_150_010": {
+    "wav": "BAR_TALK_PHASE010_150_010.wav",
+    "jp": "あれって、身体が勝手に「楽しいでーす！」って報告してるのかな？ かわいいねぇ。",
+    "en": "Is that their body announcing, \"I'm having fuuun!\" all on its own? How cute!"
+  },
+  "BAR_TALK_PHASE010_160_000": {
+    "wav": "BAR_TALK_PHASE010_160_000.wav",
+    "jp": "ダーリンといると、黙ってても幸せだなぁって思うの。",
+    "en": "When I'm with you, Darling, I'm happy even when neither of us says a word."
+  },
+  "BAR_TALK_PHASE010_160_010": {
+    "wav": "BAR_TALK_PHASE010_160_010.wav",
+    "jp": "……あれ？ わたし、さっきからずっと喋ってる？ そうだっけ？",
+    "en": "Huh? I've been talking this whole time? Have I really?"
+  },
+  "BAR_TALK_PHASE010_170_000": {
+    "wav": "BAR_TALK_PHASE010_170_000.wav",
+    "jp": "パンデモニウムには、ちょっと変わった絵画が三枚あるの。",
+    "en": "There are three rather unusual paintings in Pandemonium."
+  },
+  "BAR_TALK_PHASE010_170_010": {
+    "wav": "BAR_TALK_PHASE010_170_010.wav",
+    "jp": "恥ずかしいことが描いてあるから、探しちゃだめだよ？",
+    "en": "They show some embarrassing things, so don't go looking for them, okay?"
+  },
+  "BAR_TALK_PHASE010_180_000": {
+    "wav": "BAR_TALK_PHASE010_180_000.wav",
+    "jp": "ダーリン、わたし、昔はもっと立派だった気がするの！",
+    "en": "I feel like I used to be something much grander, Darling!"
+  },
+  "BAR_TALK_PHASE010_180_010": {
+    "wav": "BAR_TALK_PHASE010_180_010.wav",
+    "jp": "立派な……立派な……えーっと……すっごく立派な何か！",
+    "en": "A grand... a grand... um... a really, really grand something!"
+  },
+  "BAR_TALK_PHASE020_000_000": {
+    "wav": "BAR_TALK_PHASE020_000_000.wav",
+    "jp": "ねぇ、ダーリン。無理して生きなくても、 わたしと乾杯できれば、それでいいよね？",
+    "en": "Hey, Darling, you don't have to force yourself to live. As long as you can share a toast with me, that's enough, right?"
+  },
+  "BAR_TALK_PHASE020_000_010": {
+    "wav": "BAR_TALK_PHASE020_000_010.wav",
+    "jp": "もっと、ふたりで堕落しちゃお？",
+    "en": "Let's sink a little deeper into depravity together, okay?"
+  },
+  "BAR_TALK_PHASE020_010_000": {
+    "wav": "BAR_TALK_PHASE020_010_000.wav",
+    "jp": "あなたに出会うまで、わたしはひとりだった。",
+    "en": "Until I met you, I was alone."
+  },
+  "BAR_TALK_PHASE020_010_010": {
+    "wav": "BAR_TALK_PHASE020_010_010.wav",
+    "jp": "あなたの味を知っちゃったら、 もう、ひとりには戻れないね。",
+    "en": "Now that I've had a taste of you, I can't go back to being alone."
+  },
+  "BAR_TALK_PHASE020_020_000": {
+    "wav": "BAR_TALK_PHASE020_020_000.wav",
+    "jp": "ダーリン。えらいねって、十分に褒めてもらえてる？",
+    "en": "Do people tell you \"well done\" often enough, Darling?"
+  },
+  "BAR_TALK_PHASE020_020_010": {
+    "wav": "BAR_TALK_PHASE020_020_010.wav",
+    "jp": "わたしはいつでも褒めてあげるよ。 あなたの魂の美しさ、悪魔のわたしにはわかるから。",
+    "en": "I'll say it anytime you want. I'm a demon. I can see how beautiful your soul is."
+  },
+  "BAR_TALK_PHASE020_030_000": {
+    "wav": "BAR_TALK_PHASE020_030_000.wav",
+    "jp": "「初恋は実らない」って、ニンゲンは言うんだって。",
+    "en": "Humans say your first love never bears fruit."
+  },
+  "BAR_TALK_PHASE020_030_010": {
+    "wav": "BAR_TALK_PHASE020_030_010.wav",
+    "jp": "わたしには関係ないよね？ 絶対に実らせてみせるからね！",
+    "en": "You can't say that to a former goddess of fertility! I'll make it bear fruit. Just you watch!"
+  },
+  "BAR_TALK_PHASE020_040_000": {
+    "wav": "BAR_TALK_PHASE020_040_000.wav",
+    "jp": "弱いダーリンも、強いダーリンも、わたしは大好き。",
+    "en": "Weak or strong, Darling, I love you just the same."
+  },
+  "BAR_TALK_PHASE020_040_010": {
+    "wav": "BAR_TALK_PHASE020_040_010.wav",
+    "jp": "でも、強くなったダーリンは、わたしのことを好きでいてくれる？",
+    "en": "But once you're strong, will you still love me, too?"
+  },
+  "BAR_TALK_PHASE020_050_000": {
+    "wav": "BAR_TALK_PHASE020_050_000.wav",
+    "jp": "わたしが怖い？ そうだよね。悪魔だもん。",
+    "en": "Are you afraid of me? Of course you are. I'm a demon."
+  },
+  "BAR_TALK_PHASE020_050_010": {
+    "wav": "BAR_TALK_PHASE020_050_010.wav",
+    "jp": "でも、怖がらせたくて怖がらせてるわけじゃないってことだけは、信じてほしいな。",
+    "en": "But please believe me when I say I'm not doing it because I want to scare you."
+  },
+  "BAR_TALK_PHASE020_060_000": {
+    "wav": "BAR_TALK_PHASE020_060_000.wav",
+    "jp": "ダーリン。もし、いつか、わたしのことが嫌いになっても……。",
+    "en": "Even if, someday, you stop loving me, Darling..."
+  },
+  "BAR_TALK_PHASE020_060_010": {
+    "wav": "BAR_TALK_PHASE020_060_010.wav",
+    "jp": "今日の乾杯だけは、なかったことにしないでね。",
+    "en": "Please don't pretend today's toast never happened."
+  },
+  "BAR_TALK_PHASE020_070_000": {
+    "wav": "BAR_TALK_PHASE020_070_000.wav",
+    "jp": "「酔い止め」って、ちょっと恐ろしい薬だと思わない？",
+    "en": "What if motion sickness pills work on being drunk, too? Pretty terrifying, right?"
+  },
+  "BAR_TALK_PHASE020_070_010": {
+    "wav": "BAR_TALK_PHASE020_070_010.wav",
+    "jp": "わたしのちからが止められちゃうってことだから……。 薬局って、もしかして悪魔祓いの系譜？",
+    "en": "That would put a stop to my power... Could pharmacies be carrying on the tradition of exorcism?"
+  },
+  "BAR_TALK_PHASE020_080_000": {
+    "wav": "BAR_TALK_PHASE020_080_000.wav",
+    "jp": "わたし、あなたを救いたいの。ほんとうだよ。",
+    "en": "I want to save you. I really do."
+  },
+  "BAR_TALK_PHASE020_080_010": {
+    "wav": "BAR_TALK_PHASE020_080_010.wav",
+    "jp": "でもね。あなたを手放したくないの。だから、ここで幸せにしたいの。",
+    "en": "But I don't want to let you go. So I want to make you happy here."
+  },
+  "BAR_TALK_PHASE020_090_000": {
+    "wav": "BAR_TALK_PHASE020_090_000.wav",
+    "jp": "「悪酔い」って、お酒を悪者みたいに呼ばないでほしいなぁ。",
+    "en": "I wish people wouldn't call it a \"bad buzz.\" It makes the liquor sound like the bad guy."
+  },
+  "BAR_TALK_PHASE020_090_010": {
+    "wav": "BAR_TALK_PHASE020_090_010.wav",
+    "jp": "悪い子はわたしだけで十分なんだから！ ……えへへ、褒めて？",
+    "en": "The only bad girl around here is me! Ehehe... Aren't I clever?"
+  },
+  "BAR_TALK_PHASE020_100_000": {
+    "wav": "BAR_TALK_PHASE020_100_000.wav",
+    "jp": "「生きる」なんて、ニンゲンの作った言葉でしかないの。 世界は、存在するか、しないかだけなのに。",
+    "en": "\"Living\" is just a word humans made up. All that matters is whether you exist or not."
+  },
+  "BAR_TALK_PHASE020_100_010": {
+    "wav": "BAR_TALK_PHASE020_100_010.wav",
+    "jp": "あなたを苦しめることなんて、全部無視していいから。 存在さえしてくれれば、わたしはそれでいいの。",
+    "en": "You can ignore everything that makes you suffer. As long as you exist, that's enough for me."
+  },
+  "BAR_TALK_PHASE020_110_000": {
+    "wav": "BAR_TALK_PHASE020_110_000.wav",
+    "jp": "「愛は与えるもの」って、よく言うよね。",
+    "en": "They always say love is something you give, right?"
+  },
+  "BAR_TALK_PHASE020_110_010": {
+    "wav": "BAR_TALK_PHASE020_110_010.wav",
+    "jp": "だから、わたし、あなたへの愛情をたくさん注いであげてるの。",
+    "en": "That's why I'm pouring so much love into you."
+  },
+  "BAR_TALK_PHASE020_120_000": {
+    "wav": "BAR_TALK_PHASE020_120_000.wav",
+    "jp": "悪魔は、ニンゲンの望みを叶えるものなんだよ。",
+    "en": "Demons exist to grant humans their wishes, you know."
+  },
+  "BAR_TALK_PHASE020_120_010": {
+    "wav": "BAR_TALK_PHASE020_120_010.wav",
+    "jp": "だからわたし、ニンゲンは破滅が好きなんだって確信してるんだ。",
+    "en": "That's why I'm certain humans love their own ruin."
+  },
+  "BAR_TALK_PHASE020_130_000": {
+    "wav": "BAR_TALK_PHASE020_130_000.wav",
+    "jp": "黄金と白銀。ダーリンはどっちが好き？",
+    "en": "Gold or silver. Which do you like better, Darling?"
+  },
+  "BAR_TALK_PHASE020_130_010": {
+    "wav": "BAR_TALK_PHASE020_130_010.wav",
+    "jp": "わたし？ わたしは、どっちも嫌い。",
+    "en": "Me? I hate them both."
+  },
+  "BAR_TALK_PHASE020_140_000": {
+    "wav": "BAR_TALK_PHASE020_140_000.wav",
+    "jp": "ダーリンってときおり、知らない誰かみたいな表情をするよね。",
+    "en": "Sometimes you get this look, Darling, like you're someone I've never met."
+  },
+  "BAR_TALK_PHASE020_140_010": {
+    "wav": "BAR_TALK_PHASE020_140_010.wav",
+    "jp": "でも、あなたはあなた、だよね？ そうだよね？",
+    "en": "But you're still you, right? You are, aren't you?"
+  },
+  "BAR_TALK_PHASE030_000_000": {
+    "wav": "BAR_TALK_PHASE030_000_000.wav",
+    "jp": "ダーリン。あなた、もしかして自分が天国に行けるとでも思ってるの？",
+    "en": "You don't really think you're going to Heaven, do you, Darling?"
+  },
+  "BAR_TALK_PHASE030_000_010": {
+    "wav": "BAR_TALK_PHASE030_000_010.wav",
+    "jp": "違うよね？ うん。だから、地獄で、幸せにしてあげるから。",
+    "en": "Of course not, right? Good. So I'll make you happy here in Hell."
+  },
+  "BAR_TALK_PHASE030_010_000": {
+    "wav": "BAR_TALK_PHASE030_010_000.wav",
+    "jp": "あなたが、あなただけが、わたしのダーリン。",
+    "en": "You, and only you, are my Darling."
+  },
+  "BAR_TALK_PHASE030_010_010": {
+    "wav": "BAR_TALK_PHASE030_010_010.wav",
+    "jp": "それは、あなたの魂が証明してくれてるの。 わたしは悪魔だから。あなたの魂の美しさがわかるの。",
+    "en": "Your soul proves it. I'm a demon. I know how beautiful your soul is."
+  },
+  "BAR_TALK_PHASE030_020_000": {
+    "wav": "BAR_TALK_PHASE030_020_000.wav",
+    "jp": "地獄から出られたとしても、地獄がなくなるわけじゃないんだよ。",
+    "en": "Even if you get out of Hell, that doesn't mean Hell will disappear."
+  },
+  "BAR_TALK_PHASE030_020_010": {
+    "wav": "BAR_TALK_PHASE030_020_010.wav",
+    "jp": "あなたは地獄と、わたしと、仲良くするしかないの。",
+    "en": "You have no choice but to get along with Hell. And with me."
+  },
+  "BAR_TALK_PHASE030_030_000": {
+    "wav": "BAR_TALK_PHASE030_030_000.wav",
+    "jp": "ダーリン、恋は盲目って言うでしょ？",
+    "en": "They say love is blind, right, Darling?"
+  },
+  "BAR_TALK_PHASE030_030_010": {
+    "wav": "BAR_TALK_PHASE030_030_010.wav",
+    "jp": "でも、わたしはあなたのこと、ちゃーんと見えてるよ。 ……あなた以外が見えないだけ！",
+    "en": "But I can see you perfectly well. It's everyone else I can't see!"
+  },
+  "BAR_TALK_PHASE030_040_000": {
+    "wav": "BAR_TALK_PHASE030_040_000.wav",
+    "jp": "絶対に、絶対に、絶対に祓わせないんだから。",
+    "en": "I will never, ever, ever let you exorcise me."
+  },
+  "BAR_TALK_PHASE030_040_010": {
+    "wav": "BAR_TALK_PHASE030_040_010.wav",
+    "jp": "わたしがいないと、あなたは駄目なんだから。",
+    "en": "You can't manage without me."
+  },
+  "BAR_TALK_PHASE030_050_000": {
+    "wav": "BAR_TALK_PHASE030_050_000.wav",
+    "jp": "ぜ〜んぶ食べちゃいたいくらい大好き。",
+    "en": "I love you so much I could eat you aaall up."
+  },
+  "BAR_TALK_PHASE030_050_010": {
+    "wav": "BAR_TALK_PHASE030_050_010.wav",
+    "jp": "文字通りの意味でだよ。",
+    "en": "I mean that literally."
+  },
+  "BAR_TALK_PHASE030_060_000": {
+    "wav": "BAR_TALK_PHASE030_060_000.wav",
+    "jp": "ダーリン。わたしからは、逃げられない。",
+    "en": "You can't run from me, Darling."
+  },
+  "BAR_TALK_PHASE030_060_010": {
+    "wav": "BAR_TALK_PHASE030_060_010.wav",
+    "jp": "ニンゲンは知ってるはずだよ。 悪魔からは、逃げるものじゃないって。",
+    "en": "Humans should know by now. You don't run from a demon."
+  },
+  "BAR_TALK_PHASE030_070_000": {
+    "wav": "BAR_TALK_PHASE030_070_000.wav",
+    "jp": "わたし、あなたと乾杯できて幸せだよ。",
+    "en": "Sharing a toast with you makes me happy."
+  },
+  "BAR_TALK_PHASE030_070_010": {
+    "wav": "BAR_TALK_PHASE030_070_010.wav",
+    "jp": "この時間がずっと続くように、早く死んで。死んでよ。",
+    "en": "So hurry up and die, and this will last forever. Die for me."
+  },
+  "BAR_TALK_PHASE030_080_000": {
+    "wav": "BAR_TALK_PHASE030_080_000.wav",
+    "jp": "わたしね、ダーリンのことなら、何でも信じてあげたいの。",
+    "en": "You know, Darling, I want to believe anything you tell me."
+  },
+  "BAR_TALK_PHASE030_080_010": {
+    "wav": "BAR_TALK_PHASE030_080_010.wav",
+    "jp": "でも、地獄を閉ざしたいっていうのは、聞き間違いだよね？ ね？",
+    "en": "But I must have misheard the part about closing Hell, right? Right?"
+  },
+  "BAR_TALK_PHASE030_090_000": {
+    "wav": "BAR_TALK_PHASE030_090_000.wav",
+    "jp": "わたしね、ダーリンが幸せなら、それでいいと思ってるんだ。",
+    "en": "You know, Darling, as long as you're happy, that's enough for me."
+  },
+  "BAR_TALK_PHASE030_090_010": {
+    "wav": "BAR_TALK_PHASE030_090_010.wav",
+    "jp": "だからダーリンも、わたしが幸せなら、それでいいよね？ ……えへへ、意見が一致したね！ 死のう？",
+    "en": "So as long as I'm happy, that's enough for you too, right? Ehehe! We're in agreement! Let's die, okay?"
+  },
+  "BAR_TALK_PHASE030_100_000": {
+    "wav": "BAR_TALK_PHASE030_100_000.wav",
+    "jp": "「堕落」って、悪いことみたいに言われるよね。",
+    "en": "People make \"falling into depravity\" sound like such a bad thing."
+  },
+  "BAR_TALK_PHASE030_100_010": {
+    "wav": "BAR_TALK_PHASE030_100_010.wav",
+    "jp": "でも、ダーリンは落ちた先でわたしと出会えたんだから……。 ふふ、むしろ大当たりじゃない？",
+    "en": "But you found me at the bottom of that fall, Darling... Hee hee! Sounds more like you hit the jackpot!"
+  },
+  "BAR_TALK_PHASE030_110_000": {
+    "wav": "BAR_TALK_PHASE030_110_000.wav",
+    "jp": "ダーリン！ 浮気って、どこからが浮気なのかな？",
+    "en": "Where do you draw the line on cheating, Darling?"
+  },
+  "BAR_TALK_PHASE030_110_010": {
+    "wav": "BAR_TALK_PHASE030_110_010.wav",
+    "jp": "よそのグラスと目が合ったら？ それとも、グラスのほうがダーリンを見てたら？",
+    "en": "If you lock eyes with a drink that isn't mine? Or if it's the drink that's eyeing you?"
+  },
+  "BAR_TALK_PHASE030_120_000": {
+    "wav": "BAR_TALK_PHASE030_120_000.wav",
+    "jp": "ダーリン。わたし、今日から心の広い悪魔になるよ。",
+    "en": "Starting today, I'm going to be a generous demon, Darling."
+  },
+  "BAR_TALK_PHASE030_120_010": {
+    "wav": "BAR_TALK_PHASE030_120_010.wav",
+    "jp": "逃げてもいいよ。三歩まで。四歩目からは地獄の追いかけっこ選手権だからね。",
+    "en": "You can run away. Three steps. On the fourth, it's the Hell Tag Championships."
+  },
+  "BAR_F_NEXTBATTLE_PHASE000_000": {
+    "wav": "BAR_F_NEXTBATTLE_PHASE000_000.wav",
+    "jp": "ふふ。それじゃあ、さっきの続きをしよう？",
+    "en": "Hee hee. So, shall we pick up where we left off?"
+  },
+  "BAR_F_NEXTBATTLE_PHASE000_010": {
+    "wav": "BAR_F_NEXTBATTLE_PHASE000_010.wav",
+    "jp": "地獄のお酒で、死ぬほど気持ちよくなりたいんだよね？",
+    "en": "Want Hell's liquor to make you feel good enough to die?"
+  },
+  "BAR_F_NEXTBATTLE_PHASE000_020": {
+    "wav": "BAR_F_NEXTBATTLE_PHASE000_020.wav",
+    "jp": "ダーリン。乾杯の準備はいい？",
+    "en": "Ready to say cheers, Darling?"
+  },
+  "BAR_F_NEXTBATTLE_PHASE000_030": {
+    "wav": "BAR_F_NEXTBATTLE_PHASE000_030.wav",
+    "jp": "飲むわよ。",
+    "en": "Bottoms up."
+  },
+  "BAR_F_NEXTBATTLE_PHASE000_040": {
+    "wav": "BAR_F_NEXTBATTLE_PHASE000_040.wav",
+    "jp": "飲むぞ！ 飲むぞ！ 飲むぞー！！",
+    "en": "Drink! Drink! Driiink!"
+  },
+  "BAR_F_NEXTBATTLE_PHASE000_050": {
+    "wav": "BAR_F_NEXTBATTLE_PHASE000_050.wav",
+    "jp": "生きるべきか死ぬべきか？ 飲むべきでしょ？",
+    "en": "To be, or not to be? Oh, to drink, obviously."
+  },
+  "BAR_F_NEXTBATTLE_PHASE000_060": {
+    "wav": "BAR_F_NEXTBATTLE_PHASE000_060.wav",
+    "jp": "ふふ。わたしと、したくなっちゃった？",
+    "en": "Hee hee. In the mood to do it with me?"
+  },
+  "BAR_F_NEXTBATTLE_PHASE000_070": {
+    "wav": "BAR_F_NEXTBATTLE_PHASE000_070.wav",
+    "jp": "ダーリン。地獄のお酒で、 死んじゃうくらいに酔わせてあげる。",
+    "en": "Darling, I'll get you drunk on Hell's liquor. Drunk enough to die."
+  },
+  "BAR_F_NEXTBATTLE_PHASE000_080": {
+    "wav": "BAR_F_NEXTBATTLE_PHASE000_080.wav",
+    "jp": "早く、しよう。ドキドキとふわふわのなかで、 幸せに逝かせてあげるから。",
+    "en": "Hurry, let's do it. Hearts racing, heads floating, I'll let you finish happy."
+  },
+  "BAR_F_NEXTBATTLE_PHASE000_090": {
+    "wav": "BAR_F_NEXTBATTLE_PHASE000_090.wav",
+    "jp": "お手洗いはすませた？ 神様にお祈りは？ 地獄のお酒でゲロゲロしちゃう心の準備はＯＫ？",
+    "en": "Been to the restroom? Said your prayers? All set to puke your guts out on Hell's liquor?"
+  },
+  "BAR_F_NEXTBATTLE_PHASE000_100": {
+    "wav": "BAR_F_NEXTBATTLE_PHASE000_100.wav",
+    "jp": "鍵は、こっちだよ。",
+    "en": "The key's over here."
+  },
+  "BAR_F_NEXTBATTLE_PHASE000_110": {
+    "wav": "BAR_F_NEXTBATTLE_PHASE000_110.wav",
+    "jp": "……準備、できた……？",
+    "en": "Are you ready?"
+  },
+  "BAR_F_NEXTBATTLE_PHASE000_120": {
+    "wav": "BAR_F_NEXTBATTLE_PHASE000_120.wav",
+    "jp": "……わかった。それじゃあ、 ふたりでたくさん背徳的なこと、しようね……。",
+    "en": "Okay. Let's do lots of sinful things together..."
+  },
+  "BAR_F_NEXTBATTLE_PHASE000_130": {
+    "wav": "BAR_F_NEXTBATTLE_PHASE000_130.wav",
+    "jp": "……えー。……焦らすなんて、いじわる……。",
+    "en": "Aww... Making me wait? You're so mean..."
+  },
+  "BAR_F_NEXTBATTLE_PHASE020_000": {
+    "wav": "BAR_F_NEXTBATTLE_PHASE020_000.wav",
+    "jp": "……ダーリン。扉の鍵はここにあるよ……。",
+    "en": "Darling... The key to the door is right here..."
+  },
+  "BAR_F_START000_PHASE000_000": {
+    "wav": "BAR_F_START000_PHASE000_000.wav",
+    "jp": "……ダーリン。刺激的なラウンドだったね……。 次もたくさん愉しもうね……。",
+    "en": "Darling, what a thrilling round that was. Let's have lots of fun next time too..."
+  },
+  "BAR_F_START000_PHASE000_010": {
+    "wav": "BAR_F_START000_PHASE000_010.wav",
+    "jp": "……負けちゃったぁ……。でもダーリンとなら、 まだまだ何回だって、できちゃうかも……？",
+    "en": "I lost... But with you, Darling, I could probably go again and again... as many times as you want?"
+  },
+  "BAR_F_START000_PHASE000_020": {
+    "wav": "BAR_F_START000_PHASE000_020.wav",
+    "jp": "……またダーリンに負かされちゃった……。 吐き出すの、くせになっちゃうかも……？",
+    "en": "You beat me again, Darling. I could get hooked on letting it all out..."
+  },
+  "BAR_F_START000_PHASE000_030": {
+    "wav": "BAR_F_START000_PHASE000_030.wav",
+    "jp": "……負けても、死んでも、堕ちても。 ……ダーリンといっしょにいれるなら……。",
+    "en": "Losing, dying, falling from grace... None of it matters if I get to be with you, Darling."
+  },
+  "BAR_F_START000_PHASE000_040": {
+    "wav": "BAR_F_START000_PHASE000_040.wav",
+    "jp": "……わたしの負け……。だけど、ぜったい、 あなたが死ぬまで、終わらせないからね……。",
+    "en": "I lost... But I swear, I won't let this end until you die..."
+  },
+  "BAR_F_START000_PHASE000_050": {
+    "wav": "BAR_F_START000_PHASE000_050.wav",
+    "jp": "……負けちゃった。でも、夜はこれから……。 ……忘れられないワンナイトにしようね……。",
+    "en": "I lost. But the night's just getting started. Let's make it one hell of a night you'll never forget..."
+  },
+  "BAR_F_START000_PHASE000_060": {
+    "wav": "BAR_F_START000_PHASE000_060.wav",
+    "jp": "……お酒で吐いたらどうなるか……？ ……ふふ。また、カンパイがはじまるだけだよ……。",
+    "en": "What happens when the liquor makes you puke? Hee hee. Another toast begins, that's all..."
+  },
+  "BAR_F_START000_PHASE000_070": {
+    "wav": "BAR_F_START000_PHASE000_070.wav",
+    "jp": "……次はぜったい、 ダーリンを満足させてあげるから……。",
+    "en": "Next time, I promise, I'll satisfy you, Darling..."
+  },
+  "BAR_F_START000_PHASE000_080": {
+    "wav": "BAR_F_START000_PHASE000_080.wav",
+    "jp": "……ダーリンも、そろそろ吐き出したくない？ 楽になるよ……魂ごと、ぜーんぶ……。",
+    "en": "Darling, aren't you about ready to let it all out too? It'll be such a relief... everything, soul and all..."
+  },
+  "BAR_F_START000_PHASE000_090": {
+    "wav": "BAR_F_START000_PHASE000_090.wav",
+    "jp": "……ふふ。まだまだ序の口。吐いてからが本番……。 ……ダーリンが死ぬまで、飲むんだから……",
+    "en": "Hee hee. Just the warm-up. It gets good after puking. We're drinking until you die, Darling..."
+  },
+  "BAR_F_START000_PHASE000_100": {
+    "wav": "BAR_F_START000_PHASE000_100.wav",
+    "jp": "……もっと……もっと……もぉ〜っと。 ダーリンと、死ぬまで一緒にカンパイしたいな……。",
+    "en": "More... more... mo-o-ore. I want to keep toasting with you till death, Darling..."
+  },
+  "BAR_F_START010_PHASE000_000": {
+    "wav": "BAR_F_START010_PHASE000_000.wav",
+    "jp": "続き――したくなったら、声をかけてね。",
+    "en": "When you want more, come talk to me."
+  },
+  "BAR_F_START010_PHASE000_010": {
+    "wav": "BAR_F_START010_PHASE000_010.wav",
+    "jp": "ダーリンの準備ができたら、教えてね。",
+    "en": "Let me know when you're ready, Darling."
+  },
+  "BAR_F_START010_PHASE000_020": {
+    "wav": "BAR_F_START010_PHASE000_020.wav",
+    "jp": "わかるよ〜。ぜんぜん、満足してないよね？ もっとたくさん一緒に飲もうよ。",
+    "en": "Oh, I can tell. You're not satisfied at all, are you? Let's drink lots more together."
+  },
+  "BAR_F_START010_PHASE000_030": {
+    "wav": "BAR_F_START010_PHASE000_030.wav",
+    "jp": "ダーリン。ダーリン。ダーリン。 早くあなたが――あなたの魂が、欲しいの。",
+    "en": "Darling, Darling, Darling. Hurry, I want you... I want your soul."
+  },
+  "BAR_F_START010_PHASE000_040": {
+    "wav": "BAR_F_START010_PHASE000_040.wav",
+    "jp": "シラフじゃ生きていけないなら、 飲んで死んじゃえばいいんだよ！！",
+    "en": "If you can't live sober, then just drink yourself to death!"
+  },
+  "BAR_F_START010_PHASE000_050": {
+    "wav": "BAR_F_START010_PHASE000_050.wav",
+    "jp": "生きなくていい分、地獄のほうが現実よりも優しいよ。 だから、ダーリンも早く死のうよ。堕ちちゃおうよ。",
+    "en": "Hell is kinder than reality. You don't even have to live. So hurry up and die too, Darling. Let's fall together."
+  },
+  "BAR_F_START010_PHASE000_060": {
+    "wav": "BAR_F_START010_PHASE000_060.wav",
+    "jp": "生きてなくても、存在しているだけではなまるだよ。 だから、地獄でたくさん乾杯しようよ。",
+    "en": "You don't have to live. Just existing earns a gold star. So let's toast again and again in Hell."
+  },
+  "EVE_000_000": {
+    "wav": "EVE_000_000.wav",
+    "jp": "うれしい！ ダーリン！ わたしず〜っと、あなたを待ってた！",
+    "en": "Oh, I'm so happy, Darling! I've been waiting for you for so, so long!"
+  },
+  "EVE_000_010": {
+    "wav": "EVE_000_010.wav",
+    "jp": "好き。だぁい好き。愛してる。 もう帰さない。これからは永遠に一緒だよ？",
+    "en": "I love you. I love you sooo much. I adore you. I won't let you go home. We're together forever, okay?"
+  },
+  "EVE_000_020": {
+    "wav": "EVE_000_020.wav",
+    "jp": "こっちだよ？",
+    "en": "This way."
+  },
+  "EVE_000_030": {
+    "wav": "EVE_000_030.wav",
+    "jp": "わたしはファム・スール。 ダーリンと結ばれる運命にあるお酒の悪魔。",
+    "en": "I'm Femme Soule. The demon of drink, fated to be bound to you, Darling."
+  },
+  "EVE_000_040": {
+    "wav": "EVE_000_040.wav",
+    "jp": "ふふ。ここはバーでわたしはお酒の悪魔。 つまり、ね――乾杯でもしようよ？",
+    "en": "Hehe. This is a bar, and I'm the demon of drink. So, you know... shall we say cheers?"
+  },
+  "EVE_000_050": {
+    "wav": "EVE_000_050.wav",
+    "jp": "愛と運命に。",
+    "en": "To love and fate."
+  },
+  "EVE_000_060": {
+    "wav": "EVE_000_060.wav",
+    "jp": "あれ？ あれあれあれあれ？ おかしいおかしいおかしい、おかしいよ？",
+    "en": "Huh? Wait, wait, wait. That's weird. That's so, so weird."
+  },
+  "EVE_000_070": {
+    "wav": "EVE_000_070.wav",
+    "jp": "ふつうのニンゲンなら、 今ので死んでるはずだよ！？",
+    "en": "A normal human would be dead after that!"
+  },
+  "EVE_000_080": {
+    "wav": "EVE_000_080.wav",
+    "jp": "地獄のお酒が効かないなんて――ダーリン、 快楽と仲良しな、とっても堕落したニンゲン？",
+    "en": "Hell's liquor didn't even faze you... Darling, you must be a very depraved human. You're no stranger to pleasure, are you?"
+  },
+  "EVE_000_090": {
+    "wav": "EVE_000_090.wav",
+    "jp": "でも、大丈夫。気持ちよ〜くイケるまで、 わたしが手伝ってあげるから！",
+    "en": "But don't worry. I'll help you get there, and it'll feel sooo good!"
+  },
+  "EVE_000_100": {
+    "wav": "EVE_000_100.wav",
+    "jp": "地獄のお酒に酔って、溺れて、 ぜんぶ吐き出して……。",
+    "en": "Get drunk on Hell's liquor, drown in it, and then puke it all out..."
+  },
+  "EVE_000_110": {
+    "wav": "EVE_000_110.wav",
+    "jp": "――死のう？ 死んでよ。死んじゃおうよ。 そうしたら、永遠にわたしと一緒だよ？",
+    "en": "Let's die, okay? Die for me. Come on, let's just die. Then you'll be with me forever, see?"
+  },
+  "EVE_000_120": {
+    "wav": "EVE_000_120.wav",
+    "jp": "あぁ……。うれしい……。 わたしのちからでイカせてあげるから。",
+    "en": "Ahh... I'm so happy... Leave it to me. I'll take you all the way."
+  },
+  "EVE_000_130": {
+    "wav": "EVE_000_130.wav",
+    "jp": "ダーメ。逃がさないよ。許さない。 ダーリンはわたしと結ばれる運命なんだから。",
+    "en": "No, no. I won't let you go. I won't allow it. You're fated to be bound to me, Darling."
+  },
+  "EVE_000_140": {
+    "wav": "EVE_000_140.wav",
+    "jp": "ニンゲンは二度生まれる。 一度目は存在するために、二度目は生きるために。",
+    "en": "Humans are born twice. The first time is to exist, but the second time is to live."
+  },
+  "EVE_000_150": {
+    "wav": "EVE_000_150.wav",
+    "jp": "――なら、一度くらい死んじゃってもいいよね？",
+    "en": "So dying once is no big deal, right?"
+  },
+  "EVE_010_000": {
+    "wav": "EVE_010_000.wav",
+    "jp": "……んッ……。……ダメ……もう……。 わたし…………。",
+    "en": "Nngh... No... I can't... I'm..."
+  },
+  "EVE_010_010": {
+    "wav": "EVE_010_010.wav",
+    "jp": "……うぇっ……。",
+    "en": "Uuurgh..."
+  },
+  "EVE_010_020": {
+    "wav": "EVE_010_020.wav",
+    "jp": "う゛ぇっうぇ……ッ……オロロロロロッ。",
+    "en": "Hurk... Hurk... Bleeeurgh!"
+  },
+  "EVE_010_030": {
+    "wav": "EVE_010_030.wav",
+    "jp": "……悪魔のわたしが負けちゃうなんて。 さすがダーリン。すごいよ……うぷ。",
+    "en": "A demon like me, actually losing. That's my Darling. You're amazing... Urp!"
+  },
+  "EVE_010_040": {
+    "wav": "EVE_010_040.wav",
+    "jp": "……でも、まさか、 これで終わりだなんて思ってないよね……？",
+    "en": "But you don't seriously think it ends here, do you?"
+  },
+  "EVE_010_050": {
+    "wav": "EVE_010_050.wav",
+    "jp": "……まだまだ、続くよ……。 ダーリンが死ぬまで、永遠に……。",
+    "en": "This will go on and on, Darling... Forever... until you die..."
+  },
+  "EVE_010_060": {
+    "wav": "EVE_010_060.wav",
+    "jp": "――だから次も、刺激的なプレイにしようね。",
+    "en": "So next time, let's make it a thrilling round, okay?"
+  },
+  "EVE_010_070": {
+    "wav": "EVE_010_070.wav",
+    "jp": "続き――したくなったら、声をかけてね。",
+    "en": "When you want more, come talk to me."
+  },
+  "EVE_021_000": {
+    "wav": "EVE_021_000.wav",
+    "jp": "……あれあれ？ わたしの勝ち〜〜？",
+    "en": "What's this...? Did I just win?"
+  },
+  "EVE_021_010": {
+    "wav": "EVE_021_010.wav",
+    "jp": "限界？ 逝きたい？ 耐えられないの？ いいよ。ぜ〜んぶ吐き出して、いいからね？",
+    "en": "At your limit? Want to finish? Can't take it any longer? That's fine. You can let it all out, every last drop, okay?"
+  },
+  "EVE_021_020": {
+    "wav": "EVE_021_020.wav",
+    "jp": "まだ吐き出したりないなんて、 さすがはわたしのダーリン。",
+    "en": "Still haven't gotten it all out yet? That's my Darling, all right."
+  },
+  "EVE_021_030": {
+    "wav": "EVE_021_030.wav",
+    "jp": "でも、大丈夫だよ。満足いくまで、 何回でもつきあってあげるから。",
+    "en": "But don't worry. I'll go as many rounds as it takes to satisfy you."
+  },
+  "EVE_021_040": {
+    "wav": "EVE_021_040.wav",
+    "jp": "――最後の一杯まで、 刺激的なプレイを愉しもうね。",
+    "en": "Right down to the last glass, let's enjoy the thrill of the game."
+  },
+  "EVE_022_000": {
+    "wav": "EVE_022_000.wav",
+    "jp": "えー？ もう逝っちゃいそうなの？",
+    "en": "What? You're about to finish already?"
+  },
+  "EVE_022_010": {
+    "wav": "EVE_022_010.wav",
+    "jp": "でも〜……。 まだまだ満足してないよね？",
+    "en": "But... you're nowhere near satisfied yet, are you?"
+  },
+  "EVE_022_020": {
+    "wav": "EVE_022_020.wav",
+    "jp": "ダーリン。おかえり。 もうわたしと、したくなっちゃった？",
+    "en": "Welcome back, Darling. In the mood to do it with me again already?"
+  },
+  "EVE_022_030": {
+    "wav": "EVE_022_030.wav",
+    "jp": "大丈夫。今夜は、ダーリンがからっぽになるまで つきあってあげるから。",
+    "en": "Don't worry, Darling. Tonight, I'll keep you company until I've squeezed every bit of you dry."
+  },
+  "EVE_023_000": {
+    "wav": "EVE_023_000.wav",
+    "jp": "あはははは。わたしの勝ち！！",
+    "en": "Ahahaha! I win!"
+  },
+  "EVE_023_010": {
+    "wav": "EVE_023_010.wav",
+    "jp": "あれあれ〜？ もう限界？ ツライ？ 吐き出して楽になりたい？",
+    "en": "What's this...? At your limit already? Does it hurt? Want to let it all out and feel better?"
+  },
+  "EVE_023_020": {
+    "wav": "EVE_023_020.wav",
+    "jp": "フフ、いいよ。いかせて、あげる。",
+    "en": "Hehe, okay. I'll let you finish."
+  },
+  "EVE_023_030": {
+    "wav": "EVE_023_030.wav",
+    "jp": "ふふ。おかえりなさい。",
+    "en": "Heehee. Welcome back."
+  },
+  "EVE_023_040": {
+    "wav": "EVE_023_040.wav",
+    "jp": "さすがダーリンだね。 もう元気いっぱいって感じだね。",
+    "en": "That's my Darling. You're looking ready to go again."
+  },
+  "EVE_023_050": {
+    "wav": "EVE_023_050.wav",
+    "jp": "――まだまだ、できるよね？ ダーリンが逝くまで、今夜は逃がさないから。",
+    "en": "You can still keep going, can't you? Darling, I'm not letting you go tonight until you finish."
+  },
+  "EVE_030_000": {
+    "wav": "EVE_030_000.wav",
+    "jp": "……あれ？ あれあれあれあれ〜……？ 鍵、見つけちゃったんだ……。",
+    "en": "Oh? Well, well, well... So you went and found a key..."
+  },
+  "EVE_030_010": {
+    "wav": "EVE_030_010.wav",
+    "jp": "……まぁ。そんな粗末な鍵ひとつじゃ、 わたしをどうにもできないけど……。",
+    "en": "Not that one shabby little key can do anything to me..."
+  },
+  "EVE_030_020": {
+    "wav": "EVE_030_020.wav",
+    "jp": "でも――でもでも、 ダーリンはわたしのダーリンだもんね？",
+    "en": "But... but still, you're my Darling. You're mine, right?"
+  },
+  "EVE_030_030": {
+    "wav": "EVE_030_030.wav",
+    "jp": "あなたは現実がイヤだから、憂鬱だから、 逃げたいから、こんな地獄でお酒を飲んでるんだもの。",
+    "en": "You're drinking in Hell because you hate reality, because you're miserable, because you want to escape."
+  },
+  "EVE_030_040": {
+    "wav": "EVE_030_040.wav",
+    "jp": "だから、まだまだ、乾杯したりないよね？ もっともっと、わたしと地獄を味わいたいよね？",
+    "en": "So we haven't said cheers nearly enough times yet. You want to taste more of Hell with me, don't you?"
+  },
+  "EVE_030_050": {
+    "wav": "EVE_030_050.wav",
+    "jp": "あぁ。ダーリン。うれしい！ とっておきの地獄を堪能させてあげるから！",
+    "en": "Ahh, Darling. I'm so happy! I've got a special taste of Hell in store for you!"
+  },
+  "EVE_030_060": {
+    "wav": "EVE_030_060.wav",
+    "jp": "うそつき。現実よりも、 わたしといっしょの地獄のほうが、幸せのくせに。",
+    "en": "Liar. You know you're happier in Hell with me than back in reality."
+  },
+  "EVE_040_000": {
+    "wav": "EVE_040_000.wav",
+    "jp": "ダーリン。わたし、気づいてるよ。 あなたの魂が強く、たくましくなってること。",
+    "en": "I've noticed, Darling. Your soul is getting stronger. Sturdier."
+  },
+  "EVE_040_010": {
+    "wav": "EVE_040_010.wav",
+    "jp": "……だから、ね……。",
+    "en": "So, you see..."
+  },
+  "EVE_040_020": {
+    "wav": "EVE_040_020.wav",
+    "jp": "ダーリンが心ゆくまで満足するように、 わたし、もっと乱れていいよね？",
+    "en": "I can let myself go a bit wild, right, Darling? Anything to leave you completely satisfied."
+  },
+  "EVE_040_030": {
+    "wav": "EVE_040_030.wav",
+    "jp": "今際の際――生涯に一度の夜だから。 刺激的なワンナイトに、しないとね。",
+    "en": "After all, you only get one last night. So we'd better make it a thrilling one."
+  },
+  "EVE_050_000": {
+    "wav": "EVE_050_000.wav",
+    "jp": "……黄金の鍵も、見つけちゃったんだ……？",
+    "en": "So you found the Golden Key too..."
+  },
+  "EVE_050_010": {
+    "wav": "EVE_050_010.wav",
+    "jp": "ダーリンにとって鍵は運命を開けるもの？ それとも、閉ざすもの？",
+    "en": "Darling, is a key something that unlocks your fate? Or perhaps something that seals it away?"
+  },
+  "EVE_050_020": {
+    "wav": "EVE_050_020.wav",
+    "jp": "違うよ。 ダーリンの運命は開かれも閉ざされもしない。",
+    "en": "No. Your fate can't be unlocked or sealed away, Darling."
+  },
+  "EVE_050_030": {
+    "wav": "EVE_050_030.wav",
+    "jp": "あなたはこの地獄で、 永遠にわたしと在り続ける運命なんだから。",
+    "en": "Because you're fated to stay here in Hell, with me, for all eternity."
+  },
+  "EVE_060_000": {
+    "wav": "EVE_060_000.wav",
+    "jp": "ダーリン。続き、したくなっちゃった？ それとも、なにか気になることでもあるの？",
+    "en": "Darling. Are you in the mood to keep going? Or perhaps something else is on your mind?"
+  },
+  "EVE_060_010": {
+    "wav": "EVE_060_010.wav",
+    "jp": "あぁぁ……さすがはわたしのダーリン。 だけど……！ なら……！ うん！！！",
+    "en": "Ahhh... That's my Darling. But... Then... Yes!"
+  },
+  "EVE_060_020": {
+    "wav": "EVE_060_020.wav",
+    "jp": "――こんな鍵、いらないよね？",
+    "en": "You don't need a key like this, do you?"
+  },
+  "EVE_060_030": {
+    "wav": "EVE_060_030.wav",
+    "jp": "ぇ？ おかしいおかしいおかしいよ？ ダーリンは地獄で永遠にわたしと一緒のはずだよ？",
+    "en": "Huh? That's wrong. Wrong, wrong, wrong. You're meant to be in Hell with me forever, Darling."
+  },
+  "EVE_060_040": {
+    "wav": "EVE_060_040.wav",
+    "jp": "わたし――あなたを生かして帰す気ないから",
+    "en": "I'm not letting you leave here alive."
+  },
+  "EVE_060_050": {
+    "wav": "EVE_060_050.wav",
+    "jp": "ふふ。はは。あははははは。 ――ダーリンの鍵、飲み込んじゃった。",
+    "en": "Hehe. Haha. Ahahahaha. Your key... I went and swallowed it."
+  },
+  "EVE_070_000": {
+    "wav": "EVE_070_000.wav",
+    "jp": "ダーリン。ダーリン。ダーリン。ダーリン。ダーリン！ あなたはわたしが幸せにする。救ってあげる。だから。",
+    "en": "Darling. Darling. Darling. Darling. Darling! I'll make you happy. I'll save you. So..."
+  },
+  "EVE_070_010": {
+    "wav": "EVE_070_010.wav",
+    "jp": "――ふたりっきりの地獄で幸せになろうね。",
+    "en": "Let's be happy together in a Hell all our own."
+  },
+  "EVE_080_000": {
+    "wav": "EVE_080_000.wav",
+    "jp": "うぅ……さすがに、ちょっと飲みすぎちゃったみたい。 奥の部屋にいるから、準備ができたら声をかけてね……。",
+    "en": "Ugh... I think I had a little too much to drink this time. I'll be in the back room, so call for me when you're ready..."
+  },
+  "EVE_090_000": {
+    "wav": "EVE_090_000.wav",
+    "jp": "あれぇ……？ ダーリンがわたしの部屋に……？",
+    "en": "Huuuh? You're in my room, Darling?"
+  },
+  "EVE_090_010": {
+    "wav": "EVE_090_010.wav",
+    "jp": "もしかして……わたし、夢みてる？",
+    "en": "Wait, could it be... Am I dreaming?"
+  },
+  "EVE_090_020": {
+    "wav": "EVE_090_020.wav",
+    "jp": "でも、夢だったら……。 なにしても、いいよね？",
+    "en": "But if this is a dream, I can do whatever I want, right?"
+  },
+  "EVE_090_030": {
+    "wav": "EVE_090_030.wav",
+    "jp": "……。",
+    "en": "..."
+  },
+  "EVE_090_040": {
+    "wav": "EVE_090_040.wav",
+    "jp": "ダーリン、良い夢はみれた？",
+    "en": "Darling, did you have sweet dreams?"
+  },
+  "EVE_090_050": {
+    "wav": "EVE_090_050.wav",
+    "jp": "……でも、あんまり夢に酔って浸っちゃダメだよ？ 目覚められなくなっちゃうかもしれないから……。",
+    "en": "Just don't get too drunk on dreams and lose yourself in them, okay? You might never be able to wake up..."
+  },
+  "EVE_090_060": {
+    "wav": "EVE_090_060.wav",
+    "jp": "夢に溺れないように、注意してね？",
+    "en": "Be careful not to drown in your dreams, okay?"
+  },
+  "EVE_100_000": {
+    "wav": "EVE_100_000.wav",
+    "jp": "おはよう。",
+    "en": "Good morning."
+  },
+  "EVE_100_010": {
+    "wav": "EVE_100_010.wav",
+    "jp": "ふふ。ダーリン。忠告したよね？",
+    "en": "Hee hee. I warned you, didn't I, Darling?"
+  },
+  "EVE_100_020": {
+    "wav": "EVE_100_020.wav",
+    "jp": "あなたは夢に酔って、溺れすぎちゃったの。",
+    "en": "You got too drunk on dreams and drowned in them."
+  },
+  "EVE_100_030": {
+    "wav": "EVE_100_030.wav",
+    "jp": "もう、この夢からは目覚められない。 わたしたちは、永遠に一緒だから。",
+    "en": "You can never wake up from this dream now. Because we'll be together forever."
+  },
+  "EVE_110_000": {
+    "wav": "EVE_110_000.wav",
+    "jp": "ッ……。ダメ……抑えられないッ……。",
+    "en": "Nngh... No... I can't hold it back!"
+  },
+  "EVE_110_010": {
+    "wav": "EVE_110_010.wav",
+    "jp": "……ウプ……おろろろろ……。",
+    "en": "Urp... Bleeeurgh..."
+  },
+  "EVE_110_020": {
+    "wav": "EVE_110_020.wav",
+    "jp": "……負けちゃった……。",
+    "en": "I lost..."
+  },
+  "EVE_110_030": {
+    "wav": "EVE_110_030.wav",
+    "jp": "……ねぇ、ダーリン。ほんとうは気づいてるんでしょ？ 現実じゃ、幸せになれないって……。",
+    "en": "...Hey, Darling. You've already realized it, haven't you? That you can't be happy in reality..."
+  },
+  "EVE_110_040": {
+    "wav": "EVE_110_040.wav",
+    "jp": "……あなたには必要なはずだよ。 わたしのいる、この地獄の安らぎが……。",
+    "en": "You need this Hell, don't you? The comfort of being here with me..."
+  },
+  "EVE_120_000": {
+    "wav": "EVE_120_000.wav",
+    "jp": "ダーリン。続きする？ それとも――ここから出ていきたいの？",
+    "en": "Want to keep going, Darling? Or do you want to leave this place?"
+  },
+  "EVE_120_010": {
+    "wav": "EVE_120_010.wav",
+    "jp": "大丈夫。もう邪魔なんてしないから。",
+    "en": "It's okay, I won't get in your way anymore."
+  },
+  "EVE_120_020": {
+    "wav": "EVE_120_020.wav",
+    "jp": "ただ、現実は地獄よりも地獄。生きて苦しむより、 わたしといるほうが幸せだと思うけど、ね。",
+    "en": "It's just that reality is more hellish than Hell. Rather than live and suffer, I think you'd be happier with me, y'know?"
+  },
+  "EVE_120_030": {
+    "wav": "EVE_120_030.wav",
+    "jp": "ふふ。やっぱりあなたはステキなダーリン。 後悔させない。今度こそ地獄のお酒で逝かせてあげるね。",
+    "en": "Hee hee. You really are my wonderful Darling. You won't regret it. This time, Hell's liquor will finish you off for sure."
+  },
+  "EVE_120_040": {
+    "wav": "EVE_120_040.wav",
+    "jp": "……ふーん……？ そっか……。 ……なら、この鍵を使えばいいよ……。",
+    "en": "Hmm? I see... Then go ahead and use this key..."
+  },
+  "EVE_120_050": {
+    "wav": "EVE_120_050.wav",
+    "jp": "あはは。ダーリンってば……。",
+    "en": "Ahaha. Oh, Darling..."
+  },
+  "EVE_120_060": {
+    "wav": "EVE_120_060.wav",
+    "jp": "――それだけは、赦さないから。",
+    "en": "That is the one thing that will never be forgiven."
+  },
+  "EVE_200_000": {
+    "wav": "EVE_200_000.wav",
+    "jp": "ダーリン。ダメだよ。地獄が消えたら、 あなたが救われる場所がなくなっちゃう。",
+    "en": "You can't, Darling. If Hell disappears, there'll be no place left where you can be saved."
+  },
+  "EVE_200_010": {
+    "wav": "EVE_200_010.wav",
+    "jp": "あなたは、現実から逃げたいんでしょ？ 生きるのがしんどいんでしょ？",
+    "en": "You want to escape from reality, don't you? Living is just too hard, isn't it?"
+  },
+  "EVE_200_020": {
+    "wav": "EVE_200_020.wav",
+    "jp": "ニンゲンは二度生まれる。 一度目は存在するために、二度目は生きるために。",
+    "en": "Humans are born twice. The first time is to exist, but the second time is to live."
+  },
+  "EVE_200_030": {
+    "wav": "EVE_200_030.wav",
+    "jp": "なら、魂が存在しているだけで十分だと思わない？ 死んで、地獄へ堕ちても構わないよね？",
+    "en": "Then don't you think it's enough for your soul to simply exist? You wouldn't mind dying and falling into Hell, would you?"
+  },
+  "EVE_200_040": {
+    "wav": "EVE_200_040.wav",
+    "jp": "この地獄だけが、あなたの生を否定し、 あなたの存在だけを肯定できるの。",
+    "en": "Only this Hell can deny your life and affirm your existence alone."
+  },
+  "EVE_200_050": {
+    "wav": "EVE_200_050.wav",
+    "jp": "だから、あなたが酔って地獄の終わりを望んでも、 その選択は、あなたの魂を救済しない。",
+    "en": "So even if you get drunk and wish for Hell to end, that choice won't save your soul."
+  },
+  "EVE_200_060": {
+    "wav": "EVE_200_060.wav",
+    "jp": "――ダーリン。わたし、本気であなたを堕とすね。",
+    "en": "I'm going to drag you down for real now, Darling."
+  },
+  "EVE_200_070": {
+    "wav": "EVE_200_070.wav",
+    "jp": "おろろろろろろ。",
+    "en": "Bleeeeeurgh."
+  },
+  "EVE_200_080": {
+    "wav": "EVE_200_080.wav",
+    "jp": "これは、わたしが飲みこんでいた、あなたの現実。 お酒のちからで忘れていた、あなたの魂のすべて。",
+    "en": "This is your reality, the one I'd swallowed down. Everything in your soul that you'd forgotten thanks to the liquor."
+  },
+  "EVE_200_090": {
+    "wav": "EVE_200_090.wav",
+    "jp": "地獄よりつら～い、現実の記憶。",
+    "en": "Memories of a reality that's waaay more painful than Hell."
+  },
+  "EVE_200_100": {
+    "wav": "EVE_200_100.wav",
+    "jp": "ふふ。あなたに地獄が必要なわけ、わかったでしょ？",
+    "en": "Hee hee. Now you see why you need Hell, right?"
+  },
+  "EVE_200_110": {
+    "wav": "EVE_200_110.wav",
+    "jp": "あなたの魂は、現実の苦しみを思い出した。",
+    "en": "Your soul remembered the pain of reality."
+  },
+  "EVE_220_000": {
+    "wav": "EVE_220_000.wav",
+    "jp": "あれ。嘘。どうして。ダーリンの魂じゃ、 耐えきれないはずなのに。",
+    "en": "Huh. No way. Why? Your soul, Darling, should never have been able to withstand the memories of reality."
+  },
+  "EVE_220_010": {
+    "wav": "EVE_220_010.wav",
+    "jp": "……ダーリン。痩せ我慢でこらえちゃうなんて、 ちょっと、強くなりすぎちゃったね……。",
+    "en": "Darling... Gritting your teeth and toughing it out like that... You've gotten a little too strong..."
+  },
+  "EVE_220_020": {
+    "wav": "EVE_220_020.wav",
+    "jp": "だけど、うん。わかるよ。あなたの苦しみと痛みは。 今だって、現実のことを考えるだけで吐きそうなほどしんどいはず。",
+    "en": "But yeah, I understand your suffering and pain. Even now, just thinking about reality must make you sick enough to throw up."
+  },
+  "EVE_220_030": {
+    "wav": "EVE_220_030.wav",
+    "jp": "嘘つき。 お酒に逃げないと耐えられないくらい、辛いくせに。",
+    "en": "Liar. It hurts so much you can't bear it without running to the bottle."
+  },
+  "EVE_220_040": {
+    "wav": "EVE_220_040.wav",
+    "jp": "そう、だよね。",
+    "en": "Yeah... I thought so."
+  },
+  "EVE_220_050": {
+    "wav": "EVE_220_050.wav",
+    "jp": "強いあなたも好きだけど、 無理をしてるあなたを見るのはキライ。",
+    "en": "I like you when you're strong, but I hate seeing you push yourself so hard."
+  },
+  "EVE_220_060": {
+    "wav": "EVE_220_060.wav",
+    "jp": "だから……。",
+    "en": "So..."
+  },
+  "EVE_220_070": {
+    "wav": "EVE_220_070.wav",
+    "jp": "さっき飲ませたのも含めて ぜ～んぶ地獄のお酒で洗い流そっか。",
+    "en": "Including that stuff I just made you drink, let's wash it aaall away with Hell's liquor."
+  },
+  "EVE_220_080": {
+    "wav": "EVE_220_080.wav",
+    "jp": "さぁ、ダーリン。地獄のお酒で、救われよう？",
+    "en": "Come on, Darling. Let Hell's liquor save you, okay?"
+  },
+  "EVE_230_000": {
+    "wav": "EVE_230_000.wav",
+    "jp": "……ぐ……ぎぃ……。",
+    "en": "Gh... Ngh..."
+  },
+  "EVE_230_010": {
+    "wav": "EVE_230_010.wav",
+    "jp": "……おろろ……ろろ……。",
+    "en": "Bleurgh... urgh..."
+  },
+  "EVE_230_020": {
+    "wav": "EVE_230_020.wav",
+    "jp": "ろ…………。",
+    "en": "Urgh..."
+  },
+  "EVE_230_030": {
+    "wav": "EVE_230_030.wav",
+    "jp": "ダメ。もう、吐き出せるものも、ないみたい。",
+    "en": "No good. Looks like there's nothing left to throw up."
+  },
+  "EVE_230_040": {
+    "wav": "EVE_230_040.wav",
+    "jp": "……わたしじゃ、あなたに、勝てない……。",
+    "en": "I can't... beat you..."
+  },
+  "EVE_230_050": {
+    "wav": "EVE_230_050.wav",
+    "jp": "もう悪魔のちからじゃ――地獄のお酒じゃ、 あなたの魂を死なせることも救うこともできないみたい。",
+    "en": "It seems a demon's power—Hell's liquor— can no longer kill your soul, or save it."
+  },
+  "EVE_240_000": {
+    "wav": "EVE_240_000.wav",
+    "jp": "ダーリン。あなたの魂は強くなった。",
+    "en": "Darling, your soul has grown strong."
+  },
+  "EVE_240_010": {
+    "wav": "EVE_240_010.wav",
+    "jp": "現実のつらさに抗えるくらいに。 地獄のお酒じゃ、酔って、死ねないくらいに。",
+    "en": "Strong enough to resist the pain of reality. So strong that Hell's liquor can't get you drunk enough to die."
+  },
+  "EVE_240_020": {
+    "wav": "EVE_240_020.wav",
+    "jp": "あなたはもう、 わたしなんかいなくても、生きていける。",
+    "en": "You can go on living now, even without someone like me."
+  },
+  "EVE_240_030": {
+    "wav": "EVE_240_030.wav",
+    "jp": "ううん。わたしなんかがいないほうが、 あなたは健やかに生きていける。",
+    "en": "No. Without someone like me around, you can live a healthier life."
+  },
+  "EVE_240_040": {
+    "wav": "EVE_240_040.wav",
+    "jp": "……。",
+    "en": "..."
+  },
+  "EVE_240_050": {
+    "wav": "EVE_240_050.wav",
+    "jp": "あなたの運命はあなたのもの。 悪魔は、ニンゲンの自由意志を尊ぶから。",
+    "en": "Your fate belongs to you. Demons respect the free will of humans."
+  },
+  "EVE_240_060": {
+    "wav": "EVE_240_060.wav",
+    "jp": "パンデモニウム。わたしたちの地獄。",
+    "en": "Pandemonium. Our Hell."
+  },
+  "EVE_240_070": {
+    "wav": "EVE_240_070.wav",
+    "jp": "物語の結末――わたしたちの運命は、 せっかくだからグラスで選ばない？",
+    "en": "The end of our story—our fate— why not decide it by choosing a glass?"
+  },
+  "EVE_240_080": {
+    "wav": "EVE_240_080.wav",
+    "jp": "ほんとうに、その選択でいいの？",
+    "en": "Are you really sure about that choice?"
+  },
+  "EVE_CHALLENGE_000_000": {
+    "wav": "EVE_CHALLENGE_000_000.wav",
+    "jp": "ねぇ、ダーリン。 ふたりっきりの地獄、気持ちよく楽しみましょ？",
+    "en": "Hey, Darling. Let's enjoy every last bit of pleasure in our Hell for two, shall we?"
+  },
+  "EVE_CHALLENGE_000_010": {
+    "wav": "EVE_CHALLENGE_000_010.wav",
+    "jp": "――わたしたちは永遠。 わたし、ダーリンが満足するまでつきあってみせるから。",
+    "en": "We are eternal. I'll go as many rounds as it takes to satisfy you, Darling."
+  },
+  "EVE_CHALLENGE_100_000": {
+    "wav": "EVE_CHALLENGE_100_000.wav",
+    "jp": "あはは。おめでとう、ダーリン。 でも、ちょっと楽しみ過ぎちゃったみたい。",
+    "en": "Ahaha. Congratulations, Darling. Looks like we had a little too much fun."
+  },
+  "EVE_CHALLENGE_100_010": {
+    "wav": "EVE_CHALLENGE_100_010.wav",
+    "jp": "――地獄のお酒も、ついに品切れ。",
+    "en": "Even Hell's liquor has finally run dry."
+  },
+  "EVE_CHALLENGE_100_020": {
+    "wav": "EVE_CHALLENGE_100_020.wav",
+    "jp": "……わたしたちの地獄は、楽しかった……？",
+    "en": "Did you enjoy our Hell?"
+  },
+  "EVE_END01_000": {
+    "wav": "EVE_END01_000.wav",
+    "jp": "……ふふ、ははは……！ 逝っちゃえ！ 逝っちゃえ〜！",
+    "en": "Heehee... Hahaha! Let go! Go on, let go!"
+  },
+  "EVE_END01_010": {
+    "wav": "EVE_END01_010.wav",
+    "jp": "あぁ、ダーリン。ダーリン。ダーリン。 これであなたは、わたしのもの。",
+    "en": "Ahh, Darling. Darling, Darling. Now you're mine."
+  },
+  "EVE_END01_020": {
+    "wav": "EVE_END01_020.wav",
+    "jp": "もう死にたいなんて思わなくていいよ。 死んでるから。",
+    "en": "You don't have to wish you were dead anymore. You already are."
+  },
+  "EVE_END01_030": {
+    "wav": "EVE_END01_030.wav",
+    "jp": "もう消えたいなんて思わなくていいよ。 消させないから。",
+    "en": "You don't have to wish you could disappear anymore. I won't let you."
+  },
+  "EVE_END01_040": {
+    "wav": "EVE_END01_040.wav",
+    "jp": "地獄には永遠の痛みが満ちてるの。",
+    "en": "Hell is filled with eternal pain."
+  },
+  "EVE_END01_050": {
+    "wav": "EVE_END01_050.wav",
+    "jp": "だけど、愛撫も、打擲も、同じ『痛み』の延長線――。",
+    "en": "But whether it's a sweet caress or a deep thrashing... these are just extensions of that same pain."
+  },
+  "EVE_END01_060": {
+    "wav": "EVE_END01_060.wav",
+    "jp": "わたしたちなら、 痛みだってあま〜く分かち合えるよね？",
+    "en": "If it's you and me, we can share that sweet, sweet pain together, right?"
+  },
+  "EVE_END02_000": {
+    "wav": "EVE_END02_000.wav",
+    "jp": "……ねぇ……。",
+    "en": "Hey..."
+  },
+  "EVE_END02_010": {
+    "wav": "EVE_END02_010.wav",
+    "jp": "ダーリン。無駄だよ。",
+    "en": "It's no use, Darling."
+  },
+  "EVE_END02_020": {
+    "wav": "EVE_END02_020.wav",
+    "jp": "あなたを幸せにできるのは、わたしだけ。 だから……。",
+    "en": "I'm the only one who can make you happy. So..."
+  },
+  "EVE_END02_030": {
+    "wav": "EVE_END02_030.wav",
+    "jp": "あなたは、きっと、ここに戻ってくる。絶対に。",
+    "en": "You'll come back here. I'm sure of it. Absolutely."
+  },
+  "EVE_END02_040": {
+    "wav": "EVE_END02_040.wav",
+    "jp": "現実は、地獄よりも理不尽で苦しいんだから。",
+    "en": "Because reality is crueler and more painful than Hell."
+  },
+  "EVE_END02_050": {
+    "wav": "EVE_END02_050.wav",
+    "jp": "ニンゲンは二度死ねる。",
+    "en": "Humans can die twice."
+  },
+  "EVE_END02_060": {
+    "wav": "EVE_END02_060.wav",
+    "jp": "一度目は生きるのを辞めたときに、 二度目は存在がなくなったときに。",
+    "en": "The first is when they stop living, and the second is when they cease to exist."
+  },
+  "EVE_END02_070": {
+    "wav": "EVE_END02_070.wav",
+    "jp": "ダーリン――生きるのを辞めたくなったら、 いつでも会いに来てね。",
+    "en": "Darling, if you ever want to stop living, come see me anytime."
+  },
+  "EVE_END03_000": {
+    "wav": "EVE_END03_000.wav",
+    "jp": "あれ。ちょっと待って――。 あなた、ほんとうにダーリン？",
+    "en": "Huh. Wait a second... Are you really my Darling?"
+  },
+  "EVE_END03_010": {
+    "wav": "EVE_END03_010.wav",
+    "jp": "……違う誰かの魂を感じるけど……。",
+    "en": "I can sense someone else's soul..."
+  },
+  "EVE_END03_030": {
+    "wav": "EVE_END03_030.wav",
+    "jp": "……あーあ。 救いようのない魂に、とり憑かれちゃってる……。",
+    "en": "Oh, great. You've been possessed by a soul beyond saving..."
+  },
+  "EVE_END03_040": {
+    "wav": "EVE_END03_040.wav",
+    "jp": "……まったく。ダーリンったら、 貪欲過ぎるのも困りものだよ……。",
+    "en": "Honestly. Darling, being too greedy is a real problem, you know..."
+  },
+  "EVE_END03_050": {
+    "wav": "EVE_END03_050.wav",
+    "jp": "しょうがないなぁ。",
+    "en": "Oh well, I guess it can't be helped."
+  },
+  "EVE_END03_060": {
+    "wav": "EVE_END03_060.wav",
+    "jp": "わたしの愛で、ちゃーんと消毒してあげるから。 目を覚ましてね。",
+    "en": "I'll disinfect you nice and thoroughly with my love. So wake up, okay?"
+  },
+  "EVE_END04_000": {
+    "wav": "EVE_END04_000.wav",
+    "jp": "おろろろろろろろろろ。",
+    "en": "Bleeeeeeeurgh..."
+  },
+  "EVE_END04_010": {
+    "wav": "EVE_END04_010.wav",
+    "jp": "ふぅ。",
+    "en": "Phew."
+  },
+  "EVE_END04_020": {
+    "wav": "EVE_END04_020.wav",
+    "jp": "ダーリン。おはようは、乾杯からだよ？",
+    "en": "Darling! Every good morning starts with saying cheers, you know?"
+  },
+  "EVE_END05_000": {
+    "wav": "EVE_END05_000.wav",
+    "jp": "え！？ ダーリン、嘘でしょ！？",
+    "en": "Huh?! You're kidding, right, Darling?!"
+  },
+  "EVE_END05_010": {
+    "wav": "EVE_END05_010.wav",
+    "jp": "……の、飲ませすぎちゃった……かな……？",
+    "en": "D-Did I make you drink too much...?"
+  },
+  "EVE_END06_000": {
+    "wav": "EVE_END06_000.wav",
+    "jp": "え！ ダーリン！？",
+    "en": "Oh! Darling?!"
+  },
+  "EVE_END06_010": {
+    "wav": "EVE_END06_010.wav",
+    "jp": "……死んでくれるのは嬉しいけど、 ひとりで逝っちゃうのは、ちょっとカッコ悪いよ……？",
+    "en": "I'm glad you died for me, but going off all by yourself is kinda lame, you know?"
+  },
+  "EVE_END07_000": {
+    "wav": "EVE_END07_000.wav",
+    "jp": "ダメだよ、ダーリン。 乙女の秘密を勝手に漁るのは。",
+    "en": "No, no, Darling. You can't go digging through a maiden's secrets without asking."
+  },
+  "EVE_END07_010": {
+    "wav": "EVE_END07_010.wav",
+    "jp": "ダーリンといえども、許せない。 許せないから……。",
+    "en": "I can't forgive that, Darling. Not even from you. I just can't. So..."
+  },
+  "EVE_END07_020": {
+    "wav": "EVE_END07_020.wav",
+    "jp": "一回、死んじゃおっか？",
+    "en": "Why don't you die, just once?"
+  },
+  "EVE_END08_000": {
+    "wav": "EVE_END08_000.wav",
+    "jp": "あぁ。可哀想なダーリン。 大丈夫。大丈夫だからね。ぜったいに、大丈夫。",
+    "en": "Ahh. My poor Darling. It's okay. It's going to be okay. I promise, it'll be okay."
+  },
+  "EVE_END08_010": {
+    "wav": "EVE_END08_010.wav",
+    "jp": "生きるとか、死ぬとかは、どうでもいいの。 だけど、わたしはただ、あなたに存在してほしいの。",
+    "en": "Living, dying—none of that matters. I just want you to exist."
+  },
+  "EVE_END08_020": {
+    "wav": "EVE_END08_020.wav",
+    "jp": "消えないで。ここにいて。 わたしを、ひとりにしないで。",
+    "en": "Don't disappear. Stay here. Don't leave me all alone."
+  },
+  "EVE_END08_030": {
+    "wav": "EVE_END08_030.wav",
+    "jp": "わたしは、あなたに、ただ、いてほしいの。 あなたの魂に消えてほしくないの。",
+    "en": "I just... want you... to be here. I don't want your soul to fade away."
+  },
+  "EVE_END08_040": {
+    "wav": "EVE_END08_040.wav",
+    "jp": "ダーリン。あなたのことが、好きだから。",
+    "en": "Darling. Because I love you."
+  },
+  "EVE_END08_050": {
+    "wav": "EVE_END08_050.wav",
+    "jp": "地獄のお酒で現実なんて忘れて。 死んで――この地獄で、永遠にいっしょにいよ。",
+    "en": "Forget all about reality with Hell's liquor. Die and stay with me in this Hell forever."
+  },
+  "EVE_END09_000": {
+    "wav": "EVE_END09_000.wav",
+    "jp": "ダーリン。わたしね。",
+    "en": "Darling, you know, I..."
+  },
+  "EVE_END09_010": {
+    "wav": "EVE_END09_010.wav",
+    "jp": "あなたを救えるのはわたししかいないって、 信じたかった。",
+    "en": "I wanted to believe that I was the only one who could save you."
+  },
+  "EVE_END10_000": {
+    "wav": "EVE_END10_000.wav",
+    "jp": "どうして？",
+    "en": "Why?"
+  },
+  "EVE_END10_010": {
+    "wav": "EVE_END10_010.wav",
+    "jp": "それじゃあ、カンパイでもしようか？",
+    "en": "Well then, shall we say cheers?"
+  },
+  "PAST_000_000": {
+    "wav": "PAST_000_000.wav",
+    "jp": "ニンゲンは不幸だ。",
+    "en": "Humans are miserable."
+  },
+  "PAST_000_010": {
+    "wav": "PAST_000_010.wav",
+    "jp": "理不尽にはじまり、理不尽に苦しみ、理不尽に終わる。 それが彼らの現実。",
+    "en": "They are born into injustice, suffer injustice, and meet an unjust end. That is their reality."
+  },
+  "PAST_000_020": {
+    "wav": "PAST_000_020.wav",
+    "jp": "現実に抗おうとしても、絶望と忘却のなかで腐る。 果てには呪い、悪魔に救いを求める。 ひとときの慰みのために、魂を捧げることになろうとも。",
+    "en": "Even when they fight reality, they rot in despair and oblivion. In the end, they curse it and seek salvation from a demon. Even if a moment's solace costs them their souls."
+  },
+  "PAST_000_030": {
+    "wav": "PAST_000_030.wav",
+    "jp": "――命を選べ？ ――罪の報酬は死？ ――悪魔に抵抗せよ？",
+    "en": "—Choose life? —The wages of sin is death? —Resist the devil?"
+  },
+  "PAST_000_040": {
+    "wav": "PAST_000_040.wav",
+    "jp": "正しさは、説かれている。 だが、正しさでは救えない魂がある。",
+    "en": "Righteousness is preached. But there are souls that righteousness cannot save."
+  },
+  "PAST_000_050": {
+    "wav": "PAST_000_050.wav",
+    "jp": "ニンゲンは二度生まれる。 一度目は存在するために、二度目は生きるために。",
+    "en": "Humans are born twice. The first time is to exist, but the second time is to live."
+  },
+  "PAST_000_060": {
+    "wav": "PAST_000_060.wav",
+    "jp": "なら、存在しているだけで十分なのではないか。 正しい生を否定し、地獄へ堕ちようとも。",
+    "en": "Then is simply existing not enough? Even if it means rejecting a righteous life and falling into Hell."
+  },
+  "PAST_000_070": {
+    "wav": "PAST_000_070.wav",
+    "jp": "わたしは悪魔だ。 だが、わたしにしか救えない魂がある。",
+    "en": "I am a demon. But there are souls that only I can save."
+  },
+  "PAST_000_080": {
+    "wav": "PAST_000_080.wav",
+    "jp": "そうだよね、ダーリン？",
+    "en": "Isn't that right, Darling?"
+  },
+  "PAST_010_000": {
+    "wav": "PAST_010_000.wav",
+    "jp": "ニンゲンは不可解だ。",
+    "en": "Humans are incomprehensible."
+  },
+  "PAST_010_010": {
+    "wav": "PAST_010_010.wav",
+    "jp": "理不尽に生み、理不尽に祈り、理不尽に呪う。 それが彼らの信仰。",
+    "en": "They give birth without reason, pray without reason, and curse without reason. That is their faith."
+  },
+  "PAST_010_020": {
+    "wav": "PAST_010_020.wav",
+    "jp": "ニンゲンの希望がわたしを産んだ。 だが、希望は絶望へと腐乱する。",
+    "en": "Human hope gave birth to me. But hope rots into despair."
+  },
+  "PAST_010_030": {
+    "wav": "PAST_010_030.wav",
+    "jp": "祝福は呪いとなり、 わたしへの信仰は禁忌となった。",
+    "en": "Blessings became curses, and faith in me became taboo."
+  },
+  "PAST_010_040": {
+    "wav": "PAST_010_040.wav",
+    "jp": "――豊穣、愛、命。 崇拝と賛美のちからは腐敗し、揮発した。",
+    "en": "Fertility, love, life. The power of worship and praise rotted away and evaporated."
+  },
+  "PAST_010_050": {
+    "wav": "PAST_010_050.wav",
+    "jp": "――酩酊、夢、死。 俗欲と誘惑のちからだけが蒸留された。",
+    "en": "Intoxication, dreams, death. Only the power of earthly desire and temptation was distilled."
+  },
+  "PAST_010_060": {
+    "wav": "PAST_010_060.wav",
+    "jp": "差し伸べられた手に実りをもたらしていた光は、 その手を腐乱させていく闇へと堕ちた。",
+    "en": "The light that once brought fruit to outstretched hands fell into darkness that rotted those very hands."
+  },
+  "PAST_010_070": {
+    "wav": "PAST_010_070.wav",
+    "jp": "かつてわたしを取り囲んでいた歓喜と賞賛は、 終わりのない狂気と侮蔑へと反転した。",
+    "en": "The joy and praise that once surrounded me turned into endless madness and scorn."
+  },
+  "PAST_010_080": {
+    "wav": "PAST_010_080.wav",
+    "jp": "豊穣の恵みでニンゲンを栄えさせた■■は消え、 酩酊の快楽でニンゲンを堕落させる魔性だけが残った。",
+    "en": "The ■■ who helped humans prosper with the blessings of fertility was gone. Only a demonic nature remained, corrupting them with the pleasures of intoxication."
+  },
+  "PAST_010_090": {
+    "wav": "PAST_010_090.wav",
+    "jp": "わたしはもう■■ではない。 しがない悪魔にすぎない。",
+    "en": "I am no longer ■■. I am nothing but a lowly demon."
+  },
+  "PAST_020_000": {
+    "wav": "PAST_020_000.wav",
+    "jp": "ニンゲンは美しい。",
+    "en": "Humans are beautiful."
+  },
+  "PAST_020_010": {
+    "wav": "PAST_020_010.wav",
+    "jp": "儚く生まれ、懸命に生き、ひたむきに愛する。 それが彼らの魂。",
+    "en": "Born fragile, they live with all their might and love with all their hearts. That is the nature of their souls."
+  },
+  "PAST_020_020": {
+    "wav": "PAST_020_020.wav",
+    "jp": "その美しい魂たちの崇拝が、わたしを産んだ。 ならば、わたしはその願いに実りを返そう。",
+    "en": "The worship of those beautiful souls gave birth to me. Then let me answer their wishes with abundance."
+  },
+  "PAST_020_030": {
+    "wav": "PAST_020_030.wav",
+    "jp": "祈りには祝福を。 信仰には奇跡を。",
+    "en": "Blessings for prayers. Miracles for faith."
+  },
+  "PAST_020_040": {
+    "wav": "PAST_020_040.wav",
+    "jp": "――豊穣、愛、命。 崇拝と賛美のちからが、わたしを満たしていく。",
+    "en": "Fertility, love, life. The power of worship and praise fills me."
+  },
+  "PAST_020_050": {
+    "wav": "PAST_020_050.wav",
+    "jp": "差し伸べられた手には光を。 その手が育むものすべてに、実りを。",
+    "en": "Light for outstretched hands. Fruit for everything those hands nurture."
+  },
+  "PAST_020_060": {
+    "wav": "PAST_020_060.wav",
+    "jp": "わたしは女神。 ニンゲンを愛し、育み、栄えさせるために生まれた存在。",
+    "en": "I am a goddess. Born to love, nurture, and bring prosperity to humans."
+  }
+}

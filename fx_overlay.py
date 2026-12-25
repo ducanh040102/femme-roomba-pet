@@ -81,25 +81,43 @@ class GroundShadow:
         sw = max(24, int(round(pet_w * 0.72 * scale)))
         sh = max(8, int(round(13 * scale)))
 
+        # Keep fixed window dimensions to avoid expensive Win32/Tk resizes every frame!
+        box_w = max(48, int(round(pet_w * 0.76)))
+        box_h = 16
         cx = pet_x + pet_w / 2.0
-        sx = int(round(cx - sw / 2.0))
-        sy = int(round(floor_y - sh * 0.72))
+        sx = int(round(cx - box_w / 2.0))
+        sy = int(round(floor_y - box_h * 0.72))
 
-        if self._last_geom == (sw, sh, sx, sy):
+        # Quantize oval size to 3px steps so canvas only redraws when visibly needed
+        q_sw = (sw // 3) * 3
+        q_sh = (sh // 2) * 2
+        if self._last_geom == (box_w, box_h, sx, sy, q_sw, q_sh):
             return
 
-        size_changed = self._last_geom is None or self._last_geom[0] != sw or self._last_geom[1] != sh
-        if size_changed:
-            self.w, self.h = sw, sh
-            self.canvas.configure(width=sw, height=sh)
-            self.canvas.coords(self.oval, 2, 1, max(4, sw - 2), max(3, sh - 1))
-            self.win.geometry(f"{sw}x{sh}+{sx}+{sy}")
+        need_box_resize = (
+            self._last_geom is None
+            or self._last_geom[0] != box_w
+            or self._last_geom[1] != box_h
+        )
+        need_oval_update = (
+            need_box_resize
+            or self._last_geom[4] != q_sw
+            or self._last_geom[5] != q_sh
+        )
+        if need_oval_update:
+            ox0 = max(1, (box_w - sw) // 2)
+            oy0 = max(1, (box_h - sh) // 2)
+            self.canvas.coords(self.oval, ox0, oy0, ox0 + sw, oy0 + sh)
+        if need_box_resize:
+            self.w, self.h = box_w, box_h
+            self.canvas.configure(width=box_w, height=box_h)
+            self.win.geometry(f"{box_w}x{box_h}+{sx}+{sy}")
             if not self.hwnd:
                 self.hwnd = win_utils.get_tk_hwnd(self.win)
         else:
             if not (self.hwnd and win_utils.move_window_fast(self.hwnd, sx, sy)):
-                self.win.geometry(f"{sw}x{sh}+{sx}+{sy}")
-        self._last_geom = (sw, sh, sx, sy)
+                self.win.geometry(f"{box_w}x{box_h}+{sx}+{sy}")
+        self._last_geom = (box_w, box_h, sx, sy, q_sw, q_sh)
 
     def close(self) -> None:
         if self.closed:
@@ -193,79 +211,81 @@ class DizzyHalo:
 
 
 class ThrowSparkleTrail:
-    """Click-through transparent sparkle trail overlay that auto-closes when particles fade."""
+    """Ultra-lightweight pooled micro-window sparkle trail (zero full-screen GDI colorkey lag)."""
 
     COLORS = ("#ff8ac4", "#ffe082", "#ffffff", "#b388ff", "#80deea")
+    POOL_SIZE = 10
 
     def __init__(self, master: tk.Misc, bounds: Tuple[int, int, int, int]) -> None:
         self.closed = False
+        self.master = master
         self.bl, self.bt, self.br, self.bb = bounds
-        w = max(100, self.br - self.bl)
-        h = max(100, self.bb - self.bt)
-
-        self.win = tk.Toplevel(master)
-        self.win.overrideredirect(True)
-        self.win.attributes("-topmost", True)
-        self.win.configure(bg=CHROMA_HEX)
-        self.win.wm_attributes("-transparentcolor", CHROMA_HEX)
-        self.win.geometry(f"{w}x{h}+{self.bl}+{self.bt}")
-
-        self.canvas = tk.Canvas(
-            self.win, width=w, height=h, bg=CHROMA_HEX, highlightthickness=0, bd=0
-        )
-        self.canvas.pack()
-
-        hwnd = win_utils.get_tk_hwnd(self.win)
-        win_utils.set_click_through(hwnd, True)
-
-        # Each particle: [item_id, x, y, vx, vy, life, max_life, radius]
+        # Pool of tiny 7x7 click-through dot windows moved via SetWindowPos (sub-0.05ms!)
+        self._pool: List[Tuple[tk.Toplevel, int]] = []
+        for i in range(self.POOL_SIZE):
+            w = tk.Toplevel(master)
+            w.overrideredirect(True)
+            w.attributes("-topmost", True)
+            w.configure(bg=self.COLORS[i % len(self.COLORS)])
+            try:
+                w.attributes("-alpha", 0.85)
+            except Exception:
+                pass
+            w.geometry("7x7+-2000+-2000")
+            hwnd = win_utils.get_tk_hwnd(w)
+            win_utils.set_click_through(hwnd, True)
+            w.withdraw()
+            self._pool.append((w, hwnd))
+        # Each active particle: [pool_idx, x, y, vx, vy, life]
         self.particles: List[List] = []
+        self._free_indices: List[int] = list(range(self.POOL_SIZE))
         self._job: str | None = None
-        self._tick()
 
-    def emit(self, screen_x: float, screen_y: float, count: int = 2) -> None:
+    def emit(self, screen_x: float, screen_y: float, count: int = 1) -> None:
         if self.closed:
             return
-        lx = screen_x - self.bl
-        ly = screen_y - self.bt
         for _ in range(count):
-            if len(self.particles) >= 48:
+            if not self._free_indices:
                 break
-            r = random.uniform(2.5, 5.2)
-            px = lx + random.uniform(-12.0, 12.0)
-            py = ly + random.uniform(-12.0, 12.0)
-            vx = random.uniform(-1.6, 1.6)
-            vy = random.uniform(-1.8, 0.8)
-            col = random.choice(self.COLORS)
-            item = self.canvas.create_oval(
-                px - r, py - r, px + r, py + r, fill=col, outline=""
-            )
-            life = random.randint(12, 20)
-            self.particles.append([item, px, py, vx, vy, life, life, r])
+            idx = self._free_indices.pop()
+            w, hwnd = self._pool[idx]
+            px = screen_x + random.uniform(-14.0, 14.0)
+            py = screen_y + random.uniform(-14.0, 14.0)
+            vx = random.uniform(-1.8, 1.8)
+            vy = random.uniform(-2.0, 0.8)
+            try:
+                w.deiconify()
+                win_utils.move_window_fast(hwnd, int(px), int(py))
+            except Exception:
+                pass
+            self.particles.append([idx, px, py, vx, vy, random.randint(10, 16)])
+        if self.particles and self._job is None:
+            self._job = self.master.after(16, self._tick)
 
     def _tick(self) -> None:
+        self._job = None
         if self.closed:
             return
         alive: List[List] = []
         for p in self.particles:
-            item, x, y, vx, vy, life, max_life, r = p
+            idx, x, y, vx, vy, life = p
             life -= 1
             if life <= 0:
-                self.canvas.delete(item)
+                try:
+                    self._pool[idx][0].withdraw()
+                except Exception:
+                    pass
+                self._free_indices.append(idx)
                 continue
             x += vx
             y += vy
-            vy += 0.08
-            frac = life / max_life
-            nr = max(0.8, r * frac)
-            self.canvas.coords(item, x - nr, y - nr, x + nr, y + nr)
+            vy += 0.12
+            win_utils.move_window_fast(self._pool[idx][1], int(x), int(y))
             p[1], p[2], p[4], p[5] = x, y, vy, life
             alive.append(p)
         self.particles = alive
         if self.particles:
-            self._job = self.win.after(20, self._tick)
-        else:
-            self.close()
+            self._job = self.master.after(16, self._tick)
 
     def close(self) -> None:
         if self.closed:
@@ -273,14 +293,17 @@ class ThrowSparkleTrail:
         self.closed = True
         if self._job:
             try:
-                self.win.after_cancel(self._job)
+                self.master.after_cancel(self._job)
             except Exception:
                 pass
             self._job = None
-        try:
-            self.win.destroy()
-        except Exception:
-            pass
+        for w, _hwnd in self._pool:
+            try:
+                w.destroy()
+            except Exception:
+                pass
+        self._pool.clear()
+        self.particles.clear()
 
 
 class QuickHud:
@@ -319,6 +342,7 @@ class QuickHud:
         frame.pack()
 
         actions = [
+            ("⚙", "Cài đặt", lambda: app.open_settings_window()),
             ("⏯", "Tạm dừng / Tiếp tục", lambda: app.toggle_pause()),
             ("🥃", "Thả ly rượu", lambda: app.drop_drink()),
             ("🎲", "Shot Roulette (2 ly)", lambda: app.open_shot_roulette()),
@@ -425,3 +449,93 @@ class QuickHud:
                 self.on_close(self)
             except Exception:
                 pass
+
+
+class HeartBurst:
+    """Compact click-through floating heart particles right above the pet's head on headpat."""
+
+    COLORS = ("#ff6fa5", "#ff9ec4", "#ff4d7e", "#f5c469", "#ffd6e7")
+    GLYPHS = ("♥", "♡", "♥", "✦")
+
+    def __init__(self, master: tk.Misc, center_x: float, top_y: float) -> None:
+        self.closed = False
+        self.w = 140
+        self.h = 110
+        wx = int(round(center_x - self.w / 2.0))
+        wy = int(round(top_y - self.h + 18.0))
+
+        self.win = tk.Toplevel(master)
+        self.win.overrideredirect(True)
+        self.win.attributes("-topmost", True)
+        self.win.configure(bg=CHROMA_HEX)
+        self.win.wm_attributes("-transparentcolor", CHROMA_HEX)
+        self.win.geometry(f"{self.w}x{self.h}+{wx}+{wy}")
+
+        self.canvas = tk.Canvas(
+            self.win,
+            width=self.w,
+            height=self.h,
+            bg=CHROMA_HEX,
+            highlightthickness=0,
+            bd=0,
+        )
+        self.canvas.pack()
+
+        hwnd = win_utils.get_tk_hwnd(self.win)
+        win_utils.set_click_through(hwnd, True)
+
+        self.particles: List[List] = []
+        count = random.randint(6, 8)
+        for i in range(count):
+            px = self.w / 2.0 + random.uniform(-34.0, 34.0)
+            py = self.h - random.uniform(14.0, 30.0)
+            vy = random.uniform(-2.6, -1.6)
+            phase = random.uniform(0.0, math.tau)
+            amp = random.uniform(0.5, 1.3)
+            life = random.randint(24, 34)
+            glyph = self.GLYPHS[i % len(self.GLYPHS)]
+            col = random.choice(self.COLORS)
+            sz = random.choice((11, 13, 15))
+            item = self.canvas.create_text(
+                px, py, text=glyph, fill=col, font=("Segoe UI Symbol", sz, "bold")
+            )
+            self.particles.append([item, px, py, vy, phase, amp, life])
+
+        self._job: str | None = self.win.after(24, self._tick)
+
+    def _tick(self) -> None:
+        if self.closed:
+            return
+        alive: List[List] = []
+        for p in self.particles:
+            item, x, y, vy, phase, amp, life = p
+            life -= 1
+            if life <= 0:
+                self.canvas.delete(item)
+                continue
+            phase += 0.25
+            x += math.sin(phase) * amp
+            y += vy
+            self.canvas.coords(item, x, y)
+            p[1], p[2], p[4], p[6] = x, y, phase, life
+            alive.append(p)
+        self.particles = alive
+        if self.particles:
+            self._job = self.win.after(24, self._tick)
+        else:
+            self.close()
+
+    def close(self) -> None:
+        if self.closed:
+            return
+        self.closed = True
+        if self._job:
+            try:
+                self.win.after_cancel(self._job)
+            except Exception:
+                pass
+            self._job = None
+        try:
+            self.win.destroy()
+        except Exception:
+            pass

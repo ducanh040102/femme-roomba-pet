@@ -3,14 +3,30 @@
 from __future__ import annotations
 
 import ctypes
+import glob
+import json
 import math
 import os
+import random
 import struct
+import threading
 import wave
 import winsound
 
 winmm = ctypes.windll.winmm
 MUSIC_ALIAS = "femme_roomba_bgm"
+VOICE_ALIAS = "femme_roomba_voice"
+SFX_ALIAS = "femme_roomba_sfx"
+_mci_lock = threading.Lock()
+
+
+def _mci_cmd(cmd: str) -> int:
+    with _mci_lock:
+        try:
+            buf = ctypes.create_unicode_buffer(256)
+            return int(winmm.mciSendStringW(cmd, buf, 255, None))
+        except Exception:
+            return -1
 
 
 def _write_wav(path: str, samples: list[float], sample_rate: int = 22050) -> None:
@@ -63,8 +79,20 @@ def ensure_sfx_files(audio_dir: str) -> tuple[str, str]:
     return bonk_path, corner_path
 
 
-def play_sfx(path: str) -> None:
+def play_sfx(path: str, volume: int = 100, channel: str = "sfx") -> None:
+    """Play a WAV/MP3 sound on an independent MCI channel ('sfx' or 'voice') with 0..100 volume."""
     if not path or not os.path.isfile(path):
+        return
+    vol = max(0, min(100, int(volume)))
+    if vol <= 0:
+        return
+    alias = VOICE_ALIAS if channel == "voice" else SFX_ALIAS
+    _mci_cmd(f"stop {alias}")
+    _mci_cmd(f"close {alias}")
+    rc = _mci_cmd(f'open "{path}" type mpegvideo alias {alias}')
+    if rc == 0:
+        _mci_cmd(f"setaudio {alias} volume to {vol * 10}")
+        _mci_cmd(f"play {alias}")
         return
     try:
         winsound.PlaySound(
@@ -74,52 +102,239 @@ def play_sfx(path: str) -> None:
         pass
 
 
+def set_channel_volume(channel: str, volume: int) -> None:
+    vol = max(0, min(100, int(volume)))
+    alias = VOICE_ALIAS if channel == "voice" else SFX_ALIAS
+    _mci_cmd(f"setaudio {alias} volume to {vol * 10}")
+
+
+def stop_sfx_channels() -> None:
+    for alias in (VOICE_ALIAS, SFX_ALIAS):
+        _mci_cmd(f"stop {alias}")
+        _mci_cmd(f"close {alias}")
+
+
+class GameAudioBank:
+    """Maps pet events to extracted game SE / ME / Voice WAVs, with exact synced dialogue lines."""
+
+    def __init__(
+        self,
+        audio_dir: str,
+        fallback_bonk: str,
+        fallback_corner: str,
+        voice_lines_path: str | None = None,
+    ) -> None:
+        self.audio_dir = audio_dir
+        self.fallback_bonk = fallback_bonk
+        self.fallback_corner = fallback_corner
+        self._last_picked: dict[str, str] = {}
+        self.pools: dict[str, list[str]] = {}
+        self.voice_lines: dict[str, dict[str, str]] = {}
+        self._load_voice_lines(voice_lines_path)
+        self._scan()
+
+    def _load_voice_lines(self, path: str | None) -> None:
+        if not path or not os.path.isfile(path):
+            return
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict):
+                self.voice_lines = data
+        except Exception:
+            self.voice_lines = {}
+
+    def _existing(self, *rel_paths: str) -> list[str]:
+        out: list[str] = []
+        for rp in rel_paths:
+            p = os.path.join(self.audio_dir, rp)
+            if os.path.isfile(p):
+                out.append(p)
+        return out
+
+    def _glob(self, pattern: str, require_line: bool = False) -> list[str]:
+        paths = sorted(glob.glob(os.path.join(self.audio_dir, pattern)))
+        if require_line and self.voice_lines:
+            filtered = [p for p in paths if os.path.splitext(os.path.basename(p))[0] in self.voice_lines]
+            if filtered:
+                return filtered
+        return paths
+
+    def _scan(self) -> None:
+        self.pools = {
+            "bonk": self._existing("se/Bodyfall.wav", "se/PutGlass.wav"),
+            "throw": self._existing("se/ClickHand.wav", "se/FocusGlass.wav", "se/Bodyfall.wav"),
+            "drop_drink": self._existing("se/PutGlass.wav", "se/SelectGlass.wav"),
+            "drink": self._glob("voice/BATTLE_D-HIGH_*.wav", require_line=True)
+            or self._existing("se/Drinking.wav", "se/DrinkingReaction.wav"),
+            "puke": self._glob("voice/BATTLE_WIN_*.wav", require_line=True)
+            or self._existing("se/KeyPuke.wav", "se/PaperPuke.wav", "se/LEVEL4_OVERKILL_PUKE_SE.wav"),
+            "cheers": self._glob("voice/BATTLE_CHEERS_*.wav", require_line=True)
+            or self._existing("se/CheersReaction.wav", "se/GainCoins.wav"),
+            "corner": self._glob("voice/BATTLE_CHEERS_*.wav", require_line=True)
+            or self._existing("se/CheersReaction.wav", "se/GainCoins.wav", "me/me001.wav"),
+            "click": (
+                self._glob("voice/BAR_TALK_*.wav", require_line=True)
+                + self._glob("voice/BAR_F_*.wav", require_line=True)
+                + self._glob("voice/BATTLE_B-CONFIRM_*.wav", require_line=True)
+            )
+            or self._existing("se/ClickButton.wav"),
+            "ambush": (
+                self._glob("voice/BATTLE_B-CONFIRM_*.wav", require_line=True)
+                + self._glob("voice/BATTLE_B-CHOICE_*.wav", require_line=True)
+            )
+            or self._existing("se/DoorBell.wav", "se/CheersReaction.wav"),
+            "roulette_open": self._glob("voice/BATTLE_B-CHOICE_*.wav", require_line=True)
+            or self._existing("se/SelectGlass.wav"),
+            "roulette_win": self._glob("voice/BATTLE_WIN_*.wav", require_line=True)
+            or self._existing("se/GainCoins.wav", "se/CheersReaction.wav"),
+            "roulette_lose": (
+                self._glob("voice/BATTLE_B-CONFIRM_*.wav", require_line=True)
+                + self._glob("voice/BATTLE_D-HIGH_*.wav", require_line=True)
+            )
+            or self._existing("se/LoseCoins.wav"),
+            "break": (
+                self._glob("voice/BAR_F_*.wav", require_line=True)
+                + self._glob("voice/BATTLE_CHEERS_*.wav", require_line=True)
+            )
+            or self._existing("me/me001.wav", "me/me002.wav", "se/DoorBell.wav"),
+            "achievement": self._existing("me/me001.wav", "me/me007.wav", "se/GainCoins.wav"),
+            "bell": self._existing("se/DoorBell.wav", "se/CheersReaction.wav"),
+            "cointoss": self._existing("se/Cointoss.wav", "se/ClickButton.wav"),
+            "cointoss_done": self._existing("se/Cointoss_Decided.wav", "se/GainCoins.wav"),
+            "headpat": self._existing(
+                "voice/BATTLE_B-CANCEL_PHASE000_000.wav",   # Hee hee.
+                "voice/BATTLE_B-CONFIRM_PHASE000_000.wav",  # Hee hee.
+                "voice/BATTLE_D-HIGH_PHASE000_000.wav",     # Mmm!
+                "voice/BATTLE_B-CONFIRM_PHASE000_020.wav",  # Nice!
+                "voice/BATTLE_B-CONFIRM_PHASE020_030.wav",  # Yay!
+                "voice/BATTLE_D-HIGH_PHASE040_010.wav",     # Ahaha!
+            )
+            or self._existing("se/ClickButton.wav"),
+            "wakeup": self._existing(
+                "voice/BATTLE_D-LOW_PHASE040_000.wav",      # Huh?
+                "voice/BATTLE_B-CANCEL_PHASE020_010.wav",   # Oh?
+                "voice/BATTLE_D-LOW_PHASE000_000.wav",      # Hmm?
+                "voice/BATTLE_D-LOW_PHASE040_010.wav",      # Mm?
+            )
+            or self._existing("se/ClickButton.wav"),
+            "short_vocal": self._existing(
+                "voice/BATTLE_B-CANCEL_PHASE000_000.wav",   # Hee hee.
+                "voice/BATTLE_B-CONFIRM_PHASE000_000.wav",  # Hee hee.
+                "voice/BATTLE_B-CANCEL_PHASE020_010.wav",   # Oh?
+                "voice/BATTLE_B-CONFIRM_PHASE000_020.wav",  # Nice!
+                "voice/BATTLE_B-CONFIRM_PHASE000_030.wav",  # Okay!
+                "voice/BATTLE_B-CONFIRM_PHASE020_030.wav",  # Yay!
+                "voice/BATTLE_CHEERS_PHASE020_040.wav",     # Yaaay!
+                "voice/BATTLE_CHEERS_PHASE020_050.wav",     # Whoo whoo!
+                "voice/BATTLE_CHEERS_PHASE040_040.wav",     # Ahahaha!
+                "voice/BATTLE_D-HIGH_PHASE000_000.wav",     # Mmm!
+                "voice/BATTLE_D-HIGH_PHASE040_010.wav",     # Ahaha!
+                "voice/BATTLE_D-HIGH_PHASE040_020.wav",     # Hahaha!
+                "voice/BATTLE_D-LOW_PHASE000_000.wav",      # Hmm?
+                "voice/BATTLE_D-LOW_PHASE000_010.wav",      # Hmm.
+                "voice/BATTLE_D-LOW_PHASE000_020.wav",      # Meh.
+                "voice/BATTLE_D-LOW_PHASE000_030.wav",      # Aww.
+                "voice/BATTLE_D-LOW_PHASE040_000.wav",      # Huh?
+                "voice/BATTLE_D-LOW_PHASE040_010.wav",      # Mm?
+                "voice/BATTLE_BOTTLE_PHASE000_480.wav",     # Ta-daaa!
+                "voice/BATTLE_TRICK_PUKEYKISS_000.wav",     # Darling...?
+            )
+            or self._existing("se/ClickButton.wav"),
+        }
+
+    def pick(self, event: str) -> str:
+        pool = self.pools.get(event)
+        if not pool:
+            return self.fallback_corner if event in ("corner", "cheers", "roulette_win", "achievement", "break") else self.fallback_bonk
+        if len(pool) == 1:
+            return pool[0]
+        last = self._last_picked.get(event)
+        candidates = [p for p in pool if p != last] if last in pool else pool
+        chosen = random.choice(candidates)
+        self._last_picked[event] = chosen
+        return chosen
+
+    def get_line_for_path(self, wav_path: str, lang: str = "en") -> str | None:
+        if not wav_path or not self.voice_lines:
+            return None
+        stem = os.path.splitext(os.path.basename(wav_path))[0]
+        entry = self.voice_lines.get(stem)
+        if not entry:
+            return None
+        if lang == "jp":
+            return entry.get("jp") or entry.get("en")
+        return entry.get("en") or entry.get("jp")
+
+    def is_voice_path(self, wav_path: str) -> bool:
+        norm = wav_path.replace("\\", "/").lower()
+        return "/voice/" in norm
+
+    def play(
+        self,
+        event: str,
+        lang: str = "en",
+        play_audio: bool = True,
+        voice_volume: int = 85,
+        sfx_volume: int = 80,
+    ) -> str | None:
+        path = self.pick(event)
+        if play_audio:
+            is_v = self.is_voice_path(path)
+            play_sfx(
+                path,
+                volume=voice_volume if is_v else sfx_volume,
+                channel="voice" if is_v else "sfx",
+            )
+        return self.get_line_for_path(path, lang=lang)
+
+
 def find_default_music(audio_dir: str) -> str | None:
     if not os.path.isdir(audio_dir):
         return None
-    for name in sorted(os.listdir(audio_dir)):
-        low = name.lower()
-        if low in ("bonk.wav", "corner_hit.wav"):
+    for folder in (audio_dir, os.path.join(audio_dir, "bgm")):
+        if not os.path.isdir(folder):
             continue
-        if low.endswith((".mp3", ".wav", ".wma")):
-            return os.path.join(audio_dir, name)
+        for name in sorted(os.listdir(folder)):
+            low = name.lower()
+            if low in ("bonk.wav", "corner_hit.wav"):
+                continue
+            if low.endswith((".mp3", ".wav", ".wma")):
+                return os.path.join(folder, name)
     return None
 
 
 class MusicPlayer:
-    """Loop background MP3/WAV via Windows built-in WinMM MCI."""
+    """Loop background MP3/WAV via Windows built-in WinMM MCI with live volume control."""
 
     def __init__(self) -> None:
         self.playing_path: str | None = None
+        self.volume: int = 70  # 0..100
 
-    def _mci(self, cmd: str) -> int:
-        try:
-            buf = ctypes.create_unicode_buffer(256)
-            return int(winmm.mciSendStringW(cmd, buf, 255, None))
-        except Exception:
-            return -1
+    def set_volume(self, volume: int) -> None:
+        self.volume = max(0, min(100, int(volume)))
+        if self.playing_path:
+            _mci_cmd(f"setaudio {MUSIC_ALIAS} volume to {self.volume * 10}")
 
-    def play_loop(self, path: str) -> bool:
+    def play_loop(self, path: str, volume: int | None = None) -> bool:
         if not path or not os.path.isfile(path):
             return False
+        if volume is not None:
+            self.volume = max(0, min(100, int(volume)))
         self.stop()
-        # Quote path for spaces/unicode
-        ext = os.path.splitext(path)[1].lower()
-        mci_type = "mpegvideo" if ext == ".mp3" else "waveaudio"
-        rc = self._mci(f'open "{path}" type {mci_type} alias {MUSIC_ALIAS}')
+        rc = _mci_cmd(f'open "{path}" type mpegvideo alias {MUSIC_ALIAS}')
         if rc != 0:
-            # Retry auto-detect type
-            rc = self._mci(f'open "{path}" alias {MUSIC_ALIAS}')
+            rc = _mci_cmd(f'open "{path}" alias {MUSIC_ALIAS}')
             if rc != 0:
                 return False
-        rc_play = self._mci(f"play {MUSIC_ALIAS} repeat")
+        _mci_cmd(f"setaudio {MUSIC_ALIAS} volume to {self.volume * 10}")
+        rc_play = _mci_cmd(f"play {MUSIC_ALIAS} repeat")
         if rc_play != 0:
-            # Some waveaudio drivers ignore 'repeat' — fall back to plain play
-            self._mci(f"play {MUSIC_ALIAS}")
+            _mci_cmd(f"play {MUSIC_ALIAS}")
         self.playing_path = path
         return True
 
     def stop(self) -> None:
-        self._mci(f"stop {MUSIC_ALIAS}")
-        self._mci(f"close {MUSIC_ALIAS}")
+        _mci_cmd(f"stop {MUSIC_ALIAS}")
+        _mci_cmd(f"close {MUSIC_ALIAS}")
         self.playing_path = None

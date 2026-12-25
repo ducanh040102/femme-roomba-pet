@@ -199,7 +199,6 @@ class ShotRouletteWindow:
             self.app.roulette_best = max(self.app.roulette_best, self.app.roulette_streak)
             self.app.record_stat("roulette_wins")
             self.app.add_drunk(25, trigger_wasted=False)
-            self.app.play_corner_sfx()
             if self.app.puke_catalog:
                 puke_entry = self.app.pick_random_entry(
                     self.app.puke_catalog, pet.last_click_id, bag_key="puke"
@@ -210,19 +209,15 @@ class ShotRouletteWindow:
                 pet.start_reaction("corner", forced_entry=self.app.cheers_entry)
             if self.app.corner_confetti:
                 confetti.ConfettiBurst(self.app.root, cx, cy, bounds)
-            if self.app.quotes_enabled:
-                pet.say_quote("win")
+            self.app.speak_event(pet, "roulette_win", fallback_quote="win")
         else:
             self.app.roulette_streak = 0
             self.app.add_drunk(10, trigger_wasted=False)
-            if self.app.sfx_enabled:
-                sound_fx.play_sfx(self.app.bonk_wav)
             if self.app.victory_entry is not None:
                 pet.start_reaction("click", forced_entry=self.app.victory_entry)
             elif self.app.cheers_entry is not None:
                 pet.start_reaction("click", forced_entry=self.app.cheers_entry)
-            if self.app.quotes_enabled:
-                pet.say_quote("lose")
+            self.app.speak_event(pet, "roulette_lose", fallback_quote="lose")
 
         self.app.save_config()
 

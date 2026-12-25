@@ -279,6 +279,24 @@ def get_monitor_count() -> int:
         return 1
 
 
+class _LASTINPUTINFO(ctypes.Structure):
+    _fields_ = [("cbSize", wintypes.UINT), ("dwTime", wintypes.DWORD)]
+
+
+def get_idle_seconds() -> float:
+    """Return seconds elapsed since the last keyboard/mouse input on Windows."""
+    try:
+        lii = _LASTINPUTINFO()
+        lii.cbSize = ctypes.sizeof(_LASTINPUTINFO)
+        if not user32.GetLastInputInfo(ctypes.byref(lii)):
+            return 0.0
+        tick = int(kernel32.GetTickCount()) & 0xFFFFFFFF
+        diff = (tick - int(lii.dwTime)) & 0xFFFFFFFF
+        return diff / 1000.0
+    except Exception:
+        return 0.0
+
+
 def get_primary_work_area() -> Tuple[int, int, int, int]:
     """Return (left, top, right, bottom) of the primary monitor work area."""
     rect = wintypes.RECT()
@@ -313,6 +331,24 @@ def get_work_bounds(multi_monitor: bool = False) -> Tuple[int, int, int, int]:
     right = max(a[2] for a in areas)
     bottom = max(a[3] for a in areas)
     return left, top, right, bottom
+
+
+def get_monitor_y_bounds_at(
+    cx: float, areas: List[Tuple[int, int, int, int]]
+) -> Tuple[int, int]:
+    """Return the visible (top, bottom) bounds of the monitor containing horizontal coordinate cx.
+    If cx falls outside all monitors horizontally, pick the nearest monitor."""
+    if not areas:
+        _l, t, _r, b = get_primary_work_area()
+        return t, b
+    for l, t, r, b in areas:
+        if l <= cx <= r:
+            return t, b
+    nearest = min(
+        areas,
+        key=lambda a: min(abs(cx - a[0]), abs(cx - a[2])),
+    )
+    return nearest[1], nearest[3]
 
 
 def get_tk_hwnd(widget) -> int:
