@@ -144,6 +144,14 @@
 
 ---
 
+## ✦ Credits & Disclaimer
+
+- This is an **unofficial, free, non-commercial fan project** inspired by ***PUKEY GODDESS: SHOT TRICK***.
+- All original character designs, sprites, animations, and game dialogue belong to their respective creators and copyright holders.
+- No copyright infringement is intended — if you are a rights holder and would like any assets removed, please open an issue or contact the repository owner and they will be taken down promptly.
+
+---
+
 <div align="center">
 
 <sub>✦ Fan-made desktop companion inspired by <b>PUKEY GODDESS: SHOT TRICK</b> ✦</sub><br/>

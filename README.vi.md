@@ -144,6 +144,14 @@
 
 ---
 
+## ✦ Bản quyền & Lưu ý
+
+- Đây là **dự án fan-made miễn phí, phi thương mại** lấy cảm hứng từ tựa game ***PUKEY GODDESS: SHOT TRICK***.
+- Toàn bộ thiết kế nhân vật, hình ảnh, animation và lời thoại gốc đều thuộc quyền sở hữu của tác giả và chủ sở hữu bản quyền trò chơi.
+- Dự án không nhằm mục đích vi phạm bản quyền — nếu chủ sở hữu bản quyền có yêu cầu gỡ bỏ bất kỳ tài nguyên nào, vui lòng tạo Issue hoặc liên hệ chủ repo để được gỡ bỏ ngay lập tức.
+
+---
+
 <div align="center">
 
 <sub>✦ Fan-made desktop pet lấy cảm hứng từ <b>PUKEY GODDESS: SHOT TRICK</b> ✦</sub><br/>
