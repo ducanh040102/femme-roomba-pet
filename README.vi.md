@@ -20,6 +20,7 @@
   <img src="https://img.shields.io/badge/Giao%20di%E1%BB%87n-Ti%E1%BA%BFng%20Vi%E1%BB%87t%20%2F%20English-0B0910?style=flat-square&labelColor=1B1626" alt="Song ngữ" />
   <img src="https://img.shields.io/badge/Animation-78%20Clip%20HD-8E2851?style=flat-square&labelColor=1B1626" alt="78 Clip HD" />
   <img src="https://img.shields.io/badge/Tho%E1%BA%A1i-313%2B%20C%C3%A2u-E94D88?style=flat-square&labelColor=1B1626" alt="313+ Câu thoại" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Gi%E1%BA%A5y%20ph%C3%A9p%20Code-MIT-0B0910?style=flat-square&labelColor=1B1626" alt="Giấy phép Code: MIT" /></a>
 </p>
 
 <p>
@@ -144,10 +145,11 @@
 
 ---
 
-## ✦ Bản quyền & Lưu ý
+## ✦ Giấy phép & Lưu ý bản quyền
 
+- **Mã nguồn (`*.py`, `*.bat`)**: Được phát hành theo **[Giấy phép MIT](LICENSE)**.
+- **Tài nguyên game**: Toàn bộ thiết kế nhân vật, hình ảnh, animation, icon và lời thoại gốc từ ***PUKEY GODDESS: SHOT TRICK*** (bao gồm các tệp trong `library/`, `assets/`, `hover/`, `TYPEC_01_pet.webp`, `tray.ico`, `voice_lines.json`, và `quotes.json`) **không thuộc phạm vi giấy phép MIT** và vẫn thuộc quyền sở hữu của tác giả cùng chủ sở hữu bản quyền trò chơi.
 - Đây là **dự án fan-made miễn phí, phi thương mại** lấy cảm hứng từ tựa game ***PUKEY GODDESS: SHOT TRICK***.
-- Toàn bộ thiết kế nhân vật, hình ảnh, animation và lời thoại gốc đều thuộc quyền sở hữu của tác giả và chủ sở hữu bản quyền trò chơi.
 - Dự án không nhằm mục đích vi phạm bản quyền — nếu chủ sở hữu bản quyền có yêu cầu gỡ bỏ bất kỳ tài nguyên nào, vui lòng tạo Issue hoặc liên hệ chủ repo để được gỡ bỏ ngay lập tức.
 
 ---

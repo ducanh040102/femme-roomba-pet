@@ -20,6 +20,7 @@
   <img src="https://img.shields.io/badge/UI%20Language-English%20%2F%20Ti%E1%BA%BFng%20Vi%E1%BB%87t-0B0910?style=flat-square&labelColor=1B1626" alt="Bilingual UI" />
   <img src="https://img.shields.io/badge/Animations-78%20HD%20Clips-8E2851?style=flat-square&labelColor=1B1626" alt="78 HD Clips" />
   <img src="https://img.shields.io/badge/Dialogue-313%2B%20Lines-E94D88?style=flat-square&labelColor=1B1626" alt="313+ Lines" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code%20License-MIT-0B0910?style=flat-square&labelColor=1B1626" alt="Code License: MIT" /></a>
 </p>
 
 <p>
@@ -144,10 +145,11 @@
 
 ---
 
-## ✦ Credits & Disclaimer
+## ✦ License & Disclaimer
 
+- **Source Code (`*.py`, `*.bat`)**: Licensed under the **[MIT License](LICENSE)**.
+- **Game Assets**: All original character designs, sprites, animations, icons, and game dialogue from ***PUKEY GODDESS: SHOT TRICK*** (including files in `library/`, `assets/`, `hover/`, `TYPEC_01_pet.webp`, `tray.ico`, `voice_lines.json`, and `quotes.json`) are **excluded from the MIT License** and remain the property of their respective creators and copyright holders.
 - This is an **unofficial, free, non-commercial fan project** inspired by ***PUKEY GODDESS: SHOT TRICK***.
-- All original character designs, sprites, animations, and game dialogue belong to their respective creators and copyright holders.
 - No copyright infringement is intended — if you are a rights holder and would like any assets removed, please open an issue or contact the repository owner and they will be taken down promptly.
 
 ---
