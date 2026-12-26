@@ -342,23 +342,43 @@ class QuickHud:
         frame.pack()
 
         actions = [
-            ("⚙", "Cài đặt", lambda: app.open_settings_window()),
-            ("⏯", "Tạm dừng / Tiếp tục", lambda: app.toggle_pause()),
-            ("🥃", "Thả ly rượu", lambda: app.drop_drink()),
-            ("🎲", "Shot Roulette (2 ly)", lambda: app.open_shot_roulette()),
-            ("🎯", "Rình bắt chuột", lambda: app.trigger_cursor_ambush()),
-            ("🏆", "Thành tựu & Thống kê", lambda: app.open_stats_window()),
-            ("✖", "Đóng thanh nhanh", self.close),
+            ("⚙", "Cài đặt", lambda: app.open_settings_window(), False),
+            ("⏯", "Tạm dừng / Tiếp tục", lambda: app.toggle_pause(), False),
+            (
+                "⏹",
+                "Dừng ở frame cuối clip",
+                lambda: (
+                    app.hold_last_frame_var.set(not app.hold_last_frame),
+                    app.toggle_hold_last_frame(),
+                ),
+                bool(getattr(app, "hold_last_frame", False)),
+            ),
+            (
+                "🎵",
+                "Nhảy theo nhạc",
+                lambda: (
+                    app.audio_bounce_var.set(not app.audio_bounce_enabled),
+                    app.toggle_audio_bounce(),
+                ),
+                bool(getattr(app, "audio_bounce_enabled", False)),
+            ),
+            ("🥃", "Thả ly rượu", lambda: app.drop_drink(), False),
+            ("🍷", "Mời 1 ly rượu (+25% say)", lambda: app.serve_drink(alcohol=True), False),
+            ("💧", "Uống nước giải say (-25% say)", lambda: app.serve_drink(alcohol=False), False),
+            ("🎲", "Shot Roulette (2 ly)", lambda: app.open_shot_roulette(), False),
+            ("🎯", "Rình bắt chuột", lambda: app.trigger_cursor_ambush(), False),
+            ("🏆", "Thành tựu & Thống kê", lambda: app.open_stats_window(), False),
+            ("✖", "Đóng thanh nhanh", self.close, False),
         ]
-        for icon, _tip, cmd in actions:
+        for icon, _tip, cmd, active in actions:
             btn = tk.Button(
                 frame,
                 text=icon,
                 command=lambda c=cmd: self._run_action(c),
                 font=("Segoe UI Emoji", 10),
-                bg="#2e233b",
-                fg="#fff2f8",
-                activebackground="#4c3563",
+                bg="#E94D88" if active else "#2e233b",
+                fg="#ffffff" if active else "#fff2f8",
+                activebackground="#ff6fa5" if active else "#4c3563",
                 activeforeground="#ffffff",
                 relief="flat",
                 bd=0,

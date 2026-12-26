@@ -262,6 +262,25 @@ def move_window_fast(hwnd: int, x: int, y: int) -> bool:
         return False
 
 
+def get_cursor_pos() -> Tuple[int, int] | None:
+    """Read current Windows mouse cursor screen coordinates via GetCursorPos."""
+    try:
+        pt = wintypes.POINT()
+        if user32.GetCursorPos(ctypes.byref(pt)):
+            return (int(pt.x), int(pt.y))
+    except Exception:
+        pass
+    return None
+
+
+def set_cursor_pos(x: int, y: int) -> bool:
+    """Move the Windows mouse cursor to screen coordinates (x, y)."""
+    try:
+        return bool(user32.SetCursorPos(int(x), int(y)))
+    except Exception:
+        return False
+
+
 def enable_dpi_awareness() -> None:
     try:
         ctypes.windll.shcore.SetProcessDpiAwareness(1)
@@ -295,6 +314,82 @@ def get_idle_seconds() -> float:
         return diff / 1000.0
     except Exception:
         return 0.0
+
+
+# Standard typing virtual-key codes (letters, digits, space, enter, backspace, tab, punctuation)
+_TYPING_VKS: Tuple[int, ...] = (
+    tuple(range(0x41, 0x5B))  # A-Z
+    + tuple(range(0x30, 0x3A))  # 0-9
+    + (0x20, 0x08, 0x0D, 0x09)  # Space, Backspace, Enter, Tab
+    + tuple(range(0xBA, 0xC1))  # ; = , - . / `
+    + tuple(range(0xDB, 0xE0))  # [ \ ] '
+)
+
+
+class KeyActivityPoller:
+    """Privacy-safe typing cadence counter using GetAsyncKeyState edge detection.
+
+    Counts key-down transitions for typing keys without installing a global keyboard
+    hook and without storing or inspecting which characters were typed.
+    """
+
+    def __init__(self, interval_sec: float = 0.035) -> None:
+        self._interval = max(0.02, interval_sec)
+        self._lock = threading.Lock()
+        self._count = 0
+        self._active = True
+        self._stop_evt = threading.Event()
+        self._thread: threading.Thread | None = None
+
+    def start(self) -> None:
+        if self._thread is not None and self._thread.is_alive():
+            return
+        self._stop_evt.clear()
+        self._thread = threading.Thread(
+            target=self._run, name="TypingCheerPoller", daemon=True
+        )
+        self._thread.start()
+
+    def set_active(self, active: bool) -> None:
+        with self._lock:
+            self._active = bool(active)
+            if not self._active:
+                self._count = 0
+
+    def consume_count(self) -> int:
+        with self._lock:
+            n = self._count
+            self._count = 0
+            return n
+
+    def stop(self) -> None:
+        self._stop_evt.set()
+
+    def _run(self) -> None:
+        prev_down = [False] * len(_TYPING_VKS)
+        was_active = False
+        while not self._stop_evt.is_set():
+            if not self._active:
+                if was_active:
+                    prev_down = [False] * len(_TYPING_VKS)
+                    was_active = False
+                self._stop_evt.wait(0.25)
+                continue
+            was_active = True
+            pressed = 0
+            try:
+                for i, vk in enumerate(_TYPING_VKS):
+                    down = bool(user32.GetAsyncKeyState(vk) & 0x8000)
+                    if down and not prev_down[i]:
+                        pressed += 1
+                    prev_down[i] = down
+            except Exception:
+                pass
+            if pressed:
+                with self._lock:
+                    if self._active:
+                        self._count += pressed
+            self._stop_evt.wait(self._interval)
 
 
 def get_primary_work_area() -> Tuple[int, int, int, int]:

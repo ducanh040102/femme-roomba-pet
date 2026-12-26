@@ -151,6 +151,7 @@ def prepare_tk_frame(
     edge: str = "bottom",
     flipped: bool = False,
     rotate_to_edge: bool = True,
+    crop_bottom_ratio: float = 0.0,
 ) -> ImageTk.PhotoImage:
     """Resize RGBA frame cleanly, orient for edge/direction, and apply chroma key."""
     w, h = rgba.size
@@ -162,6 +163,9 @@ def prepare_tk_frame(
     resized = rgba.resize((new_w, new_h), Image.Resampling.LANCZOS)
     if remove_bg:
         resized = strip_corner_background(resized)
+    if crop_bottom_ratio > 0.0:
+        keep_h = max(1, int(round(new_h * (1.0 - min(0.6, crop_bottom_ratio)))))
+        resized = resized.crop((0, 0, new_w, keep_h))
 
     oriented = orient_rgba(resized, edge, flipped, rotate_to_edge)
     ow, oh = oriented.size
@@ -364,6 +368,17 @@ class PetActor:
         self.ambush_vx = 0.0
         self.ambush_vy = 0.0
         self.ambush_last_ts = 0.0
+        self._ambush_cursor_x = 0.0
+        self._ambush_cursor_y = 0.0
+        self._ambush_drag_sx = 0.0
+        self._ambush_drag_sy = 0.0
+        self._ambush_drag_tx = 0.0
+        self._ambush_drag_ty = 0.0
+        self._ambush_drag_t0 = 0.0
+        self._ambush_drag_dur = 1.2
+        self._ambush_bounds: Tuple[int, int, int, int] | None = None
+        self._ambush_last_set: Tuple[int, int] | None = None
+        self._ambush_shadow_tick = 0
         self._ambush_timer_active = False
         self._last_clone_party_at = 0.0
         self.dizzy_halo: fx_overlay.DizzyHalo | None = None
@@ -378,10 +393,16 @@ class PetActor:
         self.frame_index = clone_idx % max(1, len(app.raw_frames))
         self.reaction_frame_idx = 0
         self.reaction_loops_left = 0
+        self.reaction_target_ms = 0
+        self.reaction_hold_ms = 0
+        self.reaction_holding = False
         self.next_idle_at = time.monotonic() + random.uniform(*app.idle_range)
         self.active_bubble: speech.SpeechBubble | None = None
         self.last_quote_text: str | None = None
         self.drunk_phase = random.uniform(0.0, math.tau)
+        self._vib_x = 0.0
+        self._vib_y = 0.0
+        self._vib_tick = 0
         self.anchor_center = 0.0
         self.anchor_xy = (0.0, 0.0)
         self.hover_box = (0.0, 0.0, 0.0, 0.0)
@@ -434,6 +455,8 @@ class PetActor:
         self.ambush_vx = 0.0
         self.ambush_vy = 0.0
         self.ambush_last_ts = 0.0
+        self._ambush_last_set = None
+        self._ambush_bounds = None
         if self._ambush_timer_active:
             self._ambush_timer_active = False
             win_utils.end_high_res_timer()
@@ -447,6 +470,14 @@ class PetActor:
         self.ambush_vx = 0.0
         self.ambush_vy = 0.0
         self.ambush_last_ts = time.perf_counter()
+        self._ambush_bounds = self.app.get_bounds()
+        self._ambush_shadow_tick = 0
+        # Pre-warm ambush reaction clip frames so catching the cursor has zero stutter
+        amb_entry = self.app.proposal_entry or self.app.cheers_entry
+        if amb_entry is not None:
+            clip = self.app.get_or_load_clip(amb_entry)
+            if clip is not None:
+                self.app.get_clip_frames(clip, "bottom")
 
     def _close_dizzy_halo(self) -> None:
         if self.dizzy_halo is not None:
@@ -459,6 +490,8 @@ class PetActor:
         self._stop_throwing()
         self._stop_ambush()
         self._close_dizzy_halo()
+        self._vib_x = 0.0
+        self._vib_y = 0.0
         self.close_bubble()
         if self.anim_job:
             try:
@@ -550,6 +583,17 @@ class PetActor:
             return self.app.darling_main_frames, self.app.darling_main_durs
         return self.app.raw_frames, self.app.durations
 
+    def _should_peek(self) -> bool:
+        return (
+            self.app.character_mode == "femme"
+            and self.role != "darling_companion"
+            and self.reaction_mode is None
+            and not self.dragging
+            and not self.throwing
+            and self.ambush_state is None
+            and self.app.edge_mode not in ("dvd", "follow_mouse")
+        )
+
     def render_current_frame(self) -> None:
         if not self.alive:
             return
@@ -571,7 +615,9 @@ class PetActor:
             return
         if not self.app.raw_frames:
             return
-        frames = self.app.get_main_frames(vedge, self._is_flipped_for_motion())
+        frames = self.app.get_main_frames(
+            vedge, self._is_flipped_for_motion(), peek=self._should_peek()
+        )
         img = frames[self.frame_index % len(frames)]
         self.label.configure(image=img)
         self.pet_w = img.width()
@@ -580,8 +626,25 @@ class PetActor:
     def place_window(self) -> None:
         if not self.alive:
             return
-        ix = int(round(self.x))
-        iy = int(round(self.y))
+        bx, by = 0.0, 0.0
+        if (
+            self.app._typing_bounce_px > 0.25
+            and self.reaction_mode is None
+            and not self.dragging
+            and not self.throwing
+        ):
+            b = self.app._typing_bounce_px
+            em = self.app.edge_mode
+            if em in ("dvd", "follow_mouse", "window_perch") or self.current_edge == "bottom":
+                by = -b
+            elif self.current_edge == "top":
+                by = b
+            elif self.current_edge == "left":
+                bx = b
+            else:
+                bx = -b
+        ix = int(round(self.x + self._vib_x + bx))
+        iy = int(round(self.y + self._vib_y + by))
         w = self.pet_w
         h = self.pet_h
         prev = self._last_placed
@@ -604,6 +667,10 @@ class PetActor:
         if self.dizzy_halo is not None and not self.dizzy_halo.closed:
             self.dizzy_halo.follow(self.x, self.y, self.pet_w)
         if not self.is_clone and self.role == "main":
+            if self.ambush_state is not None:
+                self._ambush_shadow_tick += 1
+                if self._ambush_shadow_tick % 2 != 0:
+                    return
             self.app.update_ground_shadow()
 
     def snap_to_edge(self) -> None:
@@ -804,6 +871,11 @@ class PetActor:
         self.reaction_mode = mode
         self.active_clip = clip
         self.reaction_frame_idx = 0
+        self.reaction_target_ms = 0
+        self.reaction_hold_ms = 0
+        self.reaction_holding = False
+        self._vib_x = 0.0
+        self._vib_y = 0.0
         self.hover_leave_ticks = 0
 
         self.render_current_frame()
@@ -821,6 +893,9 @@ class PetActor:
         self.active_clip = None
         self.reaction_frame_idx = 0
         self.reaction_loops_left = 0
+        self.reaction_target_ms = 0
+        self.reaction_hold_ms = 0
+        self.reaction_holding = False
         self.hover_leave_ticks = 0
         self._schedule_next_idle()
         self.render_current_frame()
@@ -895,6 +970,20 @@ class PetActor:
             self.start_reaction("corner", forced_entry=cheers)
         self.app.speak_event(self, "corner", fallback_quote="corner")
 
+    def _finish_reaction(self) -> None:
+        px = self.win.winfo_pointerx()
+        py = self.win.winfo_pointery()
+        if (
+            self.reaction_mode != "corner"
+            and not self.app.click_through
+            and self.app.hover_enabled
+            and self.app.hover_pool()
+            and self._pointer_in_rect(px, py, self.hover_box)
+        ):
+            self.start_reaction("hover")
+        else:
+            self.exit_reaction()
+
     def animate_step(self) -> None:
         if not self.alive:
             return
@@ -904,30 +993,61 @@ class PetActor:
                 durs = self.active_clip["durations"]
                 n = len(self.active_clip["raw_frames"])
                 if n > 0:
-                    next_idx = self.reaction_frame_idx + 1
-                    if self.reaction_mode in ("click", "idle", "corner") and next_idx >= n:
-                        self.reaction_loops_left -= 1
-                        if self.reaction_loops_left <= 0:
-                            px = self.win.winfo_pointerx()
-                            py = self.win.winfo_pointery()
-                            if (
-                                self.reaction_mode != "corner"
-                                and not self.app.click_through
-                                and self.app.hover_enabled
-                                and self.app.hover_pool()
-                                and self._pointer_in_rect(px, py, self.hover_box)
-                            ):
-                                self.start_reaction("hover")
+                    if self.reaction_mode in ("click", "idle", "corner"):
+                        if self.reaction_holding:
+                            if self.reaction_hold_ms > 0:
+                                step_ms = min(60, self.reaction_hold_ms)
+                                self.reaction_hold_ms -= step_ms
+                                delay = step_ms
                             else:
-                                self.exit_reaction()
+                                self._finish_reaction()
                         else:
+                            next_idx = self.reaction_frame_idx + 1
+                            if next_idx >= n:
+                                if self.app.hold_last_frame and self.reaction_loops_left < 999:
+                                    total_ms = sum(durs)
+                                    if self.reaction_target_ms > 0:
+                                        remaining_ms = max(0, self.reaction_target_ms - total_ms)
+                                    else:
+                                        remaining_ms = max(0, (self.reaction_loops_left - 1) * total_ms)
+                                    if remaining_ms > 0:
+                                        self.reaction_holding = True
+                                        step_ms = min(60, remaining_ms)
+                                        self.reaction_hold_ms = remaining_ms - step_ms
+                                        self.reaction_frame_idx = n - 1
+                                        delay = step_ms
+                                    else:
+                                        self._finish_reaction()
+                                else:
+                                    self.reaction_loops_left -= 1
+                                    if self.reaction_loops_left <= 0:
+                                        self._finish_reaction()
+                                    else:
+                                        self.reaction_frame_idx = 0
+                                        self.render_current_frame()
+                                        delay = durs[0] if durs else 45
+                            else:
+                                self.reaction_frame_idx = next_idx
+                                self.render_current_frame()
+                                delay = durs[self.reaction_frame_idx % len(durs)] if durs else 45
+                    elif self.reaction_mode == "hover" and self.reaction_holding:
+                        if not self.app.hold_last_frame:
+                            self.reaction_holding = False
                             self.reaction_frame_idx = 0
                             self.render_current_frame()
                             delay = durs[0] if durs else 45
+                        else:
+                            delay = 60
                     else:
-                        self.reaction_frame_idx = next_idx % n
-                        self.render_current_frame()
-                        delay = durs[self.reaction_frame_idx % len(durs)] if durs else 45
+                        next_idx = self.reaction_frame_idx + 1
+                        if self.reaction_mode == "hover" and self.app.hold_last_frame and next_idx >= n:
+                            self.reaction_holding = True
+                            self.reaction_frame_idx = n - 1
+                            delay = 60
+                        else:
+                            self.reaction_frame_idx = next_idx % n
+                            self.render_current_frame()
+                            delay = durs[self.reaction_frame_idx % len(durs)] if durs else 45
             else:
                 own_frames, own_durs = self._own_raw_frames()
                 if own_frames:
@@ -1024,6 +1144,8 @@ class PetActor:
                 ):
                     self.reaction_mode = "hover"
                     self.reaction_loops_left = 0
+                    self.reaction_target_ms = 0
+                    self.reaction_hold_ms = 0
                     self.hover_leave_ticks = 0
             elif self.app.hover_enabled and self.app.hover_pool():
                 if self.reaction_mode is None:
@@ -1071,22 +1193,37 @@ class PetActor:
         elif self.reaction_mode is not None and self.dragging:
             self.exit_reaction()
 
-        # Cursor Ambush cling & smooth return phases (1ms timer, delta-time smoothed)
+        # Cursor Ambush cling & smooth return phases (1ms timer, 120Hz delta-time smoothed)
         if not self.app.paused and not self.dragging and self.ambush_state in ("cling", "return"):
             now_pc = time.perf_counter()
-            dt = now_pc - self.ambush_last_ts if self.ambush_last_ts > 0.0 else 0.010
+            dt = now_pc - self.ambush_last_ts if self.ambush_last_ts > 0.0 else 0.008
             self.ambush_last_ts = now_pc
-            dt = max(0.001, min(0.040, dt))
-            bl, bt, br, bb = self.app.get_bounds()
+            dt = max(0.001, min(0.033, dt))
+            bl, bt, br, bb = self._ambush_bounds or self.app.get_bounds()
             min_x = float(bl)
             max_x = float(max(bl, br - self.pet_w))
             min_y = float(bt)
             max_y = float(max(bt, bb - self.pet_h))
 
             if self.ambush_state == "cling":
-                now_m = time.monotonic()
-                if now_m >= self.ambush_until:
+                pos = win_utils.get_cursor_pos()
+                if pos is not None:
+                    px, py = pos
+                else:
+                    px, py = self.win.winfo_pointerx(), self.win.winfo_pointery()
+                # Let the user break free immediately if they yank the mouse away
+                user_escaped = False
+                if self._ambush_last_set is not None:
+                    lx, ly = self._ambush_last_set
+                    if math.hypot(px - lx, py - ly) > 48.0:
+                        user_escaped = True
+                elapsed = now_pc - self._ambush_drag_t0
+                t_norm = min(1.0, max(0.0, elapsed / max(0.2, self._ambush_drag_dur)))
+                if user_escaped or t_norm >= 1.0:
+                    self._ambush_last_set = None
                     if self.reaction_mode is not None:
+                        # Update anchor to current position so exit_reaction never jumps backwards
+                        self.anchor_xy = (self.x + self.pet_w / 2.0, self.y + self.pet_h / 2.0)
                         saved_x, saved_y = self.x, self.y
                         self.exit_reaction()
                         self.x, self.y = saved_x, saved_y
@@ -1095,20 +1232,29 @@ class PetActor:
                         self.place_window()
                     else:
                         self.ambush_state = "return"
-                        self.ambush_vx = 0.0
-                        self.ambush_vy = 0.0
                 else:
-                    px = self.win.winfo_pointerx()
-                    py = self.win.winfo_pointery()
-                    tx = max(min_x, min(float(px + 12), max_x))
-                    ty = max(min_y, min(float(py - self.pet_h * 0.58), max_y))
-                    # Frame-rate-independent smooth exponential follow
-                    alpha = 1.0 - math.exp(-15.0 * dt)
+                    # Smooth cubic ease-in-out curve for the stolen cursor
+                    u = t_norm * t_norm * (3.0 - 2.0 * t_norm)
+                    prev_cx, prev_cy = self._ambush_cursor_x, self._ambush_cursor_y
+                    self._ambush_cursor_x = self._ambush_drag_sx + (self._ambush_drag_tx - self._ambush_drag_sx) * u
+                    self._ambush_cursor_y = self._ambush_drag_sy + (self._ambush_drag_ty - self._ambush_drag_sy) * u
+                    cx_i = int(round(self._ambush_cursor_x))
+                    cy_i = int(round(self._ambush_cursor_y))
+                    win_utils.set_cursor_pos(cx_i, cy_i)
+                    self._ambush_last_set = (cx_i, cy_i)
+                    # Carry velocity into return phase smoothly
+                    self.ambush_vx = (self._ambush_cursor_x - prev_cx) / dt
+                    self.ambush_vy = (self._ambush_cursor_y - prev_cy) / dt
+                    dx_d = self._ambush_drag_tx - self._ambush_drag_sx
+                    offset_x = -self.pet_w * 0.25 if dx_d >= 0 else -self.pet_w * 0.75
+                    tx = max(min_x, min(self._ambush_cursor_x + offset_x, max_x))
+                    ty = max(min_y, min(self._ambush_cursor_y - self.pet_h * 0.55, max_y))
+                    alpha = 1.0 - math.exp(-20.0 * dt)
                     self.x += (tx - self.x) * alpha
                     self.y += (ty - self.y) * alpha
                     self.place_window()
             elif self.ambush_state == "return":
-                # Smoothly glide back to the active edge instead of teleporting
+                # Smooth spring-steered glide back to the active edge
                 if self.current_edge == "top":
                     tx, ty = max(min_x, min(self.x, max_x)), min_y
                 elif self.current_edge == "left":
@@ -1122,13 +1268,19 @@ class PetActor:
                 if dist < 4.0:
                     self.x, self.y = tx, ty
                     self._stop_ambush()
+                    self.render_current_frame()
                     self.snap_to_edge()
                 else:
-                    alpha = 1.0 - math.exp(-11.0 * dt)
-                    self.x += dx * alpha
-                    self.y += dy * alpha
+                    desired_spd = min(1150.0, max(160.0, dist * 7.5))
+                    dvx = (dx / dist) * desired_spd
+                    dvy = (dy / dist) * desired_spd
+                    steer = 1.0 - math.exp(-14.0 * dt)
+                    self.ambush_vx += (dvx - self.ambush_vx) * steer
+                    self.ambush_vy += (dvy - self.ambush_vy) * steer
+                    self.x = max(min_x, min(self.x + self.ambush_vx * dt, max_x))
+                    self.y = max(min_y, min(self.y + self.ambush_vy * dt, max_y))
                     self.place_window()
-            self.move_job = self.win.after(10 if self.ambush_state else 16, self.move_step)
+            self.move_job = self.win.after(8 if self.ambush_state else 16, self.move_step)
             return
 
         # Movement tick
@@ -1266,7 +1418,7 @@ class PetActor:
                     if self.app.edge_mode == "perimeter":
                         self.current_edge = "bottom"
                     drink_entry = self.app.pick_random_entry(
-                        self.app.drink_pool(), self.last_click_id, bag_key="drink"
+                        self.app.drink_pool("alcohol"), self.last_click_id, bag_key="drink_alcohol"
                     )
                     if drink_entry is not None:
                         self.start_reaction("corner", forced_entry=drink_entry)
@@ -1287,36 +1439,63 @@ class PetActor:
                 self.move_job = self.win.after(16, self.move_step)
                 return
 
-            # Cursor Ambush chase phase (1ms timer, smooth spring-steered pursuit!)
+            # Cursor Ambush chase phase (1ms timer, 120Hz smooth spring-steered pursuit!)
             if self.ambush_state == "chase":
                 now_m = time.monotonic()
                 now_pc = time.perf_counter()
-                dt = now_pc - self.ambush_last_ts if self.ambush_last_ts > 0.0 else 0.010
+                dt = now_pc - self.ambush_last_ts if self.ambush_last_ts > 0.0 else 0.008
                 self.ambush_last_ts = now_pc
-                dt = max(0.001, min(0.040, dt))
+                dt = max(0.001, min(0.033, dt))
+                bl, bt, br, bb = self._ambush_bounds or (bl, bt, br, bb)
+                min_x = float(bl)
+                max_x = float(max(bl, br - self.pet_w))
+                min_y = float(bt)
+                max_y = float(max(bt, bb - self.pet_h))
                 if now_m >= self.ambush_until:
                     if self._is_free_mode():
                         self._stop_ambush()
                     else:
                         self.ambush_state = "return"
-                    self.move_job = self.win.after(10 if self.ambush_state else 16, self.move_step)
+                    self.move_job = self.win.after(8 if self.ambush_state else 16, self.move_step)
                     return
-                px = self.win.winfo_pointerx()
-                py = self.win.winfo_pointery()
+                pos = win_utils.get_cursor_pos()
+                if pos is not None:
+                    px, py = pos
+                else:
+                    px, py = self.win.winfo_pointerx(), self.win.winfo_pointery()
                 tx = max(min_x, min(float(px + 12), max_x))
                 ty = max(min_y, min(float(py - self.pet_h * 0.58), max_y))
                 dx, dy = tx - self.x, ty - self.y
                 dist = math.hypot(dx, dy)
                 if dist < 52.0:
                     self.ambush_state = "cling"
-                    self.ambush_until = now_m + 2.4
                     self.ambush_vx = 0.0
                     self.ambush_vy = 0.0
+                    self._ambush_cursor_x = float(px)
+                    self._ambush_cursor_y = float(py)
+                    self._ambush_drag_sx = float(px)
+                    self._ambush_drag_sy = float(py)
+                    self._ambush_drag_t0 = now_pc
+                    self._ambush_last_set = (int(px), int(py))
+                    # Pick a playful steal destination 220-340px away inside safe bounds
+                    pad = 90.0
+                    safe_l, safe_r = bl + pad, max(bl + pad, br - pad)
+                    safe_t, safe_b = bt + pad, max(bt + pad, bb - pad)
+                    pull_dist = random.uniform(220.0, 340.0)
+                    cx_mid = (safe_l + safe_r) * 0.5
+                    cy_mid = (safe_t + safe_b) * 0.5
+                    base_ang = math.atan2(cy_mid - py, cx_mid - px) + random.uniform(-0.85, 0.85)
+                    self._ambush_drag_tx = max(safe_l, min(px + math.cos(base_ang) * pull_dist, safe_r))
+                    self._ambush_drag_ty = max(safe_t, min(py + math.sin(base_ang) * pull_dist, safe_b))
+                    actual_dist = math.hypot(self._ambush_drag_tx - px, self._ambush_drag_ty - py)
+                    self._ambush_drag_dur = max(0.85, min(1.45, actual_dist / 240.0))
+                    self.ambush_until = now_m + self._ambush_drag_dur + 0.1
                     saved_x, saved_y = self.x, self.y
                     amb_entry = self.app.proposal_entry or self.app.cheers_entry
                     if amb_entry is not None:
                         self.start_reaction("corner", forced_entry=amb_entry)
-                        # Keep Femme right at the cursor instead of snapping back to edge
+                        # Keep reaction active for the entire drag so exit_reaction never teleports mid-drag
+                        self.reaction_loops_left = 999
                         self.x, self.y = saved_x, saved_y
                     self.app.speak_event(self, "ambush", fallback_quote="ambush")
                 else:
@@ -1335,19 +1514,37 @@ class PetActor:
                             self.follow_sign = ns
                             self.render_current_frame()
                 self.place_window()
-                self.move_job = self.win.after(10, self.move_step)
+                self.move_job = self.win.after(8, self.move_step)
                 return
 
-            wobble = 0.0
-            if self.app.drunk_enabled and self.app.drunk_level >= 30 and self.role != "darling_companion":
-                self.drunk_phase += 0.16 if self.app.drunk_level < 70 else 0.28
-                if self.app.drunk_level < 70:
-                    wobble = math.sin(self.drunk_phase) * 4.0
-                    spd *= 1.0 + 0.22 * math.sin(self.drunk_phase * 0.7)
-                else:
-                    wobble = math.sin(self.drunk_phase) * 9.0
-                    spd *= 1.15 + 0.45 * math.sin(self.drunk_phase * 0.9)
             em = self.app.edge_mode
+            if self.app.drunk_enabled and self.app.drunk_level >= 15 and self.role != "darling_companion":
+                # Gentle Roomba / vacuum-cleaner motor vibration scaling with drunk level
+                self._vib_tick += 1
+                intensity = min(1.0, (self.app.drunk_level - 15) / 85.0)
+                amp_perp = 0.8 + intensity * 2.7
+                amp_along = 0.5 + intensity * 1.8
+                sign = 1.0 if (self._vib_tick % 2 == 0) else -1.0
+                j_perp = random.uniform(0.45, 1.0) * amp_perp
+                j_along = sign * random.uniform(0.5, 1.0) * amp_along
+                if em in ("dvd", "follow_mouse"):
+                    self._vib_x = j_along
+                    self._vib_y = (-sign) * j_perp
+                elif em == "window_perch" or self.current_edge == "bottom":
+                    self._vib_x = j_along
+                    self._vib_y = -j_perp if (self._vib_tick % 2 == 0) else 0.0
+                elif self.current_edge == "top":
+                    self._vib_x = j_along
+                    self._vib_y = j_perp if (self._vib_tick % 2 == 0) else 0.0
+                elif self.current_edge == "left":
+                    self._vib_x = j_perp if (self._vib_tick % 2 == 0) else 0.0
+                    self._vib_y = j_along
+                else:
+                    self._vib_x = -j_perp if (self._vib_tick % 2 == 0) else 0.0
+                    self._vib_y = j_along
+            else:
+                self._vib_x = 0.0
+                self._vib_y = 0.0
 
             if self.role == "darling_companion":
                 # Follow slightly behind Femme Soule on the same desktop!
@@ -1357,7 +1554,7 @@ class PetActor:
                 dx, dy = target_x - cx, target_y - cy
                 dist = math.hypot(dx, dy)
                 if dist > 6.0:
-                    step = min(dist, max(1.5, spd * 0.92))
+                    step = min(dist, max(0.25, spd * 0.92))
                     self.x += (dx / dist) * step
                     self.y += (dy / dist) * step
                     if abs(dx) > 4.0:
@@ -1373,7 +1570,7 @@ class PetActor:
 
             if em == "dvd":
                 self.x += self.dvd_dx * spd
-                self.y += self.dvd_dy * spd + (wobble * 0.18 if wobble else 0.0)
+                self.y += self.dvd_dy * spd
                 local_top, local_bot = self.app.get_local_y_bounds(self.x + self.pet_w / 2.0)
                 min_y = float(local_top)
                 max_y = float(max(local_top, local_bot - self.pet_h))
@@ -1425,7 +1622,7 @@ class PetActor:
                 dist = math.hypot(dx, dy)
                 stop_dist = 0.0 if (not self.is_clone and not self.app.click_through and self.app.hover_enabled and self.app.hover_pool()) else 12.0
                 if dist > stop_dist and dist > 0.5:
-                    step = min(dist, max(1.5, spd))
+                    step = min(dist, max(0.25, spd))
                     self.x += (dx / dist) * step
                     self.y += (dy / dist) * step
                     if abs(dx) > 4.0:
@@ -1519,8 +1716,7 @@ class PetActor:
                         self.render_current_frame()
             else:
                 if self.current_edge in ("bottom", "top"):
-                    base_y = max_y if self.current_edge == "bottom" else min_y
-                    self.y = max(min_y, min(base_y - abs(wobble), max_y)) if self.current_edge == "bottom" else max(min_y, min(base_y + abs(wobble), max_y))
+                    self.y = max_y if self.current_edge == "bottom" else min_y
                     if vx < 0 and self.x < float(bl - self.pet_w):
                         self.x = float(br)
                     elif vx > 0 and self.x > float(br):
@@ -1570,6 +1766,7 @@ class PetActor:
         if dizzy_entry is not None and self.start_reaction("corner", forced_entry=dizzy_entry):
             if self.active_clip is not None:
                 total_ms = sum(self.active_clip["durations"])
+                self.reaction_target_ms = 3500
                 self.reaction_loops_left = max(1, math.ceil(3500.0 / max(1, total_ms)))
         self.app.speak_event(self, "puke", fallback_quote="win")
 
@@ -1579,6 +1776,8 @@ class PetActor:
         self._stop_throwing()
         self._stop_ambush()
         self._close_dizzy_halo()
+        self._vib_x = 0.0
+        self._vib_y = 0.0
         self.drag_start_root = (event.x_root, event.y_root)
         self.drag_moved = False
         self.dragging = False
@@ -1743,7 +1942,7 @@ class TaskbarRoombaApp:
 
         # Shared settings (defaults; overridden by config.json)
         self.target_height = 112
-        self.speed_px_per_tick = 4
+        self.speed_px_per_tick: float = 1
         self.moving = True
         self.paused = False
         self.edge_mode = "bottom"
@@ -1758,6 +1957,7 @@ class TaskbarRoombaApp:
         self.idle_freq = "medium"
         self.idle_range = IDLE_RANGES[self.idle_freq]
         self.include_puke = False
+        self.hold_last_frame = False
         self.multi_monitor = False
         self.sfx_enabled = True
         self.music_enabled = False
@@ -1786,6 +1986,7 @@ class TaskbarRoombaApp:
         self.global_hotkeys_enabled = True
         self.context_aware_enabled = True
         self.audio_bounce_enabled = True
+        self.typing_cheer_enabled = True
         self.ambush_enabled = True
         self.time_of_day_enabled = True
         self.clone_party_enabled = True
@@ -1814,6 +2015,8 @@ class TaskbarRoombaApp:
             "ambush": [],
             "drink_drop": [],
         }
+        self._voice_chatter_pool: List[Dict[str, str]] = []
+        self._quote_bags: Dict[str, List[str]] = {}
         self.load_quotes()
         self._last_sober_at = time.monotonic()
         self._last_cheers_pair_at = 0.0
@@ -1838,6 +2041,13 @@ class TaskbarRoombaApp:
         self._audio_active_streak = 0
         self.music_playing_detected = False
         self.audio_meter = audio_meter.SystemAudioMeter()
+        self.key_poller = win_utils.KeyActivityPoller()
+        self.typing_combo = 0
+        self._typing_next_milestone = 50
+        self._typing_timestamps: deque[float] = deque(maxlen=128)
+        self._last_key_at = 0.0
+        self._last_typing_cheer_at = 0.0
+        self._typing_bounce_px = 0.0
         self.stats_win: stats_ui.StatsWindow | None = None
         self.settings_win: settings_ui.SettingsWindow | None = None
         self.coin_win: coin_toss.CoinTossWindow | None = None
@@ -1878,6 +2088,7 @@ class TaskbarRoombaApp:
         # Reaction catalogs & shared LRU cache
         self.hover_catalog: List[Dict] = []
         self.click_catalog: List[Dict] = []
+        self.drink_catalog: List[Dict] = []
         self.puke_catalog: List[Dict] = []
         self.darling_catalog: List[Dict] = []
         self.darling_cheers_entry: Dict | None = None
@@ -1894,6 +2105,8 @@ class TaskbarRoombaApp:
         self._clone_counter = 0
 
         self.build_menu()
+        self.key_poller.set_active(self.typing_cheer_enabled)
+        self.key_poller.start()
 
         # Choose initial image
         self.closed = False
@@ -2176,6 +2389,50 @@ class TaskbarRoombaApp:
             self._audio_active_streak = 0
             self.music_playing_detected = False
 
+        # Typing Cheer: rhythmic bounce while typing + milestone confetti & cheers
+        typing_active = (
+            self.typing_cheer_enabled
+            and not self.paused
+            and not self.hidden_for_fullscreen
+            and not self.hidden_by_user
+            and not self._quitting
+        )
+        self.key_poller.set_active(typing_active)
+        if typing_active:
+            new_keys = self.key_poller.consume_count()
+            if new_keys > 0:
+                self._last_key_at = now
+                self.typing_combo += new_keys
+                for _ in range(min(new_keys, 12)):
+                    self._typing_timestamps.append(now)
+                while self._typing_timestamps and (now - self._typing_timestamps[0]) > 3.0:
+                    self._typing_timestamps.popleft()
+                kps = len(self._typing_timestamps) / 3.0
+                impulse = min(14.0, 4.5 + kps * 1.1)
+                self._typing_bounce_px = max(self._typing_bounce_px, impulse)
+                if self.typing_combo >= self._typing_next_milestone:
+                    reached = self._typing_next_milestone
+                    self._typing_next_milestone = self._next_typing_milestone(reached)
+                    if (now - self._last_typing_cheer_at) >= 6.0:
+                        self._last_typing_cheer_at = now
+                        self._celebrate_typing_combo(reached)
+            elif self.typing_combo > 0 and (now - self._last_key_at) >= 4.5:
+                self.typing_combo = 0
+                self._typing_next_milestone = 50
+                self._typing_timestamps.clear()
+
+            if self._typing_bounce_px > 0.25:
+                self._typing_bounce_px *= 0.78
+                if self._typing_bounce_px <= 0.25:
+                    self._typing_bounce_px = 0.0
+                if hasattr(self, "main_pet") and self.main_pet.alive:
+                    self.main_pet.place_window()
+        else:
+            if self._typing_bounce_px > 0.0:
+                self._typing_bounce_px = 0.0
+                if hasattr(self, "main_pet") and self.main_pet.alive:
+                    self.main_pet.place_window()
+
         # Context-aware foreground app reaction
         if (
             self.context_aware_enabled
@@ -2197,12 +2454,16 @@ class TaskbarRoombaApp:
                 title, exe_name = win_utils.get_foreground_window_info(self.get_all_hwnds())
                 cat = win_utils.classify_foreground_context(title, exe_name)
                 if cat is not None:
-                    cooldown = 45.0 if cat != self._last_ctx_cat else 100.0
+                    cooldown = 40.0 if cat != self._last_ctx_cat else 65.0
                     if (now - self._last_ctx_react_at) >= cooldown:
                         self._last_ctx_react_at = now
                         self._last_ctx_cat = cat
                         if self.quotes_enabled:
-                            self.main_pet.say_quote(cat)
+                            # Mix context-specific lines with general Femme Soule chatter
+                            if random.random() < 0.58:
+                                self.main_pet.say_quote(cat)
+                            else:
+                                self.speak_event(self.main_pet, "click", fallback_quote="click")
                         if self.idle_enabled and self.hover_pool():
                             self.main_pet.start_reaction("idle")
 
@@ -2484,23 +2745,70 @@ class TaskbarRoombaApp:
                 }
         except Exception:
             pass
+        # Also load conversational lines from voice_lines.json so EN/JP chatter has full variety
+        self._voice_chatter_pool = []
+        vl_prefixes = (
+            "BAR_TALK_",
+            "BAR_F_",
+            "BATTLE_B-CHOICE_",
+            "BATTLE_B-CONFIRM_",
+            "BATTLE_B-CANCEL_",
+            "BATTLE_CHEERS_",
+            "BATTLE_BOTTLE_",
+        )
+        ab = getattr(self, "audio_bank", None)
+        vl_src = getattr(ab, "voice_lines", None) or {}
+        if not vl_src:
+            vpath = os.path.join(self.script_dir, "voice_lines.json")
+            if os.path.isfile(vpath):
+                try:
+                    with open(vpath, "r", encoding="utf-8") as f:
+                        vl_src = json.load(f)
+                except Exception:
+                    vl_src = {}
+        seen_en: Set[str] = set()
+        for k, entry in vl_src.items():
+            if not isinstance(entry, dict) or not k.startswith(vl_prefixes):
+                continue
+            en_txt = str(entry.get("en") or "").strip()
+            jp_txt = str(entry.get("jp") or "").strip()
+            if len(en_txt) < 10 or en_txt in seen_en:
+                continue
+            seen_en.add(en_txt)
+            self._voice_chatter_pool.append({"en": en_txt, "jp": jp_txt or en_txt})
+        self._quote_bags.clear()
 
     def pick_quote(self, category: str, last_text: str | None) -> str | None:
-        items = self.quotes_data.get(category) or self.quotes_data.get("click") or []
+        items = list(self.quotes_data.get(category) or self.quotes_data.get("click") or [])
+        lang = self.quotes_lang if self.quotes_lang in ("vi", "en", "jp") else "en"
+        if category == "click" and lang in ("en", "jp") and self._voice_chatter_pool:
+            items.extend(self._voice_chatter_pool)
         if not items:
             return None
-        lang = self.quotes_lang if self.quotes_lang in ("vi", "en") else "en"
-        texts = [
-            it.get(lang) or it.get("en") or it.get("vi")
-            for it in items
-            if isinstance(it, dict)
-        ]
-        texts = [t for t in texts if isinstance(t, str) and t.strip()]
+        texts: List[str] = []
+        seen_t: Set[str] = set()
+        for it in items:
+            if not isinstance(it, dict):
+                continue
+            t = it.get(lang) or it.get("en") or it.get("vi")
+            if isinstance(t, str):
+                t = t.strip()
+                if t and t not in seen_t:
+                    seen_t.add(t)
+                    texts.append(t)
         if not texts:
             return None
-        if len(texts) > 1 and last_text in texts:
-            texts = [t for t in texts if t != last_text]
-        return random.choice(texts)
+        if len(texts) == 1:
+            return texts[0]
+        bag_key = f"{lang}:{category}"
+        bag = self._quote_bags.get(bag_key)
+        if not bag:
+            bag = list(texts)
+            random.shuffle(bag)
+            if last_text and len(bag) > 1 and bag[-1] == last_text:
+                bag[0], bag[-1] = bag[-1], bag[0]
+            self._quote_bags[bag_key] = bag
+        return bag.pop()
 
     def play_sfx_event(self, event: str, cooldown: float = 0.16) -> str | None:
         if not self.sfx_enabled:
@@ -2557,6 +2865,7 @@ class TaskbarRoombaApp:
     def build_reaction_catalogs(self) -> None:
         self.hover_catalog = []
         self.click_catalog = []
+        self.drink_catalog = []
         self.puke_catalog = []
         self.cheers_entry = None
         self.proposal_entry = None
@@ -2625,7 +2934,11 @@ class TaskbarRoombaApp:
                     "height_mult": 1.25,
                     "durations": None,
                 }
-                if stem.startswith(("FemmeSoule_Standby_", "FemmeSoule_Cheers_", "FemmeSoule_Drink_", "FemmeSoule_Proposal_")):
+                if stem == "FemmeSoule_Standby_A_Close":
+                    self.sleep_entry = entry
+                elif stem.startswith("FemmeSoule_Drink_"):
+                    self.drink_catalog.append(entry)
+                elif stem.startswith(("FemmeSoule_Standby_", "FemmeSoule_Cheers_", "FemmeSoule_Proposal_")):
                     self.hover_catalog.append(entry)
                 elif stem.startswith((
                     "FemmeSoule_Victory_",
@@ -2635,7 +2948,7 @@ class TaskbarRoombaApp:
                     "FemmeSoule_Shuffle_",
                 )):
                     self.click_catalog.append(entry)
-                elif stem.startswith("FemmeSoule_Puke_"):
+                elif stem.startswith("FemmeSoule_Puke_") or stem == "Blargh":
                     self.puke_catalog.append(entry)
 
                 if stem.startswith("FemmeSoule_Cheers_"):
@@ -2646,8 +2959,6 @@ class TaskbarRoombaApp:
                     self.proposal_entry = entry
                 if stem == "FemmeSoule_Victory_B":
                     self.victory_entry = entry
-                if stem == "FemmeSoule_Standby_A_Close":
-                    self.sleep_entry = entry
 
         self.darling_catalog = []
         self.darling_cheers_entry = None
@@ -2723,12 +3034,27 @@ class TaskbarRoombaApp:
         pool = [e for e in self.click_catalog if e["id"] in ordered_ids]
         return pool[0] if pool else (self.hover_catalog[0] if self.hover_catalog else None)
 
-    def drink_pool(self) -> List[Dict]:
+    def drink_pool(self, kind: str = "any") -> List[Dict]:
         if self.character_mode == "darling" and self.darling_catalog:
             d = [e for e in self.darling_catalog if "DRINK" in e["id"].upper()]
             return d or self.darling_catalog
-        d = [e for e in self.hover_catalog if "DRINK_" in e["id"].upper()]
-        return d or self.hover_pool()
+        if kind == "water":
+            water_ids = {
+                "lib:FemmeSoule_Drink_A1",
+                "lib:FemmeSoule_Drink_B1",
+                "lib:FemmeSoule_Drink_C1",
+            }
+            d = [e for e in self.drink_catalog if e["id"] in water_ids]
+            return d or self.drink_catalog or self.hover_pool()
+        if kind == "alcohol":
+            alc_ids = {
+                "lib:FemmeSoule_Drink_A2",
+                "lib:FemmeSoule_Drink_B2",
+                "lib:FemmeSoule_Drink_C2",
+            }
+            d = [e for e in self.drink_catalog if e["id"] in alc_ids]
+            return d or self.drink_catalog or self.hover_pool()
+        return self.drink_catalog or self.hover_pool()
 
     def hover_pool(self) -> List[Dict]:
         if self.character_mode == "darling" and self.darling_catalog:
@@ -2812,8 +3138,8 @@ class TaskbarRoombaApp:
             self.clip_cache.popitem(last=False)
         return clip
 
-    def get_main_frames(self, edge: str, flipped: bool) -> List[ImageTk.PhotoImage]:
-        key = (edge, flipped)
+    def get_main_frames(self, edge: str, flipped: bool, peek: bool = False) -> List[ImageTk.PhotoImage]:
+        key = (edge, flipped, peek)
         frames = self.main_cache.get(key)
         if frames is None:
             frames = [
@@ -2824,6 +3150,7 @@ class TaskbarRoombaApp:
                     edge=edge,
                     flipped=flipped,
                     rotate_to_edge=self.rotate_to_edge,
+                    crop_bottom_ratio=0.28 if peek else 0.0,
                 )
                 for fr in self.raw_frames
             ]
@@ -2872,6 +3199,7 @@ class TaskbarRoombaApp:
         self.throw_var = tk.BooleanVar(value=self.physics_throw_enabled)
         self.context_var = tk.BooleanVar(value=self.context_aware_enabled)
         self.audio_bounce_var = tk.BooleanVar(value=self.audio_bounce_enabled)
+        self.typing_cheer_var = tk.BooleanVar(value=self.typing_cheer_enabled)
         self.ambush_var = tk.BooleanVar(value=self.ambush_enabled)
         self.tod_var = tk.BooleanVar(value=self.time_of_day_enabled)
         self.clone_party_var = tk.BooleanVar(value=self.clone_party_enabled)
@@ -2885,6 +3213,7 @@ class TaskbarRoombaApp:
         self.idle_var = tk.BooleanVar(value=self.idle_enabled)
         self.idle_freq_var = tk.StringVar(value=self.idle_freq)
         self.puke_var = tk.BooleanVar(value=self.include_puke)
+        self.hold_last_frame_var = tk.BooleanVar(value=self.hold_last_frame)
         self.sfx_var = tk.BooleanVar(value=self.sfx_enabled)
         self.music_var = tk.BooleanVar(value=self.music_enabled)
         self.remove_bg_var = tk.BooleanVar(value=self.remove_bg)
@@ -2914,12 +3243,30 @@ class TaskbarRoombaApp:
             label="🍸  Thả ly rượu (Ctrl+Alt+D)", command=self.drop_drink
         )
         self.menu.add_command(
+            label="🍷  Mời 1 ly rượu (+25% say)",
+            command=lambda: self.serve_drink(alcohol=True),
+        )
+        self.menu.add_command(
+            label="💧  Uống nước giải say (-25% say)",
+            command=lambda: self.serve_drink(alcohol=False),
+        )
+        self.menu.add_command(
             label="🎯  Rình bắt trỏ chuột ngay!", command=self.trigger_cursor_ambush
         )
         self.menu.add_checkbutton(
             label="🎯  Tự động rình bắt chuột",
             variable=self.ambush_var,
             command=self.toggle_ambush_enabled,
+        )
+        self.menu.add_checkbutton(
+            label="⏹  Dừng ở frame cuối clip",
+            variable=self.hold_last_frame_var,
+            command=self.toggle_hold_last_frame,
+        )
+        self.menu.add_checkbutton(
+            label="🎵  Nhảy theo nhạc",
+            variable=self.audio_bounce_var,
+            command=self.toggle_audio_bounce,
         )
         self.menu.add_separator()
         self.menu.add_command(
@@ -2954,8 +3301,14 @@ class TaskbarRoombaApp:
                 return max(lo, min(hi, int(v)))
             return default
 
+        def _as_float(key: str, default: float, lo: float, hi: float) -> float:
+            v = data.get(key, default)
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                return max(lo, min(hi, float(v)))
+            return default
+
         self.target_height = _as_int("target_height", self.target_height, 48, 400)
-        self.speed_px_per_tick = _as_int("speed_px_per_tick", self.speed_px_per_tick, 1, 30)
+        self.speed_px_per_tick = _as_float("speed_px_per_tick", self.speed_px_per_tick, 0.25, 30.0)
         self.moving = _as_bool("moving", self.moving)
 
         em = data.get("edge_mode")
@@ -2980,6 +3333,7 @@ class TaskbarRoombaApp:
         self.click_enabled = _as_bool("click_enabled", self.click_enabled)
         self.idle_enabled = _as_bool("idle_enabled", self.idle_enabled)
         self.include_puke = _as_bool("include_puke", self.include_puke)
+        self.hold_last_frame = _as_bool("hold_last_frame", self.hold_last_frame)
         self.multi_monitor = _as_bool("multi_monitor", self.multi_monitor)
         self.sfx_enabled = _as_bool("sfx_enabled", self.sfx_enabled)
         self.music_enabled = _as_bool("music_enabled", self.music_enabled)
@@ -3003,6 +3357,7 @@ class TaskbarRoombaApp:
         self.global_hotkeys_enabled = _as_bool("global_hotkeys_enabled", self.global_hotkeys_enabled)
         self.context_aware_enabled = _as_bool("context_aware_enabled", self.context_aware_enabled)
         self.audio_bounce_enabled = _as_bool("audio_bounce_enabled", self.audio_bounce_enabled)
+        self.typing_cheer_enabled = _as_bool("typing_cheer_enabled", self.typing_cheer_enabled)
         self.ambush_enabled = _as_bool("ambush_enabled", self.ambush_enabled)
         self.time_of_day_enabled = _as_bool("time_of_day_enabled", self.time_of_day_enabled)
         self.clone_party_enabled = _as_bool("clone_party_enabled", self.clone_party_enabled)
@@ -3050,6 +3405,7 @@ class TaskbarRoombaApp:
             "idle_enabled": self.idle_enabled,
             "idle_freq": self.idle_freq,
             "include_puke": self.include_puke,
+            "hold_last_frame": self.hold_last_frame,
             "multi_monitor": self.multi_monitor,
             "sfx_enabled": self.sfx_enabled,
             "music_enabled": self.music_enabled,
@@ -3070,6 +3426,7 @@ class TaskbarRoombaApp:
             "global_hotkeys_enabled": self.global_hotkeys_enabled,
             "context_aware_enabled": self.context_aware_enabled,
             "audio_bounce_enabled": self.audio_bounce_enabled,
+            "typing_cheer_enabled": self.typing_cheer_enabled,
             "ambush_enabled": self.ambush_enabled,
             "time_of_day_enabled": self.time_of_day_enabled,
             "clone_party_enabled": self.clone_party_enabled,
@@ -3108,6 +3465,7 @@ class TaskbarRoombaApp:
         self.throw_var.set(self.physics_throw_enabled)
         self.context_var.set(self.context_aware_enabled)
         self.audio_bounce_var.set(self.audio_bounce_enabled)
+        self.typing_cheer_var.set(self.typing_cheer_enabled)
         self.ambush_var.set(self.ambush_enabled)
         self.tod_var.set(self.time_of_day_enabled)
         self.clone_party_var.set(self.clone_party_enabled)
@@ -3128,6 +3486,7 @@ class TaskbarRoombaApp:
         self.idle_var.set(self.idle_enabled)
         self.idle_freq_var.set(self.idle_freq)
         self.puke_var.set(self.include_puke)
+        self.hold_last_frame_var.set(self.hold_last_frame)
         self.sfx_var.set(self.sfx_enabled)
         self.music_var.set(self.music_enabled)
         self.remove_bg_var.set(self.remove_bg)
@@ -3495,6 +3854,7 @@ class TaskbarRoombaApp:
     def set_quotes_lang(self, lang: str) -> None:
         self.quotes_lang = lang if lang in ("vi", "en", "jp") else "en"
         self.quotes_lang_var.set(self.quotes_lang)
+        self._quote_bags.clear()
         self.save_config()
 
     def toggle_roulette_on_click(self) -> None:
@@ -3505,11 +3865,58 @@ class TaskbarRoombaApp:
         self.drunk_enabled = self.drunk_var.get()
         self.save_config()
 
+    def serve_drink(self, alcohol: bool = True) -> None:
+        """Serve Femme alcohol (+25% drunk, Drink A2/B2/C2) or water (-25% drunk, Drink A1/B1/C1)."""
+        if not hasattr(self, "main_pet") or not self.main_pet.alive:
+            return
+        if self.hidden_by_user:
+            self.toggle_hide_pet(notify_tray=False)
+        if self.is_sleeping:
+            self.wake_up_from_sleep()
+        pet = self.main_pet
+        if alcohol:
+            will_waste = self.drunk_enabled and (self.drunk_level + 25) >= 100
+            if not will_waste:
+                entry = self.pick_random_entry(
+                    self.drink_pool("alcohol"), pet.last_click_id, bag_key="drink_alcohol"
+                )
+                if entry is not None:
+                    pet.start_reaction("corner", forced_entry=entry)
+                self.speak_event(pet, "drink", fallback_quote="drink_drop")
+            self.add_drunk(25, trigger_wasted=True)
+        else:
+            entry = self.pick_random_entry(
+                self.drink_pool("water"), pet.last_click_id, bag_key="drink_water"
+            )
+            if entry is not None:
+                pet.start_reaction("corner", forced_entry=entry)
+            self.add_drunk(-25, trigger_wasted=False)
+            self.play_sfx_event("short_vocal", cooldown=0.2)
+            if self.quotes_enabled:
+                msg = (
+                    "Ưm~ Nước mát quá, tỉnh hẳn luôn! 💧"
+                    if self.quotes_lang == "vi"
+                    else (
+                        "ん〜、お水おいしい…少し酔いが覚めたかも！💧"
+                        if self.quotes_lang == "jp"
+                        else "Mmm~ Refreshing water! Feeling a bit more sober now~ 💧"
+                    )
+                )
+                pet.say_text(msg)
+        self.save_config()
+
     def sober_up(self) -> None:
         self.drunk_level = 0
         self._update_drunk_menu_label()
         if self.roulette_win and not self.roulette_win.closed:
             self.roulette_win._update_status_bars()
+        if hasattr(self, "main_pet") and self.main_pet.alive and not self.hidden_by_user:
+            pet = self.main_pet
+            entry = self.pick_random_entry(
+                self.drink_pool("water"), pet.last_click_id, bag_key="drink_water"
+            )
+            if entry is not None:
+                pet.start_reaction("corner", forced_entry=entry)
         self.save_config()
 
     def toggle_pomodoro(self) -> None:
@@ -3547,6 +3954,10 @@ class TaskbarRoombaApp:
         self.include_puke = self.puke_var.get()
         self.save_config()
 
+    def toggle_hold_last_frame(self) -> None:
+        self.hold_last_frame = self.hold_last_frame_var.get()
+        self.save_config()
+
     def toggle_remove_bg(self) -> None:
         self.remove_bg = self.remove_bg_var.get()
         self.main_cache.clear()
@@ -3554,8 +3965,8 @@ class TaskbarRoombaApp:
             actor.render_current_frame()
         self.save_config()
 
-    def set_speed(self, speed: int) -> None:
-        self.speed_px_per_tick = speed
+    def set_speed(self, speed: float) -> None:
+        self.speed_px_per_tick = float(speed)
         self.save_config()
 
     def set_size(self, height: int) -> None:
@@ -3569,7 +3980,7 @@ class TaskbarRoombaApp:
     def reset_defaults(self) -> None:
         self.clear_clones()
         self.target_height = 112
-        self.speed_px_per_tick = 4
+        self.speed_px_per_tick = 1
         self.moving = True
         self.paused = False
         self.edge_mode = "bottom"
@@ -3584,6 +3995,7 @@ class TaskbarRoombaApp:
         self.idle_freq = "medium"
         self.idle_range = IDLE_RANGES[self.idle_freq]
         self.include_puke = False
+        self.hold_last_frame = False
         self.multi_monitor = False
         self.sfx_enabled = True
         self.music_enabled = False
@@ -3611,6 +4023,7 @@ class TaskbarRoombaApp:
         self.global_hotkeys_enabled = True
         self.context_aware_enabled = True
         self.audio_bounce_enabled = True
+        self.typing_cheer_enabled = True
         self.ambush_enabled = True
         self.time_of_day_enabled = True
         self.clone_party_enabled = True
@@ -3642,6 +4055,7 @@ class TaskbarRoombaApp:
         self.music_player.stop()
         sound_fx.stop_sfx_channels()
         self.audio_meter.close()
+        self.key_poller.stop()
         if self.coin_win and not self.coin_win.closed:
             self.coin_win.close()
             self.coin_win = None
@@ -3722,6 +4136,74 @@ class TaskbarRoombaApp:
                 if actor.reaction_mode == "music":
                     actor.exit_reaction()
                 actor.place_window()
+        self.save_config()
+
+    def _next_typing_milestone(self, current: int) -> int:
+        fixed = (50, 100, 200, 350, 500)
+        for m in fixed:
+            if m > current:
+                return m
+        return current + 250
+
+    def _celebrate_typing_combo(self, milestone: int) -> None:
+        if (
+            not hasattr(self, "main_pet")
+            or not self.main_pet.alive
+            or self.main_pet.dragging
+            or self.main_pet.throwing
+            or self.is_sleeping
+            or self.roulette_win is not None
+        ):
+            return
+        pet = self.main_pet
+        cx = pet.x + pet.pet_w / 2.0
+        cy = pet.y + pet.pet_h * 0.25
+        if self.corner_confetti:
+            confetti.ConfettiBurst(self.root, cx, cy, self.get_bounds())
+        cheer_entry = (
+            self.darling_cheers_entry
+            if self.character_mode == "darling" and self.darling_cheers_entry
+            else (self.cheers_entry or self.victory_entry)
+        )
+        if cheer_entry is not None:
+            pet.start_reaction("corner", forced_entry=cheer_entry)
+        if self.darling_companion and self.darling_companion.alive and self.darling_cheers_entry:
+            self.darling_companion.start_reaction("corner", forced_entry=self.darling_cheers_entry)
+        self.play_sfx_event("corner", cooldown=1.0)
+        if self.quotes_enabled:
+            if self.quotes_lang == "vi":
+                if milestone <= 50:
+                    msg = f"{milestone} phím rồi! Cố lên Darling~ ✦"
+                elif milestone <= 100:
+                    msg = f"{milestone} combo! Cụng ly cổ vũ nào! 🥃"
+                else:
+                    msg = f"{milestone} combo!! Gõ cháy máy luôn rồi! 🔥"
+            elif self.quotes_lang == "jp":
+                if milestone <= 50:
+                    msg = f"{milestone}コンボ！その調子だよダーリン〜 ✦"
+                elif milestone <= 100:
+                    msg = f"{milestone}コンボ！乾杯して応援するね！🥃"
+                else:
+                    msg = f"{milestone}コンボ！！すごいスピードだよ！🔥"
+            else:
+                if milestone <= 50:
+                    msg = f"{milestone}-key combo! Keep going, Darling~ ✦"
+                elif milestone <= 100:
+                    msg = f"{milestone} combo! Cheers to that pace! 🥃"
+                else:
+                    msg = f"{milestone} combo!! You're on fire, Darling! 🔥"
+            pet.say_text(msg)
+
+    def toggle_typing_cheer(self) -> None:
+        self.typing_cheer_enabled = self.typing_cheer_var.get()
+        self.key_poller.set_active(self.typing_cheer_enabled)
+        if not self.typing_cheer_enabled:
+            self.typing_combo = 0
+            self._typing_next_milestone = 50
+            self._typing_timestamps.clear()
+            self._typing_bounce_px = 0.0
+            if hasattr(self, "main_pet") and self.main_pet.alive:
+                self.main_pet.place_window()
         self.save_config()
 
     def toggle_ambush_enabled(self) -> None:
@@ -3900,7 +4382,7 @@ class TaskbarRoombaApp:
             self.edge_mode = "bottom"
             self.current_edge = "bottom"
             self.slide_dir = "cw"
-            self.speed_px_per_tick = 2
+            self.speed_px_per_tick = 1
             if self.target_height != 80:
                 self.target_height = 80
                 need_reload_frames = True
@@ -3912,14 +4394,14 @@ class TaskbarRoombaApp:
                 self.darling_comp_var.set(False)
         elif preset_id == "dvd_chaos":
             self.edge_mode = "dvd"
-            self.speed_px_per_tick = 4
+            self.speed_px_per_tick = 2
             self.corner_confetti = True
             self.physics_throw_enabled = True
             if len(self.clones) < 3:
                 self.spawn_clones(3 - len(self.clones))
         elif preset_id == "study":
             self.edge_mode = "window_perch"
-            self.speed_px_per_tick = 1
+            self.speed_px_per_tick = 0.5
             if self.target_height != 72:
                 self.target_height = 72
                 need_reload_frames = True
@@ -3931,7 +4413,7 @@ class TaskbarRoombaApp:
             self.edge_mode = "perimeter"
             self.current_edge = "bottom"
             self.slide_dir = "cw"
-            self.speed_px_per_tick = 2
+            self.speed_px_per_tick = 1
             if self.target_height != 80:
                 self.target_height = 80
                 need_reload_frames = True

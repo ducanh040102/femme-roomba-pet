@@ -198,25 +198,27 @@ class ShotRouletteWindow:
             self.app.roulette_streak += 1
             self.app.roulette_best = max(self.app.roulette_best, self.app.roulette_streak)
             self.app.record_stat("roulette_wins")
-            self.app.add_drunk(25, trigger_wasted=False)
-            if self.app.puke_catalog:
-                puke_entry = self.app.pick_random_entry(
-                    self.app.puke_catalog, pet.last_click_id, bag_key="puke"
+            # Player won (chose water/low) -> Femme drinks strong alcohol (Drink A2/B2/C2)
+            will_waste = self.app.drunk_enabled and (self.app.drunk_level + 25) >= 100
+            if not will_waste:
+                alc_entry = self.app.pick_random_entry(
+                    self.app.drink_pool("alcohol"), pet.last_click_id, bag_key="drink_alcohol"
                 )
-                if puke_entry is not None:
-                    pet.start_reaction("corner", forced_entry=puke_entry)
-            elif self.app.cheers_entry:
-                pet.start_reaction("corner", forced_entry=self.app.cheers_entry)
+                if alc_entry is not None:
+                    pet.start_reaction("corner", forced_entry=alc_entry)
+            self.app.add_drunk(25, trigger_wasted=True)
             if self.app.corner_confetti:
                 confetti.ConfettiBurst(self.app.root, cx, cy, bounds)
             self.app.speak_event(pet, "roulette_win", fallback_quote="win")
         else:
             self.app.roulette_streak = 0
-            self.app.add_drunk(10, trigger_wasted=False)
-            if self.app.victory_entry is not None:
-                pet.start_reaction("click", forced_entry=self.app.victory_entry)
-            elif self.app.cheers_entry is not None:
-                pet.start_reaction("click", forced_entry=self.app.cheers_entry)
+            # Femme won (got water/low) -> Femme drinks water (Drink A1/B1/C1) & sobers slightly
+            water_entry = self.app.pick_random_entry(
+                self.app.drink_pool("water"), pet.last_click_id, bag_key="drink_water"
+            )
+            if water_entry is not None:
+                pet.start_reaction("corner", forced_entry=water_entry)
+            self.app.add_drunk(-10, trigger_wasted=False)
             self.app.speak_event(pet, "roulette_lose", fallback_quote="lose")
 
         self.app.save_config()

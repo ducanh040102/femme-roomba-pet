@@ -77,7 +77,7 @@ class SettingsWindow:
         self.win.configure(bg=BG_OUTER)
         self.win.attributes("-topmost", True)
         self.win.resizable(True, True)
-        self.win.minsize(700, 500)
+        self.win.minsize(740, 540)
         self.win.protocol("WM_DELETE_WINDOW", self.close)
         self.win.bind("<Escape>", lambda _e: self.close())
 
@@ -89,7 +89,7 @@ class SettingsWindow:
                 pass
 
         # Center on primary work area
-        w, h = 780, 580
+        w, h = 820, 620
         bl, bt, br, bb = win_utils.get_primary_work_area()
         x = bl + max(20, (br - bl - w) // 2)
         y = bt + max(20, (bb - bt - h) // 2)
@@ -254,7 +254,7 @@ class SettingsWindow:
             font=("Segoe UI", 8, "bold"),
             bg=BG_SIDEBAR,
             fg=TEXT_GOLD,
-            pady=10,
+            pady=6,
         ).pack(fill="x")
 
         for key, label in self.TABS:
@@ -262,24 +262,24 @@ class SettingsWindow:
                 self.sidebar,
                 text=label,
                 anchor="w",
-                font=("Segoe UI", 10, "bold"),
+                font=("Segoe UI", 9, "bold"),
                 bg=BG_SIDEBAR,
                 fg=TEXT_SUB,
                 activebackground=BG_ROW_ALT,
                 activeforeground=TEXT_MAIN,
                 relief="flat",
                 bd=0,
-                padx=14,
-                pady=10,
+                padx=12,
+                pady=6,
                 cursor="hand2",
                 command=lambda k=key: self.select_tab(k),
             )
-            btn.pack(fill="x", padx=6, pady=2)
+            btn.pack(fill="x", padx=6, pady=1)
             self._tab_buttons[key] = btn
 
         # Quick action buttons at bottom of sidebar
         tk.Frame(self.sidebar, bg=BORDER_GOTHIC, height=1).pack(
-            fill="x", padx=10, pady=10, side="bottom"
+            fill="x", padx=10, pady=6, side="bottom"
         )
         for text, cmd in [
             ("🥃  Shot Roulette", lambda: (self._play_ui_click(), self.app.open_shot_roulette())),
@@ -298,11 +298,11 @@ class SettingsWindow:
                 activeforeground="#FFFFFF",
                 relief="flat",
                 bd=0,
-                padx=12,
-                pady=6,
+                padx=10,
+                pady=4,
                 cursor="hand2",
                 command=cmd,
-            ).pack(side="bottom", fill="x", padx=8, pady=2)
+            ).pack(side="bottom", fill="x", padx=8, pady=1)
 
     def _build_footer(self, parent: tk.Frame) -> None:
         tk.Frame(parent, bg=BORDER_GOTHIC, height=1).pack(fill="x")
@@ -384,6 +384,14 @@ class SettingsWindow:
             side="left", fill="x", expand=True, padx=(10, 0), pady=2
         )
 
+    def _bind_wrap(self, container: tk.Widget, labels: List[tk.Label]) -> None:
+        def _on_cfg(event: tk.Event) -> None:
+            wrap = max(120, event.width - 4)
+            for lbl in labels:
+                if int(lbl.cget("wraplength") or 0) != wrap:
+                    lbl.configure(wraplength=wrap)
+        container.bind("<Configure>", _on_cfg)
+
     def _toggle_row(
         self,
         title: str,
@@ -401,16 +409,7 @@ class SettingsWindow:
         )
         row.pack(fill="x", padx=14, pady=3)
 
-        left = tk.Frame(row, bg=BG_ROW)
-        left.pack(side="left", fill="x", expand=True)
-        tk.Label(
-            left, text=title, font=("Segoe UI", 9, "bold"), bg=BG_ROW, fg=TEXT_MAIN
-        ).pack(anchor="w")
-        if subtitle:
-            tk.Label(
-                left, text=subtitle, font=("Segoe UI", 8), bg=BG_ROW, fg=TEXT_SUB
-            ).pack(anchor="w")
-
+        # Reserve toggle button space FIRST so long subtitles never push it off-screen
         btn = tk.Button(
             row,
             width=7,
@@ -439,6 +438,24 @@ class SettingsWindow:
         btn.configure(command=_click)
         btn.pack(side="right", padx=(10, 0))
         _paint()
+
+        left = tk.Frame(row, bg=BG_ROW)
+        left.pack(side="left", fill="x", expand=True)
+        labels: List[tk.Label] = []
+        title_lbl = tk.Label(
+            left, text=title, font=("Segoe UI", 9, "bold"), bg=BG_ROW, fg=TEXT_MAIN,
+            justify="left", anchor="w", wraplength=380,
+        )
+        title_lbl.pack(anchor="w", fill="x")
+        labels.append(title_lbl)
+        if subtitle:
+            sub_lbl = tk.Label(
+                left, text=subtitle, font=("Segoe UI", 8), bg=BG_ROW, fg=TEXT_SUB,
+                justify="left", anchor="w", wraplength=380,
+            )
+            sub_lbl.pack(anchor="w", fill="x")
+            labels.append(sub_lbl)
+        self._bind_wrap(left, labels)
 
     def _choice_row(
         self,
@@ -523,16 +540,6 @@ class SettingsWindow:
 
         top = tk.Frame(row, bg=BG_ROW)
         top.pack(fill="x")
-        left = tk.Frame(top, bg=BG_ROW)
-        left.pack(side="left", fill="x", expand=True)
-        tk.Label(
-            left, text=title, font=("Segoe UI", 9, "bold"), bg=BG_ROW, fg=TEXT_MAIN
-        ).pack(anchor="w")
-        if subtitle:
-            tk.Label(
-                left, text=subtitle, font=("Segoe UI", 8), bg=BG_ROW, fg=TEXT_SUB
-            ).pack(anchor="w")
-
         val_lbl = tk.Label(
             top,
             text=f"{int(getter())}%",
@@ -543,6 +550,24 @@ class SettingsWindow:
             anchor="e",
         )
         val_lbl.pack(side="right")
+
+        left = tk.Frame(top, bg=BG_ROW)
+        left.pack(side="left", fill="x", expand=True)
+        labels: List[tk.Label] = []
+        title_lbl = tk.Label(
+            left, text=title, font=("Segoe UI", 9, "bold"), bg=BG_ROW, fg=TEXT_MAIN,
+            justify="left", anchor="w", wraplength=380,
+        )
+        title_lbl.pack(anchor="w", fill="x")
+        labels.append(title_lbl)
+        if subtitle:
+            sub_lbl = tk.Label(
+                left, text=subtitle, font=("Segoe UI", 8), bg=BG_ROW, fg=TEXT_SUB,
+                justify="left", anchor="w", wraplength=380,
+            )
+            sub_lbl.pack(anchor="w", fill="x")
+            labels.append(sub_lbl)
+        self._bind_wrap(left, labels)
 
         def _on_move(raw_val: str) -> None:
             v = max(0, min(100, int(float(raw_val))))
@@ -583,18 +608,8 @@ class SettingsWindow:
         )
         row.pack(fill="x", padx=14, pady=3)
 
-        left = tk.Frame(row, bg=BG_ROW)
-        left.pack(side="left", fill="x", expand=True)
-        tk.Label(
-            left, text=title, font=("Segoe UI", 9, "bold"), bg=BG_ROW, fg=TEXT_MAIN
-        ).pack(anchor="w")
-        if subtitle:
-            tk.Label(
-                left, text=subtitle, font=("Segoe UI", 8), bg=BG_ROW, fg=TEXT_SUB
-            ).pack(anchor="w")
-
         right = tk.Frame(row, bg=BG_ROW)
-        right.pack(side="right")
+        right.pack(side="right", padx=(10, 0))
         for lbl, fn in buttons:
             tk.Button(
                 right,
@@ -611,6 +626,24 @@ class SettingsWindow:
                 cursor="hand2",
                 command=lambda f=fn: (self._play_ui_click(), f()),
             ).pack(side="left", padx=2)
+
+        left = tk.Frame(row, bg=BG_ROW)
+        left.pack(side="left", fill="x", expand=True)
+        labels: List[tk.Label] = []
+        title_lbl = tk.Label(
+            left, text=title, font=("Segoe UI", 9, "bold"), bg=BG_ROW, fg=TEXT_MAIN,
+            justify="left", anchor="w", wraplength=320,
+        )
+        title_lbl.pack(anchor="w", fill="x")
+        labels.append(title_lbl)
+        if subtitle:
+            sub_lbl = tk.Label(
+                left, text=subtitle, font=("Segoe UI", 8), bg=BG_ROW, fg=TEXT_SUB,
+                justify="left", anchor="w", wraplength=320,
+            )
+            sub_lbl.pack(anchor="w", fill="x")
+            labels.append(sub_lbl)
+        self._bind_wrap(left, labels)
 
     # --- Tab Switching & Content Builders ---
     def select_tab(self, tab_key: str, play_sound: bool = True) -> None:
@@ -687,9 +720,9 @@ class SettingsWindow:
         self._choice_row(
             "Tốc độ trượt",
             "",
-            [("Chậm (2)", 2), ("Vừa (4)", 4), ("Nhanh (7)", 7), ("Siêu nhanh (12)", 12)],
+            [("Chậm (0.5)", 0.5), ("Vừa (1)", 1), ("Nhanh (2)", 2), ("Siêu nhanh (4)", 4)],
             lambda: app.speed_px_per_tick,
-            lambda s: app.set_speed(int(s)),
+            lambda s: app.set_speed(float(s)),
             per_row=4,
         )
         self._choice_row(
@@ -775,7 +808,7 @@ class SettingsWindow:
         self._section_title("Độ say (Drunk Meter)")
         self._toggle_row(
             f"Hiệu ứng say rượu (Hiện tại: {app.drunk_level}%)",
-            "Femme sẽ đi lạng lách khi say và nôn khi đạt 100%",
+            "Femme sẽ rung mạnh như ngồi trên máy hút bụi khi say và nôn khi đạt 100%",
             lambda: app.drunk_enabled,
             lambda v: self._set_var_and_call(app.drunk_var, v, app.toggle_drunk_enabled),
         )
@@ -783,7 +816,8 @@ class SettingsWindow:
             "Điều chỉnh độ say nhanh",
             "",
             [
-                ("Mời 1 ly (+25%)", lambda: (app.add_drunk(25, trigger_wasted=True), self.select_tab("character", False))),
+                ("Mời rượu (+25%)", lambda: (app.serve_drink(alcohol=True), self.select_tab("character", False))),
+                ("Uống nước (-25%)", lambda: (app.serve_drink(alcohol=False), self.select_tab("character", False))),
                 ("Giải rượu (0%)", lambda: (app.sober_up(), self.select_tab("character", False))),
             ],
         )
@@ -850,6 +884,12 @@ class SettingsWindow:
             lambda: app.include_puke,
             lambda v: self._set_var_and_call(app.puke_var, v, app.toggle_include_puke),
         )
+        self._toggle_row(
+            "Dừng ở frame cuối thay vì lặp lại clip",
+            "Phát 1 lần rồi giữ frame cuối phần thời gian còn lại (hover, click, idle, DVD, lắc)",
+            lambda: app.hold_last_frame,
+            lambda v: self._set_var_and_call(app.hold_last_frame_var, v, app.toggle_hold_last_frame),
+        )
 
         self._section_title("Hành vi tự động & Vật lý")
         self._toggle_row(
@@ -906,6 +946,12 @@ class SettingsWindow:
             "Tự nhảy theo âm lượng nhạc Windows (WASAPI)",
             lambda: app.audio_bounce_enabled,
             lambda v: self._set_var_and_call(app.audio_bounce_var, v, app.toggle_audio_bounce),
+        )
+        self._toggle_row(
+            "Combo gõ phím cổ vũ (Typing Cheer)",
+            "Nhảy nhịp nhẹ theo tốc độ gõ và cụng ly + tung pháo giấy khi đạt mốc combo (50, 100, 200...)",
+            lambda: app.typing_cheer_enabled,
+            lambda v: self._set_var_and_call(app.typing_cheer_var, v, app.toggle_typing_cheer),
         )
         self._toggle_row(
             "Thỉnh thoảng rình bắt trỏ chuột",

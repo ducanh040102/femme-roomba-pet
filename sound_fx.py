@@ -249,9 +249,19 @@ class GameAudioBank:
             return self.fallback_corner if event in ("corner", "cheers", "roulette_win", "achievement", "break") else self.fallback_bonk
         if len(pool) == 1:
             return pool[0]
-        last = self._last_picked.get(event)
-        candidates = [p for p in pool if p != last] if last in pool else pool
-        chosen = random.choice(candidates)
+        bags = getattr(self, "_bags", None)
+        if bags is None:
+            bags = {}
+            self._bags = bags
+        bag = bags.get(event)
+        if not bag:
+            bag = list(pool)
+            random.shuffle(bag)
+            last = self._last_picked.get(event)
+            if last and len(bag) > 1 and bag[-1] == last:
+                bag[0], bag[-1] = bag[-1], bag[0]
+            bags[event] = bag
+        chosen = bag.pop()
         self._last_picked[event] = chosen
         return chosen
 

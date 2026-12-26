@@ -185,6 +185,26 @@
     {
       "en": "You look so cute when you're debugging... don't forget to look at me too, okay?",
       "vi": "Lúc anh debug trông dễ thương ghê... nhưng đừng quên nhìn em nữa đấy nhé?"
+    },
+    {
+      "en": "One bug fixed, two more spawn... kind of like my clones, right Darling?",
+      "vi": "Sửa được 1 bug lại đẻ ra 2 bug... nghe giống mấy bản sao của em quá ha Darling?"
+    },
+    {
+      "en": "Commit your code before I accidentally sit on your keyboard~",
+      "vi": "Commit code nhanh đi trước khi em lỡ ngồi lên bàn phím của anh đấy~"
+    },
+    {
+      "en": "Who needs rubber duck debugging when you have a demon on your taskbar?",
+      "vi": "Cần gì vịt cao su để debug khi anh có hẳn một ác ma trên taskbar rồi?"
+    },
+    {
+      "en": "Refactor later, drink with me now! ...Okay fine, finish that function first.",
+      "vi": "Refactor để sau đi, nhậu với em trước nào! ...Thôi được, viết nốt hàm đó đã."
+    },
+    {
+      "en": "That variable name is cursed, Darling. Even Hell wouldn't approve it~",
+      "vi": "Đặt tên biến kiểu gì ma ám thế Darling? Dưới Địa Ngục cũng không duyệt nổi đâu~"
     }
   ],
   "ctx_music": [
@@ -195,6 +215,30 @@
     {
       "en": "This track goes great with a strong glass of Hell's finest!",
       "vi": "Bài này mà nhâm nhi thêm ly rượu mạnh nhất Địa Ngục thì hết sảy!"
+    },
+    {
+      "en": "Good taste, Darling! Put this on loop and let's vibe forever~",
+      "vi": "Gu nhạc đỉnh đấy Darling! Bật lặp lại bài này rồi chill mãi với em đi~"
+    },
+    {
+      "en": "My roomba is vibing to the bass right now! Can you feel it?",
+      "vi": "Con roomba của em đang rung theo tiếng bass luôn rồi nè! Anh thấy không?"
+    },
+    {
+      "en": "Play something louder! A bar isn't a real bar without loud music!",
+      "vi": "Bật bài nào sung hơn nữa đi! Quán bar mà nhạc nhỏ thì còn gì vui!"
+    },
+    {
+      "en": "If this song ends, you owe me a shot. That's the rule~",
+      "vi": "Hết bài này là anh nợ em một ly đấy. Luật nó thế rồi~"
+    },
+    {
+      "en": "Hmm-hmm-hmmm~ See? Even I can hum along with your playlist!",
+      "vi": "Hừm-hừm-hừm~ Thấy chưa? Em cũng ngân nga theo playlist của anh được nè!"
+    },
+    {
+      "en": "Listening to music without inviting me to dance? Rude, Darling~",
+      "vi": "Nghe nhạc mà không mời em nhảy cùng à? Hơi bị vô tâm đấy Darling~"
     }
   ],
   "ctx_video": [
@@ -205,6 +249,30 @@
     {
       "en": "Is that show more interesting than me, Darling? ...Just checking~",
       "vi": "Cái đó hay hơn cả em cơ à, Darling? ...Em hỏi thăm nhẹ vậy thôi~"
+    },
+    {
+      "en": "Wait, rewind that part! I was blinking and missed it!",
+      "vi": "Khoan, tua lại đoạn vừa rồi đi! Em vừa chớp mắt cái là lỡ mất rồi!"
+    },
+    {
+      "en": "Popcorn? Boring! Grab a shot glass and let's make a drinking game out of this!",
+      "vi": "Bắp rang bơ á? Chán phèo! Lấy ly rượu ra chơi trò xem video uống phạt đi!"
+    },
+    {
+      "en": "Ooh, plot twist! ...Wait, I have no idea what's happening, I was just staring at you.",
+      "vi": "Ồ, quay xe kìa! ...Ủa thật ra em chẳng hiểu gì đâu, nãy giờ toàn nhìn anh thôi."
+    },
+    {
+      "en": "Just one more video, right? That's what you said five videos ago, Darling~",
+      "vi": "Xem nốt một video thôi đúng không? Năm video trước anh cũng nói y hệt thế đấy~"
+    },
+    {
+      "en": "Shhh, I'll stay super quiet on the taskbar... unless you want a drink!",
+      "vi": "Suỵt, em sẽ nằm im ru trên taskbar xem cùng... trừ khi anh muốn làm một ly!"
+    },
+    {
+      "en": "Autoplay is dangerous, Darling. Almost as dangerous as me~",
+      "vi": "Cái nút tự phát nguy hiểm lắm đấy Darling. Gần bằng em luôn rồi~"
     }
   ],
   "ctx_chat": [
@@ -215,6 +283,30 @@
     {
       "en": "Don't leave me on read~ I'm literally right here on your screen!",
       "vi": "Đừng có seen em nhé~ Em đang ở ngay trên màn hình anh đây này!"
+    },
+    {
+      "en": "Ooh, spicy gossip? Read it out loud so I can hear too!",
+      "vi": "Ồ, có drama gì hóng được à? Đọc to lên cho em hóng với đi!"
+    },
+    {
+      "en": "Typing so fast! Are you bragging about me to your friends?",
+      "vi": "Gõ nhanh thế! Có phải anh đang khoe em với bạn bè không đấy?"
+    },
+    {
+      "en": "Send them a sticker of me! ...Wait, you DO have stickers of me, right?",
+      "vi": "Gửi cho họ sticker của em đi! ...Khoan, anh CÓ lưu sticker của em mà đúng không?"
+    },
+    {
+      "en": "Reply to them quick and come back to me, okay Darling?",
+      "vi": "Trả lời họ lẹ lên rồi quay lại chơi với em đấy nhé Darling?"
+    },
+    {
+      "en": "Ping! Ping! Every notification steals your eyes from me—not fair!",
+      "vi": "Ting! Ting! Mỗi cái thông báo lại cướp mất ánh nhìn của anh khỏi em—chơi ăn gian!"
+    },
+    {
+      "en": "If they invite you out tonight, tell them you already have a date at my bar~",
+      "vi": "Nếu họ rủ đi chơi tối nay thì bảo anh có hẹn ở quán bar của em rồi nhé~"
     }
   ],
   "ctx_gaming": [
@@ -225,6 +317,30 @@
     {
       "en": "Win this round for me, Darling! Or I'm haunting your taskbar~",
       "vi": "Thắng ván này cho em xem nào Darling! Không là em ám taskbar luôn đấy~"
+    },
+    {
+      "en": "Nice move! Keep carrying and I'll pour you the victory drink!",
+      "vi": "Pha xử lý đỉnh đấy! Gánh team tiếp đi rồi em rót ly ăn mừng cho!"
+    },
+    {
+      "en": "Don't tilt, Darling! Take a deep breath... or take a shot with me!",
+      "vi": "Đừng cay cú nhé Darling! Hít thở sâu vào... hoặc làm một ly với em cho hạ hỏa!"
+    },
+    {
+      "en": "I'm your lucky charm on the taskbar! Buffing your crit rate by 100%~",
+      "vi": "Em là bùa may mắn trên taskbar của anh đấy! Buff thêm 100% tỷ lệ chí mạng nhé~"
+    },
+    {
+      "en": "If your teammates throw, blame the demon sitting on your screen. Hehe~",
+      "vi": "Đồng đội mà tạ thì cứ đổ tại con ác ma ngồi trên màn hình đi. Hehe~"
+    },
+    {
+      "en": "Focus! Eyes on the boss! ...And a tiny glance at me when you respawn~",
+      "vi": "Tập trung nào! Nhìn con boss kìa! ...Rồi lúc hồi sinh nhớ liếc sang em một cái nhé~"
+    },
+    {
+      "en": "GG! Win or lose, you're still coming back to my bar afterward, right?",
+      "vi": "GG! Thắng hay thua thì lát nữa anh vẫn quay lại quán bar của em đúng không?"
     }
   ],
   "tod_morning": [
