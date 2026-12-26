@@ -1972,6 +1972,7 @@ class TaskbarRoombaApp:
         self.corner_confetti = True
         self.quotes_enabled = True
         self.quotes_lang = "en"  # "vi" | "en"
+        self.ui_lang = "vi"  # "vi" | "en"
         self.character_mode = "femme"  # "femme" | "darling"
         self.roulette_on_click = True
         self.roulette_chance = 0.15
@@ -3210,6 +3211,7 @@ class TaskbarRoombaApp:
         self.click_var = tk.BooleanVar(value=self.click_enabled)
         self.quotes_var = tk.BooleanVar(value=self.quotes_enabled)
         self.quotes_lang_var = tk.StringVar(value=self.quotes_lang)
+        self.ui_lang_var = tk.StringVar(value=self.ui_lang)
         self.idle_var = tk.BooleanVar(value=self.idle_enabled)
         self.idle_freq_var = tk.StringVar(value=self.idle_freq)
         self.puke_var = tk.BooleanVar(value=self.include_puke)
@@ -3226,59 +3228,73 @@ class TaskbarRoombaApp:
 
         # Compact right-click menu with only frequently used quick actions
         self.menu = tk.Menu(self.root, tearoff=0)
+        self._populate_context_menu()
+
+    def _populate_context_menu(self) -> None:
+        self.menu.delete(0, "end")
+        en = self.ui_lang == "en"
         self.menu.add_command(
-            label="⚙  Cài đặt (Settings)...", command=self.open_settings_window
+            label="⚙  Settings..." if en else "⚙  Cài đặt (Settings)...",
+            command=self.open_settings_window,
         )
         self.menu.add_separator()
         self.menu.add_command(
-            label="🥃  Chơi Shot Roulette (2 ly)", command=self.open_shot_roulette
+            label="🥃  Shot Roulette (2 Glasses)" if en else "🥃  Chơi Shot Roulette (2 ly)",
+            command=self.open_shot_roulette,
         )
         self.menu.add_command(
-            label="🪙  Tung đồng xu (Sấp / Ngửa)", command=self.open_coin_toss
+            label="🪙  Coin Toss (Heads / Tails)" if en else "🪙  Tung đồng xu (Sấp / Ngửa)",
+            command=self.open_coin_toss,
         )
         self.menu.add_command(
-            label="🔔  Rung chuông gọi Femme", command=self.ring_bell
+            label="🔔  Ring Bell for Femme" if en else "🔔  Rung chuông gọi Femme",
+            command=self.ring_bell,
         )
         self.menu.add_command(
-            label="🍸  Thả ly rượu (Ctrl+Alt+D)", command=self.drop_drink
+            label="🍸  Drop Shot Glass (Ctrl+Alt+D)" if en else "🍸  Thả ly rượu (Ctrl+Alt+D)",
+            command=self.drop_drink,
         )
         self.menu.add_command(
-            label="🍷  Mời 1 ly rượu (+25% say)",
+            label="🍷  Serve Liquor (+25% Drunk)" if en else "🍷  Mời 1 ly rượu (+25% say)",
             command=lambda: self.serve_drink(alcohol=True),
         )
         self.menu.add_command(
-            label="💧  Uống nước giải say (-25% say)",
+            label="💧  Serve Water (-25% Drunk)" if en else "💧  Uống nước giải say (-25% say)",
             command=lambda: self.serve_drink(alcohol=False),
         )
         self.menu.add_command(
-            label="🎯  Rình bắt trỏ chuột ngay!", command=self.trigger_cursor_ambush
+            label="🎯  Ambush Cursor Now!" if en else "🎯  Rình bắt trỏ chuột ngay!",
+            command=self.trigger_cursor_ambush,
         )
         self.menu.add_checkbutton(
-            label="🎯  Tự động rình bắt chuột",
+            label="🎯  Auto Cursor Ambush" if en else "🎯  Tự động rình bắt chuột",
             variable=self.ambush_var,
             command=self.toggle_ambush_enabled,
         )
         self.menu.add_checkbutton(
-            label="⏹  Dừng ở frame cuối clip",
+            label="⏹  Hold Last Frame of Clips" if en else "⏹  Dừng ở frame cuối clip",
             variable=self.hold_last_frame_var,
             command=self.toggle_hold_last_frame,
         )
         self.menu.add_checkbutton(
-            label="🎵  Nhảy theo nhạc",
+            label="🎵  Dance to Music" if en else "🎵  Nhảy theo nhạc",
             variable=self.audio_bounce_var,
             command=self.toggle_audio_bounce,
         )
         self.menu.add_separator()
         self.menu.add_command(
-            label="⏯  Tạm dừng / Tiếp tục (Space)", command=self.toggle_pause
+            label="⏯  Pause / Resume (Space)" if en else "⏯  Tạm dừng / Tiếp tục (Space)",
+            command=self.toggle_pause,
         )
         self.menu.add_checkbutton(
-            label="👻  Xuyên chuột (Ctrl+Alt+R)",
+            label="👻  Click-Through (Ctrl+Alt+R)" if en else "👻  Xuyên chuột (Ctrl+Alt+R)",
             variable=self.click_through_var,
             command=lambda: self.toggle_click_through(notify_tray=True),
         )
         self.menu.add_separator()
-        self.menu.add_command(label="🚪  Thoát", command=self.quit_app)
+        self.menu.add_command(
+            label="🚪  Quit" if en else "🚪  Thoát", command=self.quit_app
+        )
 
     def load_config(self) -> None:
         if not os.path.isfile(self.config_path):
@@ -3342,6 +3358,9 @@ class TaskbarRoombaApp:
         ql = data.get("quotes_lang")
         if ql in ("vi", "en", "jp"):
             self.quotes_lang = ql
+        ul = data.get("ui_lang")
+        if ul in ("vi", "en"):
+            self.ui_lang = ul
         cm = data.get("character_mode")
         if cm in ("femme", "darling"):
             self.character_mode = cm
@@ -3413,6 +3432,7 @@ class TaskbarRoombaApp:
             "corner_confetti": self.corner_confetti,
             "quotes_enabled": self.quotes_enabled,
             "quotes_lang": self.quotes_lang,
+            "ui_lang": self.ui_lang,
             "character_mode": self.character_mode,
             "roulette_on_click": self.roulette_on_click,
             "roulette_streak": self.roulette_streak,
@@ -3476,6 +3496,7 @@ class TaskbarRoombaApp:
         self.click_var.set(self.click_enabled)
         self.quotes_var.set(self.quotes_enabled)
         self.quotes_lang_var.set(self.quotes_lang)
+        self.ui_lang_var.set(self.ui_lang)
         self.char_var.set(self.character_mode)
         self.roulette_on_click_var.set(self.roulette_on_click)
         self.drunk_var.set(self.drunk_enabled)
@@ -3857,6 +3878,13 @@ class TaskbarRoombaApp:
         self._quote_bags.clear()
         self.save_config()
 
+    def set_ui_lang(self, lang: str) -> None:
+        self.ui_lang = lang if lang in ("vi", "en") else "vi"
+        self.ui_lang_var.set(self.ui_lang)
+        if hasattr(self, "menu"):
+            self._populate_context_menu()
+        self.save_config()
+
     def toggle_roulette_on_click(self) -> None:
         self.roulette_on_click = self.roulette_on_click_var.get()
         self.save_config()
@@ -4012,6 +4040,7 @@ class TaskbarRoombaApp:
         self.corner_confetti = True
         self.quotes_enabled = True
         self.quotes_lang = "en"
+        self.ui_lang = "vi"
         self.character_mode = "femme"
         self.roulette_on_click = True
         self.drunk_enabled = True

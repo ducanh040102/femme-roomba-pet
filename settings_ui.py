@@ -52,14 +52,33 @@ def _apply_dark_titlebar(win: tk.Toplevel) -> None:
 class SettingsWindow:
     """Tabbed gothic-bar Settings window inspired by PUKEY GODDESS: SHOT TRICK."""
 
-    TABS: List[Tuple[str, str]] = [
-        ("movement", "✦  Di chuyển"),
-        ("character", "✦  Nhân vật & Vui"),
-        ("interact", "✦  Tương tác"),
-        ("audio", "✦  Âm thanh & Nhạc"),
-        ("achievements", "✦  Thành tựu"),
-        ("system", "✦  Hệ thống"),
+    TABS: List[Tuple[str, str, str]] = [
+        ("movement", "✦  Di chuyển", "✦  Movement"),
+        ("character", "✦  Nhân vật & Vui", "✦  Character & Fun"),
+        ("interact", "✦  Tương tác", "✦  Interactions"),
+        ("audio", "✦  Âm thanh & Nhạc", "✦  Audio & Music"),
+        ("achievements", "✦  Thành tựu", "✦  Achievements"),
+        ("system", "✦  Hệ thống", "✦  System"),
     ]
+
+    def _t(self, vi: str, en: str) -> str:
+        return en if getattr(self.app, "ui_lang", "vi") == "en" else vi
+
+    def _set_ui_lang(self, lang: str) -> None:
+        self._play_ui_click()
+        if hasattr(self.app, "set_ui_lang"):
+            self.app.set_ui_lang(lang)
+        self._rebuild_all()
+
+    def _rebuild_all(self) -> None:
+        if self.closed:
+            return
+        self.win.title(self._t("PUKEY GODDESS // Cài đặt Femme Soule", "PUKEY GODDESS // Femme Soule Settings"))
+        for w in self.outer.winfo_children():
+            w.destroy()
+        self._tab_buttons.clear()
+        self._build_chrome()
+        self.select_tab(self.active_tab, play_sound=False)
 
     def __init__(
         self, app, on_close: Callable[[], None] | None = None, initial_tab: str = "movement"
@@ -73,7 +92,7 @@ class SettingsWindow:
         self._refresh_job: str | None = None
 
         self.win = tk.Toplevel(app.root)
-        self.win.title("PUKEY GODDESS // Cài đặt Femme Soule")
+        self.win.title(self._t("PUKEY GODDESS // Cài đặt Femme Soule", "PUKEY GODDESS // Femme Soule Settings"))
         self.win.configure(bg=BG_OUTER)
         self.win.attributes("-topmost", True)
         self.win.resizable(True, True)
@@ -97,14 +116,21 @@ class SettingsWindow:
         _apply_dark_titlebar(self.win)
 
         # Outer gothic double-border container
-        outer = tk.Frame(
+        self.outer = tk.Frame(
             self.win,
             bg=BG_PANEL,
             highlightthickness=2,
             highlightbackground=BORDER_GOTHIC,
         )
-        outer.pack(fill="both", expand=True, padx=8, pady=8)
+        self.outer.pack(fill="both", expand=True, padx=8, pady=8)
 
+        self._build_chrome()
+        self.win.bind("<MouseWheel>", self._on_mousewheel)
+        self.select_tab(self.active_tab, play_sound=False)
+        self._schedule_status_refresh()
+
+    def _build_chrome(self) -> None:
+        outer = self.outer
         self._build_header(outer)
 
         # Middle split: Left Sidebar + Right Scrollable Content
@@ -151,11 +177,7 @@ class SettingsWindow:
             "<Configure>",
             lambda e: self.canvas.itemconfigure(self.inner_id, width=e.width),
         )
-        self.win.bind("<MouseWheel>", self._on_mousewheel)
-
         self._build_footer(outer)
-        self.select_tab(self.active_tab, play_sound=False)
-        self._schedule_status_refresh()
 
     # --- UI Sound Helpers ---
     def _play_ui_click(self, important: bool = False) -> None:
@@ -209,16 +231,36 @@ class SettingsWindow:
             fg=TEXT_SUB,
         ).pack(anchor="w")
 
-        # 1-click Presets bar on right side of header
+        # 1-click Presets + UI Language switcher on right side of header
         preset_col = tk.Frame(hdr, bg=BG_OUTER)
         preset_col.pack(side="right")
+        top_r = tk.Frame(preset_col, bg=BG_OUTER)
+        top_r.pack(anchor="e", pady=(0, 3))
         tk.Label(
-            preset_col,
-            text="PRESET NHANH",
+            top_r,
+            text=self._t("PRESET NHANH", "QUICK PRESETS"),
             font=("Segoe UI", 7, "bold"),
             bg=BG_OUTER,
             fg=TEXT_GOLD,
-        ).pack(anchor="e", pady=(0, 3))
+        ).pack(side="left", padx=(0, 8))
+        cur_lang = getattr(self.app, "ui_lang", "vi")
+        for code, lbl in [("vi", "VI"), ("en", "EN")]:
+            active = cur_lang == code
+            tk.Button(
+                top_r,
+                text=lbl,
+                font=("Segoe UI", 7, "bold"),
+                bg=ACCENT if active else BG_BTN,
+                fg="#FFFFFF" if active else TEXT_SUB,
+                activebackground=ACCENT_HOVER,
+                activeforeground="#FFFFFF",
+                relief="flat",
+                bd=0,
+                padx=6,
+                pady=1,
+                cursor="hand2",
+                command=lambda c=code: self._set_ui_lang(c),
+            ).pack(side="left", padx=1)
         p_row = tk.Frame(preset_col, bg=BG_OUTER)
         p_row.pack(anchor="e")
         for lbl, pid in [
@@ -250,17 +292,17 @@ class SettingsWindow:
     def _build_sidebar(self) -> None:
         tk.Label(
             self.sidebar,
-            text="━━  DANH MỤC  ━━",
+            text=self._t("━━  DANH MỤC  ━━", "━━  CATEGORIES  ━━"),
             font=("Segoe UI", 8, "bold"),
             bg=BG_SIDEBAR,
             fg=TEXT_GOLD,
             pady=6,
         ).pack(fill="x")
 
-        for key, label in self.TABS:
+        for key, label_vi, label_en in self.TABS:
             btn = tk.Button(
                 self.sidebar,
-                text=label,
+                text=self._t(label_vi, label_en),
                 anchor="w",
                 font=("Segoe UI", 9, "bold"),
                 bg=BG_SIDEBAR,
@@ -283,9 +325,9 @@ class SettingsWindow:
         )
         for text, cmd in [
             ("🥃  Shot Roulette", lambda: (self._play_ui_click(), self.app.open_shot_roulette())),
-            ("🪙  Tung đồng xu", lambda: (self._play_ui_click(), self.app.open_coin_toss())),
-            ("🔔  Rung chuông gọi", lambda: (self._play_ui_click(), self.app.ring_bell())),
-            ("🍸  Thả ly rượu", lambda: (self._play_ui_click(), self.app.drop_drink())),
+            (self._t("🪙  Tung đồng xu", "🪙  Coin Toss"), lambda: (self._play_ui_click(), self.app.open_coin_toss())),
+            (self._t("🔔  Rung chuông gọi", "🔔  Ring Bell"), lambda: (self._play_ui_click(), self.app.ring_bell())),
+            (self._t("🍸  Thả ly rượu", "🍸  Drop Drink"), lambda: (self._play_ui_click(), self.app.drop_drink())),
         ]:
             tk.Button(
                 self.sidebar,
@@ -319,9 +361,9 @@ class SettingsWindow:
         self.status_lbl.pack(side="left")
 
         for txt, bg, cmd in [
-            ("Đóng", ACCENT, self.close),
-            ("Mặc định", BG_BTN, self._reset_defaults),
-            ("Đưa về cạnh", BG_BTN, lambda: (self._play_ui_click(), self.app.snap_all())),
+            (self._t("Đóng", "Close"), ACCENT, self.close),
+            (self._t("Mặc định", "Defaults"), BG_BTN, self._reset_defaults),
+            (self._t("Đưa về cạnh", "Snap to Edge"), BG_BTN, lambda: (self._play_ui_click(), self.app.snap_all())),
         ]:
             tk.Button(
                 foot,
@@ -343,16 +385,16 @@ class SettingsWindow:
         if self.closed:
             return
         try:
-            pomo_txt = "Tắt"
+            pomo_txt = self._t("Tắt", "Off")
             if self.app.pomodoro_enabled:
                 import time
                 rem = max(0, int(round(self.app.next_break_at - time.monotonic())))
                 mm, ss = divmod(rem, 60)
                 pomo_txt = f"{mm:02d}:{ss:02d}"
             txt = (
-                f"Độ say: {self.app.drunk_level}%   •   "
+                f"{self._t('Độ say', 'Drunk')}: {self.app.drunk_level}%   •   "
                 f"Pomodoro: {pomo_txt}   •   "
-                f"Clone: {len(self.app.clones)}"
+                f"{self._t('Clone', 'Clones')}: {len(self.app.clones)}"
             )
             self.status_lbl.configure(text=txt)
             self._refresh_job = self.win.after(1000, self._schedule_status_refresh)
@@ -679,308 +721,333 @@ class SettingsWindow:
 
     def _render_movement_tab(self) -> None:
         app = self.app
-        self._section_title("Chế độ di chuyển")
+        t = self._t
+        self._section_title(t("Chế độ di chuyển", "Movement Mode"))
         self._toggle_row(
-            "Chạy tự động",
-            "Tắt để giữ Femme đứng yên tại chỗ",
+            t("Chạy tự động", "Auto Move"),
+            t("Tắt để giữ Femme đứng yên tại chỗ", "Turn off to keep Femme stationary"),
             lambda: app.moving,
             lambda v: self._set_var_and_call(app.moving_var, v, app.toggle_moving),
         )
         self._choice_row(
-            "Vùng di chuyển",
-            "Chọn cạnh màn hình, đậu trên cửa sổ hoặc bay tự do",
+            t("Vùng di chuyển", "Movement Area"),
+            t("Chọn cạnh màn hình, đậu trên cửa sổ hoặc bay tự do", "Choose a screen edge, window perch, or free-roam mode"),
             [
-                ("Dưới (Taskbar)", "bottom"),
-                ("Trên", "top"),
-                ("Trái", "left"),
-                ("Phải", "right"),
-                ("Vòng 4 cạnh", "perimeter"),
-                ("Đậu cửa sổ", "window_perch"),
-                ("Nảy kiểu DVD", "dvd"),
-                ("Theo trỏ chuột", "follow_mouse"),
+                (t("Dưới (Taskbar)", "Bottom (Taskbar)"), "bottom"),
+                (t("Trên", "Top"), "top"),
+                (t("Trái", "Left"), "left"),
+                (t("Phải", "Right"), "right"),
+                (t("Vòng 4 cạnh", "4-Edge Loop"), "perimeter"),
+                (t("Đậu cửa sổ", "Window Perch"), "window_perch"),
+                (t("Nảy kiểu DVD", "DVD Bounce"), "dvd"),
+                (t("Theo trỏ chuột", "Follow Mouse"), "follow_mouse"),
             ],
             lambda: app.edge_mode,
             lambda m: app.set_edge_mode(str(m)),
             per_row=4,
         )
         self._choice_row(
-            "Hướng trượt",
-            "Hướng di chuyển dọc theo cạnh màn hình",
+            t("Hướng trượt", "Slide Direction"),
+            t("Hướng di chuyển dọc theo cạnh màn hình", "Direction of movement along the screen edge"),
             [
-                ("Phải → Trái (KĐH)", "cw"),
-                ("Trái → Phải (Ngược)", "ccw"),
-                ("Bật qua lại 2 đầu", "bounce"),
+                (t("Phải → Trái (KĐH)", "Right → Left (CW)"), "cw"),
+                (t("Trái → Phải (Ngược)", "Left → Right (CCW)"), "ccw"),
+                (t("Bật qua lại 2 đầu", "Bounce Back & Forth"), "bounce"),
             ],
             lambda: app.slide_dir,
             lambda d: app.set_slide_dir(str(d)),
             per_row=3,
         )
 
-        self._section_title("Tốc độ & Kích thước")
+        self._section_title(t("Tốc độ & Kích thước", "Speed & Size"))
         self._choice_row(
-            "Tốc độ trượt",
+            t("Tốc độ trượt", "Slide Speed"),
             "",
-            [("Chậm (0.5)", 0.5), ("Vừa (1)", 1), ("Nhanh (2)", 2), ("Siêu nhanh (4)", 4)],
+            [
+                (t("Chậm (0.5)", "Slow (0.5)"), 0.5),
+                (t("Vừa (1)", "Normal (1)"), 1),
+                (t("Nhanh (2)", "Fast (2)"), 2),
+                (t("Siêu nhanh (4)", "Turbo (4)"), 4),
+            ],
             lambda: app.speed_px_per_tick,
             lambda s: app.set_speed(float(s)),
             per_row=4,
         )
         self._choice_row(
-            "Kích thước nhân vật",
+            t("Kích thước nhân vật", "Character Size"),
             "",
             [
-                ("Nhỏ (80px)", 80),
-                ("Gốc (112px)", 112),
-                ("Vừa (140px)", 140),
-                ("Lớn (200px)", 200),
-                ("Rất lớn (260px)", 260),
+                (t("Nhỏ (80px)", "Small (80px)"), 80),
+                (t("Gốc (112px)", "Default (112px)"), 112),
+                (t("Vừa (140px)", "Medium (140px)"), 140),
+                (t("Lớn (200px)", "Large (200px)"), 200),
+                (t("Rất lớn (260px)", "XL (260px)"), 260),
             ],
             lambda: app.target_height,
             lambda h: app.set_size(int(h)),
             per_row=5,
         )
 
-        self._section_title("Hiển thị & Đa màn hình")
+        self._section_title(t("Hiển thị & Đa màn hình", "Display & Multi-Monitor"))
         mon_cnt = win_utils.get_monitor_count()
         self._toggle_row(
-            f"Đa màn hình — trượt xuyên màn ({mon_cnt} màn)",
-            "Tắt nếu bạn chỉ muốn Femme chạy trên màn hình chính",
+            t(f"Đa màn hình — trượt xuyên màn ({mon_cnt} màn)", f"Multi-monitor — slide across screens ({mon_cnt} monitors)"),
+            t("Tắt nếu bạn chỉ muốn Femme chạy trên màn hình chính", "Turn off to keep Femme on your primary monitor"),
             lambda: app.multi_monitor,
             lambda v: self._set_var_and_call(app.multi_mon_var, v, app.toggle_multi_monitor),
         )
         self._toggle_row(
-            "Xoay nhân vật theo cạnh màn hình",
-            "Tự xoay người khi bò lên cạnh trái, phải hoặc trên",
+            t("Xoay nhân vật theo cạnh màn hình", "Rotate Character to Screen Edge"),
+            t("Tự xoay người khi bò lên cạnh trái, phải hoặc trên", "Automatically rotate when crawling along left, right, or top edges"),
             lambda: app.rotate_to_edge,
             lambda v: self._set_var_and_call(app.rotate_var, v, app.toggle_rotate_to_edge),
         )
         self._toggle_row(
-            "Lật hướng khi đổi chiều",
-            "Lật mặt nhân vật theo hướng di chuyển",
+            t("Lật hướng khi đổi chiều", "Flip Sprite on Reverse"),
+            t("Lật mặt nhân vật theo hướng di chuyển", "Mirror character to face the direction of movement"),
             lambda: app.flip_on_reverse,
             lambda v: self._set_var_and_call(app.flip_var, v, app.toggle_flip),
         )
 
     def _render_character_tab(self) -> None:
         app = self.app
-        self._section_title("Nhân vật")
+        t = self._t
+        self._section_title(t("Nhân vật", "Character"))
         self._choice_row(
-            "Nhân vật chính",
-            "Đổi giữa Femme Soule và Darling",
+            t("Nhân vật chính", "Main Character"),
+            t("Đổi giữa Femme Soule và Darling", "Switch between Femme Soule and Darling"),
             [
                 ("Femme Soule", "femme"),
-                (f"Darling ({len(app.darling_catalog)} clip)", "darling"),
+                (t(f"Darling ({len(app.darling_catalog)} clip)", f"Darling ({len(app.darling_catalog)} clips)"), "darling"),
             ],
             lambda: app.character_mode,
             lambda m: app.set_character_mode(str(m)),
             per_row=2,
         )
         self._toggle_row(
-            "Gọi Darling đi cùng Femme!",
-            "Triệu hồi Darling chạy theo sau và cụng ly cùng Femme",
+            t("Gọi Darling đi cùng Femme!", "Summon Darling Companion"),
+            t("Triệu hồi Darling chạy theo sau và cụng ly cùng Femme", "Have Darling follow Femme and clink glasses together"),
             lambda: bool(app.darling_companion and app.darling_companion.alive),
             lambda v: self._set_var_and_call(app.darling_comp_var, v, app.toggle_darling_companion),
         )
         self._action_row(
-            "Ảnh nhân vật tùy chỉnh",
-            "Chọn ảnh GIF / WebP / PNG bất kỳ trên máy",
-            [("Chọn ảnh...", app.choose_new_image)],
+            t("Ảnh nhân vật tùy chỉnh", "Custom Character Image"),
+            t("Chọn ảnh GIF / WebP / PNG bất kỳ trên máy", "Pick any GIF / WebP / PNG sprite from your PC"),
+            [(t("Chọn ảnh...", "Browse..."), app.choose_new_image)],
         )
 
-        self._section_title("Quân đoàn bản sao (Clones)")
+        self._section_title(t("Quân đoàn bản sao (Clones)", "Clone Army"))
         self._action_row(
-            f"Bản sao hiện tại: {len(app.clones)} con",
-            "Đẻ thêm bản sao để mở tiệc trên desktop",
+            t(f"Bản sao hiện tại: {len(app.clones)} con", f"Active Clones: {len(app.clones)}"),
+            t("Đẻ thêm bản sao để mở tiệc trên desktop", "Spawn extra clones for a desktop party"),
             [
                 ("+1", lambda: (app.spawn_clones(1), self.select_tab("character", False))),
                 ("+5", lambda: (app.spawn_clones(5), self.select_tab("character", False))),
                 ("+10", lambda: (app.spawn_clones(10), self.select_tab("character", False))),
-                ("Xóa hết", lambda: (app.clear_clones(), self.select_tab("character", False))),
+                (t("Xóa hết", "Clear All"), lambda: (app.clear_clones(), self.select_tab("character", False))),
             ],
         )
         self._toggle_row(
-            "Clone Party (chạm nhau tự cụng ly)",
-            "Các bản sao đi ngang nhau sẽ cụng ly và nhảy lên vui vẻ",
+            t("Clone Party (chạm nhau tự cụng ly)", "Clone Party (Auto Cheers on Meet)"),
+            t("Các bản sao đi ngang nhau sẽ cụng ly và nhảy lên vui vẻ", "Clones clink glasses and cheer whenever they cross paths"),
             lambda: app.clone_party_enabled,
             lambda v: self._set_var_and_call(app.clone_party_var, v, app.toggle_clone_party),
         )
 
-        self._section_title("Độ say (Drunk Meter)")
+        self._section_title(t("Độ say (Drunk Meter)", "Drunk Meter"))
         self._toggle_row(
-            f"Hiệu ứng say rượu (Hiện tại: {app.drunk_level}%)",
-            "Femme sẽ rung mạnh như ngồi trên máy hút bụi khi say và nôn khi đạt 100%",
+            t(f"Hiệu ứng say rượu (Hiện tại: {app.drunk_level}%)", f"Drunk Effects (Current: {app.drunk_level}%)"),
+            t("Femme sẽ rung mạnh như ngồi trên máy hút bụi khi say và nôn khi đạt 100%", "Femme vibrates like sitting on a vacuum when tipsy and pukes at 100%"),
             lambda: app.drunk_enabled,
             lambda v: self._set_var_and_call(app.drunk_var, v, app.toggle_drunk_enabled),
         )
         self._action_row(
-            "Điều chỉnh độ say nhanh",
+            t("Điều chỉnh độ say nhanh", "Quick Drunk Controls"),
             "",
             [
-                ("Mời rượu (+25%)", lambda: (app.serve_drink(alcohol=True), self.select_tab("character", False))),
-                ("Uống nước (-25%)", lambda: (app.serve_drink(alcohol=False), self.select_tab("character", False))),
-                ("Giải rượu (0%)", lambda: (app.sober_up(), self.select_tab("character", False))),
+                (t("Mời rượu (+25%)", "Liquor (+25%)"), lambda: (app.serve_drink(alcohol=True), self.select_tab("character", False))),
+                (t("Uống nước (-25%)", "Water (-25%)"), lambda: (app.serve_drink(alcohol=False), self.select_tab("character", False))),
+                (t("Giải rượu (0%)", "Sober Up (0%)"), lambda: (app.sober_up(), self.select_tab("character", False))),
             ],
         )
 
-        self._section_title("Nhắc nghỉ (Pomodoro mini)")
+        self._section_title(t("Nhắc nghỉ (Pomodoro mini)", "Break Reminder (Mini Pomodoro)"))
         self._toggle_row(
-            "Bật nhắc nghỉ ngơi định kỳ",
-            "Femme sẽ cụng ly và nhắc bạn nghỉ mắt theo chu kỳ",
+            t("Bật nhắc nghỉ ngơi định kỳ", "Enable Periodic Break Reminders"),
+            t("Femme sẽ cụng ly và nhắc bạn nghỉ mắt theo chu kỳ", "Femme cheers and reminds you to rest your eyes on a timer"),
             lambda: app.pomodoro_enabled,
             lambda v: self._set_var_and_call(app.pomo_enabled_var, v, app.toggle_pomodoro),
         )
         self._choice_row(
-            "Chu kỳ nhắc nghỉ",
+            t("Chu kỳ nhắc nghỉ", "Reminder Interval"),
             "",
-            [("1p (Test)", 1), ("15p", 15), ("25p", 25), ("45p", 45), ("60p", 60)],
+            [
+                (t("1p (Test)", "1m (Test)"), 1),
+                (t("15p", "15m"), 15),
+                (t("25p", "25m"), 25),
+                (t("45p", "45m"), 45),
+                (t("60p", "60m"), 60),
+            ],
             lambda: app.pomodoro_minutes,
             lambda m: app.set_pomodoro_minutes(int(m)),
             per_row=5,
         )
         self._action_row(
-            "Thử nhắc nghỉ",
+            t("Thử nhắc nghỉ", "Test Break Reminder"),
             "",
-            [("Nhắc nghỉ ngay!", app.trigger_break_reminder)],
+            [(t("Nhắc nghỉ ngay!", "Remind Now!"), app.trigger_break_reminder)],
         )
 
     def _render_interact_tab(self) -> None:
         app = self.app
-        self._section_title("Phản ứng & Lời thoại")
+        t = self._t
+        self._section_title(t("Phản ứng & Lời thoại", "Reactions & Dialogue"))
         self._toggle_row(
-            f"Phản ứng khi di chuột vào ({len(app.hover_catalog)} clip)",
-            "Chuyển sang animation ngẫu nhiên khi trỏ chuột lên Femme",
+            t(f"Phản ứng khi di chuột vào ({len(app.hover_catalog)} clip)", f"Hover Reactions ({len(app.hover_catalog)} clips)"),
+            t("Chuyển sang animation ngẫu nhiên khi trỏ chuột lên Femme", "Play a random animation when hovering over Femme"),
             lambda: app.hover_enabled,
             lambda v: self._set_var_and_call(app.hover_var, v, app.toggle_hover_enabled),
         )
         self._toggle_row(
-            f"Phản ứng khi click ({len(app.click_catalog)} clip)",
-            "Chạy animation và phát giọng nói khi click vào Femme",
+            t(f"Phản ứng khi click ({len(app.click_catalog)} clip)", f"Click Reactions ({len(app.click_catalog)} clips)"),
+            t("Chạy animation và phát giọng nói khi click vào Femme", "Play animation and voice line when clicking Femme"),
             lambda: app.click_enabled,
             lambda v: self._set_var_and_call(app.click_var, v, app.toggle_click_enabled),
         )
         self._toggle_row(
-            "Hiện khung thoại khi tương tác",
-            "Bong bóng lời thoại kiểu truyện tranh bám theo Femme",
+            t("Hiện khung thoại khi tương tác", "Show Speech Bubbles"),
+            t("Bong bóng lời thoại kiểu truyện tranh bám theo Femme", "Comic-style dialogue bubble following Femme"),
             lambda: app.quotes_enabled,
             lambda v: self._set_var_and_call(app.quotes_var, v, app.toggle_quotes_enabled),
         )
         self._choice_row(
-            "Ngôn ngữ lời thoại (khớp 1:1 với Voice gốc)",
-            "Tiếng Anh & Tiếng Nhật hiển thị đúng 100% câu thoại game theo file voice đang phát",
-            [("English (khớp Voice)", "en"), ("日本語 (khớp Voice)", "jp"), ("Tiếng Việt", "vi")],
+            t("Ngôn ngữ lời thoại (khớp 1:1 với Voice gốc)", "Dialogue Language (Synced with Voice)"),
+            t("Tiếng Anh & Tiếng Nhật hiển thị đúng 100% câu thoại game theo file voice đang phát", "English & Japanese match the original game voice lines 1:1"),
+            [
+                (t("English (khớp Voice)", "English (Voice Sync)"), "en"),
+                (t("日本語 (khớp Voice)", "日本語 (Voice Sync)"), "jp"),
+                ("Tiếng Việt", "vi"),
+            ],
             lambda: app.quotes_lang,
             lambda c: app.set_quotes_lang(str(c)),
             per_row=3,
         )
         self._toggle_row(
-            "Tự hiện Shot Roulette (2 ly) khi hover/click",
-            "Thỉnh thoảng rủ bạn chơi trò đoán ly rượu",
+            t("Tự hiện Shot Roulette (2 ly) khi hover/click", "Auto-Trigger Shot Roulette on Hover/Click"),
+            t("Thỉnh thoảng rủ bạn chơi trò đoán ly rượu", "Occasionally invites you to a 2-glass mystery shot game"),
             lambda: app.roulette_on_click,
             lambda v: self._set_var_and_call(app.roulette_on_click_var, v, app.toggle_roulette_on_click),
         )
         self._toggle_row(
-            f"Bao gồm nhóm clip Puke ({len(app.puke_catalog)} clip)",
-            "Cho phép random ra các clip nôn trong lúc chơi bình thường",
+            t(f"Bao gồm nhóm clip Puke ({len(app.puke_catalog)} clip)", f"Include Puke Clips ({len(app.puke_catalog)} clips)"),
+            t("Cho phép random ra các clip nôn trong lúc chơi bình thường", "Allow puke clips in normal hover/click/idle rotations"),
             lambda: app.include_puke,
             lambda v: self._set_var_and_call(app.puke_var, v, app.toggle_include_puke),
         )
         self._toggle_row(
-            "Dừng ở frame cuối thay vì lặp lại clip",
-            "Phát 1 lần rồi giữ frame cuối phần thời gian còn lại (hover, click, idle, DVD, lắc)",
+            t("Dừng ở frame cuối thay vì lặp lại clip", "Hold Last Frame Instead of Looping"),
+            t("Phát 1 lần rồi giữ frame cuối phần thời gian còn lại (hover, click, idle, DVD, lắc)", "Play each clip once and hold the final frame for the remaining time"),
             lambda: app.hold_last_frame,
             lambda v: self._set_var_and_call(app.hold_last_frame_var, v, app.toggle_hold_last_frame),
         )
 
-        self._section_title("Hành vi tự động & Vật lý")
+        self._section_title(t("Hành vi tự động & Vật lý", "Behaviors & Physics"))
         self._toggle_row(
-            "Tự dừng làm trò ngẫu nhiên (Idle)",
+            t("Tự dừng làm trò ngẫu nhiên (Idle)", "Random Idle Animations"),
             "",
             lambda: app.idle_enabled,
             lambda v: self._set_var_and_call(app.idle_var, v, app.toggle_idle_enabled),
         )
         self._choice_row(
-            "Tần suất tự làm trò",
+            t("Tần suất tự làm trò", "Idle Frequency"),
             "",
-            [("Hay nghịch (4–9s)", "often"), ("Vừa (8–18s)", "medium"), ("Ít thôi (20–40s)", "rare")],
+            [
+                (t("Hay nghịch (4–9s)", "Often (4–9s)"), "often"),
+                (t("Vừa (8–18s)", "Medium (8–18s)"), "medium"),
+                (t("Ít thôi (20–40s)", "Rare (20–40s)"), "rare"),
+            ],
             lambda: app.idle_freq,
             lambda k: app.set_idle_range(str(k), {"often": (4.0, 9.0), "medium": (8.0, 18.0), "rare": (20.0, 40.0)}[str(k)]),
             per_row=3,
         )
         self._toggle_row(
-            "Ném có quán tính & lắc chóng mặt",
-            "Giữ chuột quăng Femme hoặc lắc mạnh cho chóng mặt rồi nôn",
+            t("Ném có quán tính & lắc chóng mặt", "Throw Physics & Shake-to-Dizzy"),
+            t("Giữ chuột quăng Femme hoặc lắc mạnh cho chóng mặt rồi nôn", "Drag and flick to throw Femme, or shake until dizzy"),
             lambda: app.physics_throw_enabled,
             lambda v: self._set_var_and_call(app.throw_var, v, app.toggle_throw_physics),
         )
         self._toggle_row(
-            "Ném đậu lên nóc cửa sổ đang mở",
-            "Khi ném Femme rơi trúng mép trên cửa sổ, cô ấy sẽ tự đáp lên đó",
+            t("Ném đậu lên nóc cửa sổ đang mở", "Throw-to-Perch on Open Windows"),
+            t("Khi ném Femme rơi trúng mép trên cửa sổ, cô ấy sẽ tự đáp lên đó", "Femme lands cleanly on window titlebars when thrown onto them"),
             lambda: app.throw_perch_enabled,
             lambda v: self._set_var_and_call(app.throw_perch_var, v, app.toggle_throw_perch),
         )
         self._toggle_row(
-            "Vỗ đầu (Headpat) thả tim",
-            "Rê chuột qua lại trên đầu Femme để thả tim bay và cười khúc khích",
+            t("Vỗ đầu (Headpat) thả tim", "Headpat Hearts"),
+            t("Rê chuột qua lại trên đầu Femme để thả tim bay và cười khúc khích", "Rub your cursor over Femme's head to spawn hearts and giggles"),
             lambda: app.headpat_enabled,
             lambda v: self._set_var_and_call(app.headpat_var, v, app.toggle_headpat),
         )
         self._toggle_row(
-            "Chế độ ngủ gật khi AFK (3 phút)",
-            "Tự nhắm mắt & hiện Zzz khi bạn không đụng chuột/phím",
+            t("Chế độ ngủ gật khi AFK (3 phút)", "AFK Sleepy Mode (3 min)"),
+            t("Tự nhắm mắt & hiện Zzz khi bạn không đụng chuột/phím", "Closes her eyes and shows Zzz when you are away"),
             lambda: app.sleepy_enabled,
             lambda v: self._set_var_and_call(app.sleepy_var, v, app.toggle_sleepy_mode),
         )
         self._action_row(
-            "Thử chế độ ngủ gật",
+            t("Thử chế độ ngủ gật", "Test Sleepy Mode"),
             "",
-            [("Ngủ gật ngay", app.enter_sleep_mode), ("Đánh thức", app.wake_up_from_sleep)],
+            [
+                (t("Ngủ gật ngay", "Sleep Now"), app.enter_sleep_mode),
+                (t("Đánh thức", "Wake Up"), app.wake_up_from_sleep),
+            ],
         )
         self._toggle_row(
-            "Phản ứng theo app đang mở (Code/Nhạc/Chat/Game)",
-            "Femme bình luận khi bạn chuyển sang VS Code, Spotify, Discord...",
+            t("Phản ứng theo app đang mở (Code/Nhạc/Chat/Game)", "App-Aware Reactions (Code/Music/Chat/Game)"),
+            t("Femme bình luận khi bạn chuyển sang VS Code, Spotify, Discord...", "Femme comments as you switch between coding, music, video, chat, or games"),
             lambda: app.context_aware_enabled,
             lambda v: self._set_var_and_call(app.context_var, v, app.toggle_context_aware),
         )
         self._toggle_row(
-            "Đổi clip theo cường độ nhạc đang phát",
-            "Tự nhảy theo âm lượng nhạc Windows (WASAPI)",
+            t("Đổi clip theo cường độ nhạc đang phát", "Dance to Playing Music"),
+            t("Tự nhảy theo âm lượng nhạc đang phát trên máy", "Automatically switches dance clips based on your music volume"),
             lambda: app.audio_bounce_enabled,
             lambda v: self._set_var_and_call(app.audio_bounce_var, v, app.toggle_audio_bounce),
         )
         self._toggle_row(
-            "Combo gõ phím cổ vũ (Typing Cheer)",
-            "Nhảy nhịp nhẹ theo tốc độ gõ và cụng ly + tung pháo giấy khi đạt mốc combo (50, 100, 200...)",
+            t("Combo gõ phím cổ vũ (Typing Cheer)", "Typing Cheer Combo"),
+            t("Nhảy nhịp nhẹ theo tốc độ gõ và cụng ly + tung pháo giấy khi đạt mốc combo (50, 100, 200...)", "Bounces to your typing cadence and celebrates with confetti & cheers at milestones"),
             lambda: app.typing_cheer_enabled,
             lambda v: self._set_var_and_call(app.typing_cheer_var, v, app.toggle_typing_cheer),
         )
         self._toggle_row(
-            "Thỉnh thoảng rình bắt trỏ chuột",
-            "Femme bất ngờ chạy tới ôm con trỏ chuột của bạn",
+            t("Thỉnh thoảng rình bắt trỏ chuột", "Occasional Cursor Ambush"),
+            t("Femme bất ngờ chạy tới bắt và kéo trộm con trỏ chuột của bạn", "Femme dashes over to grab and playfully haul your cursor away"),
             lambda: app.ambush_enabled,
             lambda v: self._set_var_and_call(app.ambush_var, v, app.toggle_ambush_enabled),
         )
         self._toggle_row(
-            "Chào theo giờ & nhắc ngủ đêm khuya",
+            t("Chào theo giờ & nhắc ngủ đêm khuya", "Time-of-Day Greetings & Late-Night Reminder"),
             "",
             lambda: app.time_of_day_enabled,
             lambda v: self._set_var_and_call(app.tod_var, v, app.toggle_tod_enabled),
         )
 
-        self._section_title("Hiệu ứng hình ảnh")
+        self._section_title(t("Hiệu ứng hình ảnh", "Visual Effects"))
         self._toggle_row(
-            "Pháo giấy & Cheers khi đập góc DVD",
+            t("Pháo giấy & Cheers khi đập góc DVD", "Confetti & Cheers on DVD Corner Hit"),
             "",
             lambda: app.corner_confetti,
             lambda v: self._set_var_and_call(app.confetti_var, v, app.toggle_corner_confetti),
         )
         self._toggle_row(
-            "Đổ bóng mềm dưới chân",
+            t("Đổ bóng mềm dưới chân", "Soft Ground Shadow"),
             "",
             lambda: app.shadow_enabled,
             lambda v: self._set_var_and_call(app.shadow_var, v, app.toggle_shadow_enabled),
         )
         self._toggle_row(
-            "Vệt sáng khi quăng & sao xoay khi lắc",
+            t("Vệt sáng khi quăng & sao xoay khi lắc", "Throw Sparkle Trail & Dizzy Stars"),
             "",
             lambda: app.throw_trail_enabled,
             lambda v: self._set_var_and_call(app.trail_var, v, app.toggle_throw_trail),
@@ -988,41 +1055,45 @@ class SettingsWindow:
 
     def _render_audio_tab(self) -> None:
         app = self.app
-        self._section_title("Âm thanh & Giọng nói")
+        t = self._t
+        self._section_title(t("Âm thanh & Giọng nói", "Audio & Voice"))
         self._toggle_row(
-            "Hiệu ứng âm thanh & Voice gốc của Femme Soule",
-            "Phát giọng nói và SFX gốc từ game khi click, ném, uống, nôn...",
+            t("Hiệu ứng âm thanh & Voice gốc của Femme Soule", "Sound Effects & Femme Soule Voice"),
+            t("Phát giọng nói và SFX gốc từ game khi click, ném, uống, nôn...", "Play original voice lines and SFX on click, throw, drink, puke..."),
             lambda: app.sfx_enabled,
             lambda v: self._set_var_and_call(app.sfx_var, v, app.toggle_sfx),
         )
         self._toggle_row(
-            "Phát nhạc nền (BGM loop)",
-            f"Đang chọn: {os.path.basename(app.music_path) if app.music_path else 'Mặc định (bgm010.mp3)'}",
+            t("Phát nhạc nền (BGM loop)", "Background Music (BGM Loop)"),
+            t(
+                f"Đang chọn: {os.path.basename(app.music_path) if app.music_path else 'Mặc định (bgm010.mp3)'}",
+                f"Selected: {os.path.basename(app.music_path) if app.music_path else 'Default (bgm010.mp3)'}",
+            ),
             lambda: app.music_enabled,
             lambda v: self._set_var_and_call(app.music_var, v, app.toggle_music),
         )
         self._action_row(
-            "Chọn file nhạc nền bên ngoài",
-            "Hỗ trợ .mp3, .wav, .wma",
-            [("Duyệt file...", lambda: (app.choose_music_file(), self.select_tab("audio", False)))],
+            t("Chọn file nhạc nền bên ngoài", "Choose External BGM File"),
+            t("Hỗ trợ .mp3, .wav, .wma", "Supports .mp3, .wav, .wma"),
+            [(t("Duyệt file...", "Browse..."), lambda: (app.choose_music_file(), self.select_tab("audio", False)))],
         )
 
-        self._section_title("Âm lượng độc lập (0% – 100%)")
+        self._section_title(t("Âm lượng độc lập (0% – 100%)", "Independent Volume (0% – 100%)"))
         self._slider_row(
-            "Âm lượng Voice (Giọng nói)",
-            "Chỉnh riêng giọng nói của Femme Soule",
+            t("Âm lượng Voice (Giọng nói)", "Voice Volume"),
+            t("Chỉnh riêng giọng nói của Femme Soule", "Adjust Femme Soule's voice volume"),
             lambda: app.voice_volume,
             lambda v: app.set_voice_volume(v),
         )
         self._slider_row(
-            "Âm lượng SFX (Hiệu ứng)",
-            "Chỉnh riêng tiếng va chạm, ly rượu, chuông, nút bấm...",
+            t("Âm lượng SFX (Hiệu ứng)", "SFX Volume"),
+            t("Chỉnh riêng tiếng va chạm, ly rượu, chuông, nút bấm...", "Adjust bonks, glasses, bell, and UI button sounds"),
             lambda: app.sfx_volume,
             lambda v: app.set_sfx_volume(v),
         )
         self._slider_row(
-            "Âm lượng BGM (Nhạc nền)",
-            "Áp dụng trực tiếp khi nhạc nền đang phát",
+            t("Âm lượng BGM (Nhạc nền)", "BGM Volume"),
+            t("Áp dụng trực tiếp khi nhạc nền đang phát", "Applies live while background music is playing"),
             lambda: app.bgm_volume,
             lambda v: app.set_bgm_volume(v),
         )
@@ -1030,7 +1101,7 @@ class SettingsWindow:
         # Built-in extracted BGM Jukebox!
         bgms = app.list_bgm_tracks()
         if bgms:
-            self._section_title(f"Jukebox nhạc nền gốc ({len(bgms)} bài)")
+            self._section_title(t(f"Jukebox nhạc nền gốc ({len(bgms)} bài)", f"Built-in BGM Jukebox ({len(bgms)} tracks)"))
             ctrl = tk.Frame(
                 self.inner,
                 bg=BG_ROW,
@@ -1043,7 +1114,7 @@ class SettingsWindow:
             cur_name = os.path.splitext(os.path.basename(app.music_path))[0] if app.music_path else "—"
             tk.Label(
                 ctrl,
-                text=("♪ Đang phát: " if app.music_enabled else "Đã chọn: ") + cur_name,
+                text=(t("♪ Đang phát: ", "♪ Playing: ") if app.music_enabled else t("Đã chọn: ", "Selected: ")) + cur_name,
                 font=("Segoe UI", 9, "bold"),
                 bg=BG_ROW,
                 fg=TEXT_GOLD if app.music_enabled else TEXT_SUB,
@@ -1054,18 +1125,19 @@ class SettingsWindow:
                 fn()
                 self.select_tab("audio", play_sound=False)
 
-            for lbl, fn in [
-                ("🔀 Ngẫu nhiên", app.shuffle_bgm),
-                ("⏭ Tiếp", app.next_bgm),
-                ("⏸ Dừng" if app.music_enabled else "▶ Phát", lambda: self._set_var_and_call(app.music_var, not app.music_enabled, app.toggle_music)),
-                ("⏮ Trước", app.prev_bgm),
+            play_lbl = t("⏸ Dừng", "⏸ Stop") if app.music_enabled else t("▶ Phát", "▶ Play")
+            for lbl, fn, is_play in [
+                (t("🔀 Ngẫu nhiên", "🔀 Shuffle"), app.shuffle_bgm, False),
+                (t("⏭ Tiếp", "⏭ Next"), app.next_bgm, False),
+                (play_lbl, lambda: self._set_var_and_call(app.music_var, not app.music_enabled, app.toggle_music), True),
+                (t("⏮ Trước", "⏮ Prev"), app.prev_bgm, False),
             ]:
                 tk.Button(
                     ctrl,
                     text=lbl,
                     font=("Segoe UI", 8, "bold"),
-                    bg=ACCENT if ("Dừng" in lbl or "Phát" in lbl) else BG_BTN,
-                    fg="#FFFFFF" if ("Dừng" in lbl or "Phát" in lbl) else TEXT_MAIN,
+                    bg=ACCENT if is_play else BG_BTN,
+                    fg="#FFFFFF" if is_play else TEXT_MAIN,
                     activebackground=ACCENT_HOVER,
                     activeforeground="#FFFFFF",
                     relief="flat",
@@ -1115,23 +1187,24 @@ class SettingsWindow:
 
     def _render_achievements_tab(self) -> None:
         app = self.app
+        t = self._t
         stats = app.stats
         unlocked = set(app.unlocked_achievements)
         total_ach = len(stats_ui.ACHIEVEMENTS)
         done_ach = sum(1 for a in stats_ui.ACHIEVEMENTS if a[0] in unlocked)
 
-        self._section_title(f"Thống kê trọn đời  ({done_ach}/{total_ach} huy hiệu)")
+        self._section_title(t(f"Thống kê trọn đời  ({done_ach}/{total_ach} huy hiệu)", f"Lifetime Stats  ({done_ach}/{total_ach} badges)"))
         grid = tk.Frame(self.inner, bg=BG_PANEL)
         grid.pack(fill="x", padx=14, pady=(2, 6))
         stat_cards = [
-            ("Quăng bay", stats.get("throws", 0)),
-            ("Lắc nôn", stats.get("shakes", 0)),
-            ("Thắng Roulette", stats.get("roulette_wins", 0)),
-            ("Kỷ lục chuỗi", app.roulette_best),
-            ("Đập góc DVD", stats.get("dvd_corners", 0)),
+            (t("Quăng bay", "Throws"), stats.get("throws", 0)),
+            (t("Lắc nôn", "Shakes"), stats.get("shakes", 0)),
+            (t("Thắng Roulette", "Roulette Wins"), stats.get("roulette_wins", 0)),
+            (t("Kỷ lục chuỗi", "Best Streak"), app.roulette_best),
+            (t("Đập góc DVD", "DVD Corners"), stats.get("dvd_corners", 0)),
             ("Pomodoro", stats.get("pomo_done", 0)),
-            ("Mời rượu", stats.get("drinks_served", 0)),
-            ("Chọc / Click", stats.get("clicks", 0)),
+            (t("Mời rượu", "Drinks Served"), stats.get("drinks_served", 0)),
+            (t("Chọc / Click", "Clicks"), stats.get("clicks", 0)),
         ]
         for idx, (lbl, val) in enumerate(stat_cards):
             r, c = divmod(idx, 4)
@@ -1152,7 +1225,7 @@ class SettingsWindow:
                 card, text=lbl, font=("Segoe UI", 8), fg=TEXT_SUB, bg=BG_ROW
             ).pack()
 
-        self._section_title("Danh sách thành tựu")
+        self._section_title(t("Danh sách thành tựu", "Achievements"))
         for aid, icon, title, desc, key, target in stats_ui.ACHIEVEMENTS:
             is_done = aid in unlocked
             cur = min(target, stats.get(key, 0))
@@ -1194,7 +1267,7 @@ class SettingsWindow:
                 fg=TEXT_SUB if is_done else OFF_FG,
             ).pack(anchor="w")
 
-            badge_txt = "✦ ĐÃ MỞ" if is_done else f"{cur}/{target}"
+            badge_txt = t("✦ ĐÃ MỞ", "✦ UNLOCKED") if is_done else f"{cur}/{target}"
             tk.Label(
                 row,
                 text=badge_txt,
@@ -1207,45 +1280,59 @@ class SettingsWindow:
 
     def _render_system_tab(self) -> None:
         app = self.app
-        self._section_title("Hệ thống & Tiện ích")
+        t = self._t
+        self._section_title(t("Ngôn ngữ giao diện", "Interface Language"))
+        self._choice_row(
+            t("Ngôn ngữ bảng Cài đặt & Menu nhanh", "Settings & Quick Menu Language"),
+            t("Chuyển đổi trực tiếp giữa Tiếng Việt và Tiếng Anh", "Switch live between Vietnamese and English"),
+            [("Tiếng Việt", "vi"), ("English", "en")],
+            lambda: getattr(app, "ui_lang", "vi"),
+            lambda lang: self._set_ui_lang(str(lang)),
+            per_row=2,
+        )
+
+        self._section_title(t("Hệ thống & Tiện ích", "System & Utilities"))
         self._toggle_row(
-            "Xuyên chuột (Click-through)",
-            "Click chuột xuyên qua Femme (tắt bằng Ctrl+Alt+R hoặc icon Tray)",
+            t("Xuyên chuột (Click-through)", "Click-Through (Ghost Mode)"),
+            t("Click chuột xuyên qua Femme (tắt bằng Ctrl+Alt+R hoặc icon Tray)", "Clicks pass right through Femme (toggle with Ctrl+Alt+R or Tray icon)"),
             lambda: app.click_through,
             lambda v: self._set_var_and_call(
                 app.click_through_var, v, lambda: app.toggle_click_through(notify_tray=True)
             ),
         )
         self._toggle_row(
-            "Tự ẩn khi xem full màn hình / chơi game",
-            "Tự động ẩn Femme khi có ứng dụng fullscreen",
+            t("Tự ẩn khi xem full màn hình / chơi game", "Auto-Hide for Fullscreen Apps & Games"),
+            t("Tự động ẩn Femme khi có ứng dụng fullscreen", "Automatically hides Femme during fullscreen videos or games"),
             lambda: app.auto_hide_fullscreen,
             lambda v: self._set_var_and_call(app.autohide_var, v, app.toggle_auto_hide_fullscreen),
         )
         self._toggle_row(
-            "Phím tắt toàn cục",
-            "Ctrl+Alt+R (xuyên chuột) • Ctrl+Alt+H (ẩn/hiện) • Ctrl+Alt+P (dừng) • Ctrl+Alt+D (thả ly)",
+            t("Phím tắt toàn cục", "Global Hotkeys"),
+            t(
+                "Ctrl+Alt+R (xuyên chuột) • Ctrl+Alt+H (ẩn/hiện) • Ctrl+Alt+P (dừng) • Ctrl+Alt+D (thả ly)",
+                "Ctrl+Alt+R (click-through) • Ctrl+Alt+H (hide/show) • Ctrl+Alt+P (pause) • Ctrl+Alt+D (drop shot)",
+            ),
             lambda: app.global_hotkeys_enabled,
             lambda v: self._set_var_and_call(app.hotkeys_var, v, app.toggle_global_hotkeys),
         )
         self._toggle_row(
-            "Tự khởi động cùng Windows",
-            "Tự mở Femme Soule mỗi khi đăng nhập Windows",
+            t("Tự khởi động cùng Windows", "Start with Windows"),
+            t("Tự mở Femme Soule mỗi khi đăng nhập Windows", "Launch Femme Soule automatically when signing into Windows"),
             lambda: win_utils.is_autostart_enabled(),
             lambda v: self._set_var_and_call(app.autostart_var, v, app.toggle_autostart),
         )
         self._toggle_row(
-            "Tự xóa nền ảnh (lọc màu theo góc ảnh)",
-            "Chỉ bật khi bạn tự chọn ảnh PNG/GIF chưa tách nền",
+            t("Tự xóa nền ảnh (lọc màu theo góc ảnh)", "Auto-Remove Sprite Background"),
+            t("Chỉ bật khi bạn tự chọn ảnh PNG/GIF chưa tách nền", "Enable only for custom PNG/GIF sprites with solid backgrounds"),
             lambda: app.remove_bg,
             lambda v: self._set_var_and_call(app.remove_bg_var, v, app.toggle_remove_bg),
         )
 
-        self._section_title("Dữ liệu & Khôi phục")
+        self._section_title(t("Dữ liệu & Khôi phục", "Data & Reset"))
         self._action_row(
-            "Khôi phục cài đặt mặc định",
-            "Đặt lại toàn bộ tùy chọn về cấu hình ban đầu",
-            [("Khôi phục mặc định", self._reset_defaults)],
+            t("Khôi phục cài đặt mặc định", "Reset to Default Settings"),
+            t("Đặt lại toàn bộ tùy chọn về cấu hình ban đầu", "Restore all options back to their initial defaults"),
+            [(t("Khôi phục mặc định", "Reset Defaults"), self._reset_defaults)],
         )
 
     def close(self) -> None:
