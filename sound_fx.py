@@ -320,6 +320,7 @@ class MusicPlayer:
     def __init__(self) -> None:
         self.playing_path: str | None = None
         self.volume: int = 70  # 0..100
+        self.paused: bool = False
 
     def set_volume(self, volume: int) -> None:
         self.volume = max(0, min(100, int(volume)))
@@ -342,9 +343,24 @@ class MusicPlayer:
         if rc_play != 0:
             _mci_cmd(f"play {MUSIC_ALIAS}")
         self.playing_path = path
+        self.paused = False
         return True
+
+    def pause(self) -> None:
+        if self.playing_path and not self.paused:
+            _mci_cmd(f"pause {MUSIC_ALIAS}")
+            self.paused = True
+
+    def resume(self) -> None:
+        if self.playing_path and self.paused:
+            _mci_cmd(f"setaudio {MUSIC_ALIAS} volume to {self.volume * 10}")
+            rc = _mci_cmd(f"resume {MUSIC_ALIAS}")
+            if rc != 0:
+                _mci_cmd(f"play {MUSIC_ALIAS} repeat")
+            self.paused = False
 
     def stop(self) -> None:
         _mci_cmd(f"stop {MUSIC_ALIAS}")
         _mci_cmd(f"close {MUSIC_ALIAS}")
         self.playing_path = None
+        self.paused = False

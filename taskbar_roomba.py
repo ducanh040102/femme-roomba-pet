@@ -47,6 +47,7 @@ VALID_MODES = (
     "window_perch",
 )
 VALID_DIRS = ("cw", "ccw", "bounce")
+VALID_AUDIO_MODES = ("normal", "pause_on_other_app", "mute")
 IDLE_RANGES = {
     "often": (4.0, 9.0),
     "medium": (8.0, 18.0),
@@ -2001,6 +2002,10 @@ class TaskbarRoombaApp:
         self.global_hotkeys_enabled = True
         self.context_aware_enabled = True
         self.audio_bounce_enabled = True
+        self.audio_mode = "normal"  # "normal" | "pause_on_other_app" | "mute"
+        self._other_app_audio_paused = False
+        self._other_app_audio_last_seen = 0.0
+        self._last_audio_mode_check_at = 0.0
         self.typing_cheer_enabled = True
         self.ambush_enabled = True
         self.time_of_day_enabled = True
@@ -2145,7 +2150,17 @@ class TaskbarRoombaApp:
             self.ground_shadow = fx_overlay.GroundShadow(self.root)
         self.main_pet.start_loops()
 
-        if self.music_enabled and self.music_path and os.path.isfile(self.music_path):
+        if self.audio_mode == "pause_on_other_app":
+            if self.audio_meter.has_other_app_audio(threshold=0.008):
+                self._other_app_audio_paused = True
+                self._other_app_audio_last_seen = time.monotonic()
+
+        if (
+            self.music_enabled
+            and not self.is_audio_suppressed()
+            and self.music_path
+            and os.path.isfile(self.music_path)
+        ):
             self.music_player.play_loop(self.music_path)
 
         if enable_tray:
@@ -2386,6 +2401,23 @@ class TaskbarRoombaApp:
             elif (now - self._last_pomo_label_at) >= 1.0:
                 self._last_pomo_label_at = now
                 self._update_pomo_menu_label()
+
+        # Auto-pause pet audio when another application is playing sound
+        if (
+            self.audio_mode == "pause_on_other_app"
+            and not self._quitting
+            and (now - self._last_audio_mode_check_at) >= 0.35
+        ):
+            self._last_audio_mode_check_at = now
+            other_playing = self.audio_meter.has_other_app_audio(threshold=0.008)
+            if other_playing:
+                self._other_app_audio_last_seen = now
+                if not self._other_app_audio_paused:
+                    self._other_app_audio_paused = True
+                    self._apply_audio_mode_state()
+            elif self._other_app_audio_paused and (now - self._other_app_audio_last_seen) >= 1.5:
+                self._other_app_audio_paused = False
+                self._apply_audio_mode_state()
 
         # Audio-reactive dance animation detection & intensity tracking (WASAPI)
         if self.audio_bounce_enabled and not self.paused and not self.hidden_for_fullscreen and not self.hidden_by_user:
@@ -2838,8 +2870,48 @@ class TaskbarRoombaApp:
             self._quote_bags[bag_key] = bag
         return bag.pop()
 
+    def is_audio_suppressed(self) -> bool:
+        return self.audio_mode == "mute" or (
+            self.audio_mode == "pause_on_other_app" and self._other_app_audio_paused
+        )
+
+    def _apply_audio_mode_state(self) -> None:
+        if self.is_audio_suppressed():
+            sound_fx.stop_sfx_channels()
+            if self.music_player.playing_path:
+                self.music_player.pause()
+        else:
+            if self.music_enabled:
+                if self.music_player.playing_path and self.music_player.paused:
+                    self.music_player.resume()
+                elif (
+                    not self.music_player.playing_path
+                    and self.music_path
+                    and os.path.isfile(self.music_path)
+                ):
+                    self.music_player.play_loop(self.music_path, volume=self.bgm_volume)
+
+    def set_audio_mode(self, mode: str) -> None:
+        if mode not in VALID_AUDIO_MODES:
+            return
+        self.audio_mode = mode
+        if hasattr(self, "audio_mode_var"):
+            self.audio_mode_var.set(mode)
+        if mode != "pause_on_other_app":
+            self._other_app_audio_paused = False
+        else:
+            self._last_audio_mode_check_at = 0.0
+            other_playing = self.audio_meter.has_other_app_audio(threshold=0.008)
+            self._other_app_audio_paused = other_playing
+            if other_playing:
+                self._other_app_audio_last_seen = time.monotonic()
+        self._apply_audio_mode_state()
+        if hasattr(self, "menu"):
+            self._populate_context_menu()
+        self.save_config()
+
     def play_sfx_event(self, event: str, cooldown: float = 0.16) -> str | None:
-        if not self.sfx_enabled:
+        if not self.sfx_enabled or self.is_audio_suppressed():
             return None
         now = time.monotonic()
         if event in ("bonk", "throw", "short_vocal") and (now - self.last_bonk_at) < cooldown:
@@ -2858,12 +2930,13 @@ class TaskbarRoombaApp:
         self, actor: PetActor | None, event: str, fallback_quote: str | None = None
     ) -> None:
         """Play synced game voice+subtitle (EN/JP), or short vocalization for custom/VI quotes."""
+        can_play = self.sfx_enabled and not self.is_audio_suppressed()
         if self.quotes_lang == "vi" and fallback_quote and actor is not None and actor.alive and self.quotes_enabled:
             sfx_ev = "puke" if event in ("puke", "roulette_win") else "short_vocal"
             self.audio_bank.play(
                 sfx_ev,
                 lang="en",
-                play_audio=self.sfx_enabled,
+                play_audio=can_play,
                 voice_volume=self.voice_volume,
                 sfx_volume=self.sfx_volume,
             )
@@ -2873,7 +2946,7 @@ class TaskbarRoombaApp:
         line = self.audio_bank.play(
             event,
             lang=self.quotes_lang,
-            play_audio=self.sfx_enabled,
+            play_audio=can_play,
             voice_volume=self.voice_volume,
             sfx_volume=self.sfx_volume,
         )
@@ -3245,6 +3318,7 @@ class TaskbarRoombaApp:
         self.hold_last_frame_var = tk.BooleanVar(value=self.hold_last_frame)
         self.sfx_var = tk.BooleanVar(value=self.sfx_enabled)
         self.music_var = tk.BooleanVar(value=self.music_enabled)
+        self.audio_mode_var = tk.StringVar(value=self.audio_mode)
         self.remove_bg_var = tk.BooleanVar(value=self.remove_bg)
         self.click_through_var = tk.BooleanVar(value=self.click_through)
         self.hotkeys_var = tk.BooleanVar(value=self.global_hotkeys_enabled)
@@ -3308,6 +3382,33 @@ class TaskbarRoombaApp:
             variable=self.audio_bounce_var,
             command=self.toggle_audio_bounce,
         )
+        # 3-mode Audio selector submenu right on Quick Menu
+        self.audio_mode_menu = tk.Menu(self.menu, tearoff=0)
+        self.audio_mode_menu.add_radiobutton(
+            label="🔊  Normal (Always On)" if en else "🔊  Bình thường (Như hiện tại)",
+            variable=self.audio_mode_var,
+            value="normal",
+            command=lambda: self.set_audio_mode("normal"),
+        )
+        self.audio_mode_menu.add_radiobutton(
+            label="⏸  Pause While Other App Plays Audio" if en else "⏸  Tự dừng khi ứng dụng khác phát âm thanh",
+            variable=self.audio_mode_var,
+            value="pause_on_other_app",
+            command=lambda: self.set_audio_mode("pause_on_other_app"),
+        )
+        self.audio_mode_menu.add_radiobutton(
+            label="🔇  Mute All Audio" if en else "🔇  Tắt tiếng hoàn toàn (Mute)",
+            variable=self.audio_mode_var,
+            value="mute",
+            command=lambda: self.set_audio_mode("mute"),
+        )
+        if self.audio_mode == "mute":
+            am_lbl = "🔇  Audio: Muted" if en else "🔇  Âm thanh: Đã tắt (Mute)"
+        elif self.audio_mode == "pause_on_other_app":
+            am_lbl = "⏸  Audio: Auto-Pause" if en else "⏸  Âm thanh: Dừng khi app khác phát"
+        else:
+            am_lbl = "🔊  Audio: Normal" if en else "🔊  Âm thanh: Bình thường"
+        self.menu.add_cascade(label=am_lbl, menu=self.audio_mode_menu)
         self.menu.add_separator()
         self.menu.add_command(
             label="⏯  Pause / Resume (Space)" if en else "⏯  Tạm dừng / Tiếp tục (Space)",
@@ -3380,6 +3481,9 @@ class TaskbarRoombaApp:
         self.multi_monitor = _as_bool("multi_monitor", self.multi_monitor)
         self.sfx_enabled = _as_bool("sfx_enabled", self.sfx_enabled)
         self.music_enabled = _as_bool("music_enabled", self.music_enabled)
+        am = data.get("audio_mode")
+        if am in VALID_AUDIO_MODES:
+            self.audio_mode = am
         self.corner_confetti = _as_bool("corner_confetti", self.corner_confetti)
         self.quotes_enabled = _as_bool("quotes_enabled", self.quotes_enabled)
         ql = data.get("quotes_lang")
@@ -3455,6 +3559,7 @@ class TaskbarRoombaApp:
             "multi_monitor": self.multi_monitor,
             "sfx_enabled": self.sfx_enabled,
             "music_enabled": self.music_enabled,
+            "audio_mode": self.audio_mode,
             "music_path": self.music_path,
             "corner_confetti": self.corner_confetti,
             "quotes_enabled": self.quotes_enabled,
@@ -3648,10 +3753,11 @@ class TaskbarRoombaApp:
         self.music_path = path
         self.music_enabled = True
         self.music_var.set(True)
-        if not self.music_player.play_loop(path, volume=self.bgm_volume):
-            messagebox.showwarning("Không phát được nhạc", f"Không thể mở file:\n{path}")
-            self.music_enabled = False
-            self.music_var.set(False)
+        if not self.is_audio_suppressed():
+            if not self.music_player.play_loop(path, volume=self.bgm_volume):
+                messagebox.showwarning("Không phát được nhạc", f"Không thể mở file:\n{path}")
+                self.music_enabled = False
+                self.music_var.set(False)
         self.save_config()
 
     def toggle_music(self) -> None:
@@ -3664,7 +3770,9 @@ class TaskbarRoombaApp:
                 self.music_var.set(False)
                 self.choose_music_file()
                 return
-            if self.music_player.play_loop(self.music_path, volume=self.bgm_volume):
+            if self.is_audio_suppressed():
+                self.music_enabled = True
+            elif self.music_player.play_loop(self.music_path, volume=self.bgm_volume):
                 self.music_enabled = True
             else:
                 self.music_enabled = False
@@ -3699,6 +3807,12 @@ class TaskbarRoombaApp:
         if not path or not os.path.isfile(path):
             return False
         self.music_path = path
+        if self.is_audio_suppressed():
+            self.music_player.stop()
+            self.music_enabled = True
+            self.music_var.set(True)
+            self.save_config()
+            return True
         if self.music_player.play_loop(path, volume=self.bgm_volume):
             self.music_enabled = True
             self.music_var.set(True)
@@ -4101,6 +4215,10 @@ class TaskbarRoombaApp:
         self.global_hotkeys_enabled = True
         self.context_aware_enabled = True
         self.audio_bounce_enabled = True
+        self.audio_mode = "normal"  # "normal" | "pause_on_other_app" | "mute"
+        self._other_app_audio_paused = False
+        self._other_app_audio_last_seen = 0.0
+        self._last_audio_mode_check_at = 0.0
         self.typing_cheer_enabled = True
         self.ambush_enabled = True
         self.time_of_day_enabled = True

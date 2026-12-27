@@ -181,7 +181,7 @@ class SettingsWindow:
 
     # --- UI Sound Helpers ---
     def _play_ui_click(self, important: bool = False) -> None:
-        if not self.app.sfx_enabled:
+        if not self.app.sfx_enabled or self.app.is_audio_suppressed():
             return
         fn = "ClickButton_Important.wav" if important else "ClickButton.wav"
         p = os.path.join(self.app.audio_dir, "se", fn)
@@ -1056,6 +1056,22 @@ class SettingsWindow:
     def _render_audio_tab(self) -> None:
         app = self.app
         t = self._t
+        self._section_title(t("Chế độ phát âm thanh", "Audio Playback Mode"))
+        self._choice_row(
+            t("Chế độ âm thanh nhanh", "Quick Audio Mode"),
+            t(
+                "Chọn bình thường, tự dừng khi YouTube/nhạc/game khác đang phát, hoặc tắt tiếng hoàn toàn",
+                "Choose normal playback, auto-pause when another app plays audio, or mute all",
+            ),
+            [
+                (t("🔊 Bình thường", "🔊 Normal"), "normal"),
+                (t("⏸ Dừng khi app khác phát", "⏸ Pause on Other App"), "pause_on_other_app"),
+                (t("🔇 Tắt tiếng (Mute)", "🔇 Mute All"), "mute"),
+            ],
+            lambda: app.audio_mode,
+            lambda v: app.set_audio_mode(str(v)),
+            per_row=3,
+        )
         self._section_title(t("Âm thanh & Giọng nói", "Audio & Voice"))
         self._toggle_row(
             t("Hiệu ứng âm thanh & Voice gốc của Femme Soule", "Sound Effects & Femme Soule Voice"),
