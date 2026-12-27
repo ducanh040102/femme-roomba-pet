@@ -317,6 +317,8 @@ class PetActor:
         self.hwnd = win_utils.get_tk_hwnd(self.win)
         if self.app.click_through:
             win_utils.set_click_through(self.hwnd, True)
+        if self.hwnd:
+            win_utils.ensure_topmost(self.hwnd, force=True)
 
         # Motion state
         self.current_edge = app.current_edge
@@ -622,6 +624,18 @@ class PetActor:
         self.label.configure(image=img)
         self.pet_w = img.width()
         self.pet_h = img.height()
+
+    def ensure_topmost(self, force: bool = True) -> None:
+        if not self.alive:
+            return
+        try:
+            self.win.attributes("-topmost", True)
+        except Exception:
+            pass
+        if not self.hwnd:
+            self.hwnd = win_utils.get_tk_hwnd(self.win)
+        if self.hwnd:
+            win_utils.ensure_topmost(self.hwnd, force=force)
 
     def place_window(self) -> None:
         if not self.alive:
@@ -2024,6 +2038,7 @@ class TaskbarRoombaApp:
         self._last_hover_roulette_at = 0.0
         self._last_pomo_label_at = 0.0
         self._last_fs_check_at = 0.0
+        self._last_topmost_check_at = 0.0
         self._last_ctx_check_at = 0.0
         self._last_ctx_react_at = time.monotonic() - 60.0
         self._last_ctx_cat: str | None = None
@@ -2135,6 +2150,13 @@ class TaskbarRoombaApp:
 
         if enable_tray:
             self._start_tray()
+
+        # Re-assert topmost & work-area snap after Windows startup settles
+        for delay_ms in (500, 2000, 5000, 10000):
+            self.root.after(
+                delay_ms,
+                lambda: self.ensure_all_topmost(force=True, resnap=True),
+            )
 
         self.save_config()
 
@@ -2493,9 +2515,14 @@ class TaskbarRoombaApp:
                     for actor in self.all_actors():
                         try:
                             actor.win.deiconify()
-                            actor.win.attributes("-topmost", True)
+                            actor.ensure_topmost(force=True)
                         except Exception:
                             pass
+
+        # Periodically keep pet windows in the topmost Z-order band (e.g. after Explorer/taskbar boot or focus changes)
+        if not self._quitting and (now - self._last_topmost_check_at) >= 3.0:
+            self._last_topmost_check_at = now
+            self.ensure_all_topmost(force=True, resnap=False)
 
         # Time-of-day greeting / late-night reminder (checked every 60s)
         if (
@@ -3565,9 +3592,31 @@ class TaskbarRoombaApp:
             c.stop_and_destroy()
         self.clones.clear()
 
+    def ensure_all_topmost(self, force: bool = True, resnap: bool = False) -> None:
+        if self._quitting or self.hidden_by_user or self.hidden_for_fullscreen:
+            return
+        # Don't raise pet over our own interactive dialogs while they are open
+        if (
+            (self.settings_win and not self.settings_win.closed)
+            or (self.stats_win and not self.stats_win.closed)
+            or (self.roulette_win and not self.roulette_win.closed)
+            or (self.coin_win and not self.coin_win.closed)
+        ):
+            return
+        if resnap:
+            self._bounds_cache = None
+            self._areas_cache = None
+        for actor in self.all_actors():
+            if not actor.alive:
+                continue
+            actor.ensure_topmost(force=force)
+            if resnap and not actor.dragging and not actor.throwing:
+                actor.snap_to_edge()
+
     def snap_all(self) -> None:
         for actor in self.all_actors():
             actor.snap_to_edge()
+            actor.ensure_topmost(force=True)
 
     def show_menu(self, event: tk.Event) -> None:
         try:
@@ -3772,7 +3821,7 @@ class TaskbarRoombaApp:
             for actor in self.all_actors():
                 try:
                     actor.win.deiconify()
-                    actor.win.attributes("-topmost", True)
+                    actor.ensure_topmost(force=True)
                 except Exception:
                     pass
         self.save_config()
@@ -4139,7 +4188,7 @@ class TaskbarRoombaApp:
                 for actor in self.all_actors():
                     try:
                         actor.win.deiconify()
-                        actor.win.attributes("-topmost", True)
+                        actor.ensure_topmost(force=True)
                     except Exception:
                         pass
             if notify_tray and self.tray:

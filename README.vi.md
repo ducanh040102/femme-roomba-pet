@@ -143,6 +143,18 @@
    ```
 3. Bấm đúp **`run_roomba.bat`** để bắt đầu!
 
+### 🔊 Gói âm thanh tùy chọn (GitHub Releases)
+
+Ứng dụng chạy được ngay không cần tải thêm (đã có sẵn hiệu ứng cơ bản). Nếu muốn trải nghiệm đầy đủ nhạc nền và lồng tiếng, bạn có thể chọn tải riêng từng gói trên trang **[GitHub Releases](https://github.com/ducanh040102/femme-roomba-pet/releases)**:
+
+| Gói | Nội dung | Dung lượng tải |
+|---|---|---:|
+| **`audio-sfx.zip`** | 150 hiệu ứng âm thanh & nhạc hiệu (`audio/se/`, `audio/me/`) | ~36.6 MB |
+| **`audio-bgm.zip`** | 31 bản nhạc nền Gothic Bar (`audio/bgm/`) | ~67.6 MB |
+| **`audio-voice.zip`** | 709 câu lồng tiếng nhân vật (`audio/voice/`) | ~240.0 MB |
+
+**Cách cài:** Giải nén trực tiếp file `.zip` đã tải vào thư mục gốc của app (cùng chỗ với `run_roomba.bat` để các file nằm trong thư mục `audio/`), rồi mở lại pet.
+
 ---
 
 ## ✦ Giấy phép & Lưu ý bản quyền

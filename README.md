@@ -143,6 +143,18 @@
    ```
 3. Double-click **`run_roomba.bat`** and enjoy!
 
+### 🔊 Optional Audio Packs (GitHub Releases)
+
+The app works out of the box without any extra downloads (with built-in SFX). If you want the full Gothic-Bar soundscape, download whichever pack(s) you like from the **[GitHub Releases](https://github.com/ducanh040102/femme-roomba-pet/releases)** page:
+
+| Pack | Contents | Download Size |
+|---|---|---:|
+| **`audio-sfx.zip`** | 150 sound effects & jingles (`audio/se/`, `audio/me/`) | ~36.6 MB |
+| **`audio-bgm.zip`** | 31 Gothic-Bar background music tracks (`audio/bgm/`) | ~67.6 MB |
+| **`audio-voice.zip`** | 709 character voice lines (`audio/voice/`) | ~240.0 MB |
+
+**How to install:** Extract the downloaded `.zip` file(s) directly into the app's root folder (next to `run_roomba.bat` so the files land inside `audio/`), then restart the pet.
+
 ---
 
 ## ✦ License & Disclaimer

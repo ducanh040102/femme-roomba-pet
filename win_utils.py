@@ -22,9 +22,12 @@ GWL_EXSTYLE = -20
 WS_EX_LAYERED = 0x00080000
 WS_EX_TRANSPARENT = 0x00000020
 WS_EX_TOOLWINDOW = 0x00000080
+WS_EX_TOPMOST = 0x00000008
 WS_EX_NOACTIVATE = 0x08000000
 WS_POPUP = 0x80000000
+HWND_TOPMOST = wintypes.HWND(-1)
 SWP_NOSIZE = 0x0001
+SWP_NOMOVE = 0x0002
 SWP_NOZORDER = 0x0004
 SWP_NOACTIVATE = 0x0010
 DWMWA_EXTENDED_FRAME_BOUNDS = 9
@@ -256,6 +259,30 @@ def move_window_fast(hwnd: int, x: int, y: int) -> bool:
                 0,
                 0,
                 SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE,
+            )
+        )
+    except Exception:
+        return False
+
+
+def ensure_topmost(hwnd: int, force: bool = False) -> bool:
+    """Ensure a top-level HWND has WS_EX_TOPMOST and sits in the topmost Z-order band without stealing focus."""
+    if not hwnd:
+        return False
+    try:
+        if not force:
+            exstyle = user32.GetWindowLongW(hwnd, GWL_EXSTYLE)
+            if exstyle & WS_EX_TOPMOST:
+                return True
+        return bool(
+            user32.SetWindowPos(
+                hwnd,
+                HWND_TOPMOST,
+                0,
+                0,
+                0,
+                0,
+                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
             )
         )
     except Exception:
