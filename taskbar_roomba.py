@@ -13,6 +13,7 @@ import os
 import queue
 import random
 import sys
+import threading
 import time
 import tkinter as tk
 from tkinter import filedialog, messagebox
@@ -30,6 +31,7 @@ import shot_roulette
 import sound_fx
 import speech
 import stats_ui
+import updater
 import win_utils
 
 CHROMA_HEX = "#010203"
@@ -2012,6 +2014,31 @@ class TaskbarRoombaApp:
         self.clone_party_enabled = True
         self.shadow_enabled = True
         self.throw_trail_enabled = True
+        self.auto_check_updates = True
+        self.update_state: Dict[str, object] = {
+            "checking": False,
+            "info": None,
+            "error": None,
+            "checked_once": False,
+            "downloading": False,
+            "done": 0,
+            "total": 0,
+            "status_msg": "",
+            "cancel_event": None,
+        }
+        self.pack_assets: Dict[str, updater.RemotePackAsset] = {}
+        self.pack_state: Dict[str, Dict[str, object]] = {
+            p.pack_id: {
+                "busy": False,
+                "phase": "",
+                "done": 0,
+                "total": 0,
+                "error": None,
+                "cancel_event": None,
+            }
+            for p in updater.AUDIO_PACKS
+        }
+        self._pack_queue_busy = False
         self.stats: Dict[str, int] = dict(stats_ui.DEFAULT_STATS)
         self.unlocked_achievements: List[str] = []
         self.click_through = False  # Always start interactive for safety
@@ -2172,6 +2199,9 @@ class TaskbarRoombaApp:
                 delay_ms,
                 lambda: self.ensure_all_topmost(force=True, resnap=True),
             )
+
+        if self.auto_check_updates:
+            self.root.after(4500, lambda: self.check_updates_async(silent=True))
 
         self.save_config()
 
@@ -3323,6 +3353,7 @@ class TaskbarRoombaApp:
         self.click_through_var = tk.BooleanVar(value=self.click_through)
         self.hotkeys_var = tk.BooleanVar(value=self.global_hotkeys_enabled)
         self.autostart_var = tk.BooleanVar(value=win_utils.is_autostart_enabled())
+        self.auto_check_updates_var = tk.BooleanVar(value=self.auto_check_updates)
         self.headpat_var = tk.BooleanVar(value=self.headpat_enabled)
         self.sleepy_var = tk.BooleanVar(value=self.sleepy_enabled)
         self.throw_perch_var = tk.BooleanVar(value=self.throw_perch_enabled)
@@ -3520,6 +3551,7 @@ class TaskbarRoombaApp:
         self.sleepy_enabled = _as_bool("sleepy_enabled", self.sleepy_enabled)
         self.sleepy_timeout_sec = _as_int("sleepy_timeout_sec", self.sleepy_timeout_sec, 30, 3600)
         self.throw_perch_enabled = _as_bool("throw_perch_enabled", self.throw_perch_enabled)
+        self.auto_check_updates = _as_bool("auto_check_updates", self.auto_check_updates)
         self.stats = stats_ui.normalize_stats(data.get("stats"))
         raw_ach = data.get("unlocked_achievements")
         if isinstance(raw_ach, list):
@@ -3591,6 +3623,7 @@ class TaskbarRoombaApp:
             "sleepy_enabled": self.sleepy_enabled,
             "sleepy_timeout_sec": self.sleepy_timeout_sec,
             "throw_perch_enabled": self.throw_perch_enabled,
+            "auto_check_updates": self.auto_check_updates,
             "stats": self.stats,
             "unlocked_achievements": self.unlocked_achievements,
         }
@@ -3646,6 +3679,7 @@ class TaskbarRoombaApp:
         self.click_through_var.set(self.click_through)
         self.hotkeys_var.set(self.global_hotkeys_enabled)
         self.autostart_var.set(win_utils.is_autostart_enabled())
+        self.auto_check_updates_var.set(self.auto_check_updates)
         self.headpat_var.set(self.headpat_enabled)
         self.sleepy_var.set(self.sleepy_enabled)
         self.throw_perch_var.set(self.throw_perch_enabled)
@@ -4565,6 +4599,295 @@ class TaskbarRoombaApp:
                 "Tự khởi động cùng Windows",
                 "Đã bật tự chạy khi mở máy." if want else "Đã tắt tự chạy khi mở máy.",
             )
+
+    def toggle_auto_check_updates(self) -> None:
+        self.auto_check_updates = bool(self.auto_check_updates_var.get())
+        self.save_config()
+
+    def _notify_settings_ui(self, refresh_tab: bool = False) -> None:
+        win = self.settings_win
+        if not win or win.closed:
+            return
+        try:
+            if hasattr(win, "refresh_update_and_pack_ui"):
+                win.refresh_update_and_pack_ui(rebuild=refresh_tab)
+        except Exception:
+            pass
+
+    def reload_audio_resources(self) -> None:
+        """Re-scan audio/ after installing or removing optional audio packs."""
+        sound_fx.stop_sfx_channels()
+        if self.music_path and not os.path.isfile(self.music_path):
+            self.music_player.stop()
+            self.music_enabled = False
+            self.music_var.set(False)
+            self.music_path = None
+        self.bonk_wav, self.corner_wav = sound_fx.ensure_sfx_files(self.audio_dir)
+        self.audio_bank.fallback_bonk = self.bonk_wav
+        self.audio_bank.fallback_corner = self.corner_wav
+        self.audio_bank._scan()
+        if not self.music_path:
+            self.music_path = sound_fx.find_default_music(self.audio_dir)
+        self._notify_settings_ui(refresh_tab=True)
+
+    def check_updates_async(self, silent: bool = False) -> None:
+        """Fetch latest GitHub Releases for both app update check and audio pack catalog."""
+        if self.update_state.get("checking"):
+            return
+        self.update_state["checking"] = True
+        self.update_state["error"] = None
+        self._notify_settings_ui()
+
+        def _worker() -> None:
+            try:
+                releases = updater.fetch_releases(timeout=12.0)
+                info = updater.check_app_update(releases=releases)
+                packs = updater.resolve_pack_assets(releases=releases)
+            except Exception as exc:
+                err_msg = str(exc)
+
+                def _on_err() -> None:
+                    self.update_state["checking"] = False
+                    self.update_state["checked_once"] = True
+                    self.update_state["error"] = err_msg
+                    self._notify_settings_ui()
+
+                self.root.after(0, _on_err)
+                return
+
+            def _on_ok() -> None:
+                self.update_state["checking"] = False
+                self.update_state["checked_once"] = True
+                self.update_state["info"] = info
+                self.update_state["error"] = None
+                if packs:
+                    self.pack_assets = packs
+                self._notify_settings_ui(refresh_tab=True)
+                if info.has_update and silent and self.tray:
+                    en = self.ui_lang == "en"
+                    self.tray.show_balloon(
+                        "Update Available!" if en else "Có bản cập nhật mới!",
+                        (
+                            f"Femme Soule {info.latest_version} is ready. Open Settings → System to update."
+                            if en
+                            else f"Femme Soule {info.latest_version} đã sẵn sàng. Mở Cài đặt → Hệ thống để cập nhật."
+                        ),
+                    )
+
+            self.root.after(0, _on_ok)
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def cancel_app_update(self) -> None:
+        ev = self.update_state.get("cancel_event")
+        if isinstance(ev, threading.Event):
+            ev.set()
+
+    def start_app_update_async(self) -> None:
+        """Download and apply an available update (self-swap for .exe, git pull for source)."""
+        info = self.update_state.get("info")
+        if not isinstance(info, updater.UpdateInfo) or not info.has_update:
+            return
+        if self.update_state.get("downloading"):
+            return
+
+        # 1) Frozen .exe with an .exe asset -> automatic download, swap & restart
+        if updater.is_frozen_exe() and info.exe_download_url:
+            cancel_ev = threading.Event()
+            self.update_state["downloading"] = True
+            self.update_state["done"] = 0
+            self.update_state["total"] = info.exe_size
+            self.update_state["error"] = None
+            self.update_state["status_msg"] = "downloading"
+            self.update_state["cancel_event"] = cancel_ev
+            self._notify_settings_ui(refresh_tab=True)
+
+            def _worker_exe() -> None:
+                def _prog(done: int, total: int) -> None:
+                    self.update_state["done"] = done
+                    self.update_state["total"] = total
+
+                try:
+                    staged = updater.download_exe_update(
+                        info, progress_cb=_prog, cancel_event=cancel_ev
+                    )
+                except InterruptedError:
+                    def _on_cancel() -> None:
+                        self.update_state["downloading"] = False
+                        self.update_state["status_msg"] = ""
+                        self.update_state["cancel_event"] = None
+                        self._notify_settings_ui(refresh_tab=True)
+
+                    self.root.after(0, _on_cancel)
+                    return
+                except Exception as exc:
+                    err = str(exc)
+
+                    def _on_err() -> None:
+                        self.update_state["downloading"] = False
+                        self.update_state["status_msg"] = ""
+                        self.update_state["error"] = err
+                        self.update_state["cancel_event"] = None
+                        self._notify_settings_ui(refresh_tab=True)
+
+                    self.root.after(0, _on_err)
+                    return
+
+                def _on_ready() -> None:
+                    self.update_state["status_msg"] = "restarting"
+                    self._notify_settings_ui()
+                    try:
+                        updater.launch_exe_swap_and_restart(staged)
+                        self.quit_app(immediate=True)
+                    except Exception as exc:
+                        self.update_state["downloading"] = False
+                        self.update_state["status_msg"] = ""
+                        self.update_state["error"] = str(exc)
+                        self._notify_settings_ui(refresh_tab=True)
+
+                self.root.after(0, _on_ready)
+
+            threading.Thread(target=_worker_exe, daemon=True).start()
+            return
+
+        # 2) Source git checkout -> git pull --ff-only & relaunch
+        if updater.can_git_update(self.user_dir):
+            self.update_state["downloading"] = True
+            self.update_state["error"] = None
+            self.update_state["status_msg"] = "git_pull"
+            self._notify_settings_ui(refresh_tab=True)
+
+            def _worker_git() -> None:
+                ok, msg = updater.run_git_pull_update(self.user_dir)
+
+                def _on_done() -> None:
+                    self.update_state["downloading"] = False
+                    self.update_state["status_msg"] = ""
+                    if ok:
+                        updater.relaunch_source_app(self.user_dir)
+                        self.quit_app(immediate=True)
+                    else:
+                        self.update_state["error"] = msg or "git pull failed"
+                        self._notify_settings_ui(refresh_tab=True)
+
+                self.root.after(0, _on_done)
+
+            threading.Thread(target=_worker_git, daemon=True).start()
+            return
+
+        # 3) Fallback -> open GitHub Releases page in browser
+        updater.open_releases_page(info.html_url)
+
+    def cancel_pack_download(self, pack_id: str) -> None:
+        st = self.pack_state.get(pack_id)
+        if not st:
+            return
+        ev = st.get("cancel_event")
+        if isinstance(ev, threading.Event):
+            ev.set()
+
+    def _run_pack_install_sync(self, pack_id: str) -> bool:
+        st = self.pack_state[pack_id]
+        cancel_ev = threading.Event()
+        st["busy"] = True
+        st["phase"] = "lookup"
+        st["done"] = 0
+        st["total"] = 0
+        st["error"] = None
+        st["cancel_event"] = cancel_ev
+        self.root.after(0, lambda: self._notify_settings_ui(refresh_tab=True))
+
+        try:
+            asset = self.pack_assets.get(pack_id)
+            if asset is None:
+                packs = updater.resolve_pack_assets()
+                if packs:
+                    self.pack_assets.update(packs)
+                asset = self.pack_assets.get(pack_id)
+            if asset is None:
+                raise RuntimeError("Asset not found on GitHub Releases")
+
+            def _phase(phase: str, done: int, total: int) -> None:
+                st["phase"] = phase
+                st["done"] = done
+                st["total"] = total
+
+            updater.download_and_install_pack(
+                asset,
+                self.user_dir,
+                phase_cb=_phase,
+                cancel_event=cancel_ev,
+            )
+            st["busy"] = False
+            st["phase"] = "done"
+            st["cancel_event"] = None
+
+            def _on_ok() -> None:
+                self.reload_audio_resources()
+                if self.sfx_enabled and not self.is_audio_suppressed():
+                    self.play_sfx_event("achievement", cooldown=0.0)
+
+            self.root.after(0, _on_ok)
+            return True
+        except InterruptedError:
+            st["busy"] = False
+            st["phase"] = ""
+            st["error"] = None
+            st["cancel_event"] = None
+            self.root.after(0, lambda: self._notify_settings_ui(refresh_tab=True))
+            return False
+        except Exception as exc:
+            st["busy"] = False
+            st["phase"] = ""
+            st["error"] = str(exc)
+            st["cancel_event"] = None
+            self.root.after(0, lambda: self._notify_settings_ui(refresh_tab=True))
+            return False
+
+    def install_audio_pack_async(self, pack_id: str) -> None:
+        st = self.pack_state.get(pack_id)
+        if not st or st.get("busy"):
+            return
+        threading.Thread(
+            target=self._run_pack_install_sync, args=(pack_id,), daemon=True
+        ).start()
+
+    def install_all_missing_packs_async(self) -> None:
+        if self._pack_queue_busy:
+            return
+        missing = [
+            p.pack_id
+            for p in updater.AUDIO_PACKS
+            if not updater.get_pack_status(self.audio_dir, p.pack_id).installed
+            and not self.pack_state[p.pack_id].get("busy")
+        ]
+        if not missing:
+            return
+        self._pack_queue_busy = True
+
+        def _worker() -> None:
+            try:
+                for pid in missing:
+                    if not self._run_pack_install_sync(pid):
+                        break
+            finally:
+                self._pack_queue_busy = False
+                self.root.after(0, lambda: self._notify_settings_ui(refresh_tab=True))
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def remove_audio_pack(self, pack_id: str) -> None:
+        st = self.pack_state.get(pack_id)
+        if st and st.get("busy"):
+            return
+        if pack_id == "bgm" and self.music_enabled:
+            self.music_player.stop()
+            self.music_enabled = False
+            self.music_var.set(False)
+        sound_fx.stop_sfx_channels()
+        updater.remove_pack(self.audio_dir, pack_id)
+        self.reload_audio_resources()
+        self.save_config()
 
     def apply_preset(self, preset_id: str) -> None:
         """Apply a curated 1-click preset configuration."""

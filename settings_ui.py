@@ -6,12 +6,14 @@ import ctypes
 import glob
 import os
 import tkinter as tk
+from tkinter import messagebox
 from typing import Callable, List, Tuple
 
 from PIL import Image, ImageTk
 
 import sound_fx
 import stats_ui
+import updater
 import win_utils
 
 # Gothic Bar / Femme Soule UI Palette
@@ -90,6 +92,9 @@ class SettingsWindow:
         self._tab_buttons: dict[str, tk.Button] = {}
         self._thumb_photo: ImageTk.PhotoImage | None = None
         self._refresh_job: str | None = None
+        self._pack_ui_refs: dict[str, dict] = {}
+        self._update_ui_refs: dict = {}
+        self._hdr_update_btn: tk.Button | None = None
 
         self.win = tk.Toplevel(app.root)
         self.win.title(self._t("PUKEY GODDESS // Cài đặt Femme Soule", "PUKEY GODDESS // Femme Soule Settings"))
@@ -225,7 +230,7 @@ class SettingsWindow:
         ).pack(anchor="w")
         tk.Label(
             title_col,
-            text="PUKEY GODDESS: SHOT TRICK  —  Desktop Pet Control",
+            text=f"PUKEY GODDESS: SHOT TRICK  —  Desktop Pet Control  •  v{updater.APP_VERSION}",
             font=("Segoe UI", 8),
             bg=BG_OUTER,
             fg=TEXT_SUB,
@@ -236,6 +241,26 @@ class SettingsWindow:
         preset_col.pack(side="right")
         top_r = tk.Frame(preset_col, bg=BG_OUTER)
         top_r.pack(anchor="e", pady=(0, 3))
+        upd_info = self.app.update_state.get("info") if hasattr(self.app, "update_state") else None
+        if isinstance(upd_info, updater.UpdateInfo) and upd_info.has_update:
+            self._hdr_update_btn = tk.Button(
+                top_r,
+                text=self._t(f"⬆ Có bản {upd_info.latest_version}", f"⬆ Update {upd_info.latest_version}"),
+                font=("Segoe UI", 7, "bold"),
+                bg=TEXT_GOLD,
+                fg=BG_OUTER,
+                activebackground="#FFD88A",
+                activeforeground=BG_OUTER,
+                relief="flat",
+                bd=0,
+                padx=7,
+                pady=1,
+                cursor="hand2",
+                command=lambda: self.select_tab("system"),
+            )
+            self._hdr_update_btn.pack(side="left", padx=(0, 8))
+        else:
+            self._hdr_update_btn = None
         tk.Label(
             top_r,
             text=self._t("PRESET NHANH", "QUICK PRESETS"),
@@ -397,7 +422,113 @@ class SettingsWindow:
                 f"{self._t('Clone', 'Clones')}: {len(self.app.clones)}"
             )
             self.status_lbl.configure(text=txt)
-            self._refresh_job = self.win.after(1000, self._schedule_status_refresh)
+            any_busy = self._refresh_progress_widgets()
+            interval = 250 if any_busy else 1000
+            self._refresh_job = self.win.after(interval, self._schedule_status_refresh)
+        except Exception:
+            pass
+
+    def _refresh_progress_widgets(self) -> bool:
+        """Update live download/extract progress bars without rebuilding the tab."""
+        t = self._t
+        any_busy = False
+
+        # Pack download progress bars (Audio tab)
+        if hasattr(self.app, "pack_state"):
+            for pid, st in self.app.pack_state.items():
+                if st.get("busy"):
+                    any_busy = True
+                refs = self._pack_ui_refs.get(pid)
+                if not refs:
+                    continue
+                lbl = refs.get("prog_lbl")
+                bar = refs.get("prog_bar")
+                if not lbl or not bar:
+                    continue
+                phase = st.get("phase") or ""
+                done = int(st.get("done") or 0)
+                total = int(st.get("total") or 0)
+                frac = 0.0
+                if phase == "lookup":
+                    msg = t("Đang kết nối GitHub Releases...", "Connecting to GitHub Releases...")
+                elif phase == "download":
+                    if total > 0:
+                        frac = max(0.0, min(1.0, done / total))
+                        msg = t(
+                            f"Đang tải: {updater.format_size(done)} / {updater.format_size(total)} ({int(frac * 100)}%)",
+                            f"Downloading: {updater.format_size(done)} / {updater.format_size(total)} ({int(frac * 100)}%)",
+                        )
+                    else:
+                        msg = t(
+                            f"Đang tải: {updater.format_size(done)}...",
+                            f"Downloading: {updater.format_size(done)}...",
+                        )
+                elif phase == "extract":
+                    if total > 0:
+                        frac = max(0.0, min(1.0, done / total))
+                        msg = t(
+                            f"Đang giải nén: {done}/{total} file ({int(frac * 100)}%)",
+                            f"Extracting: {done}/{total} files ({int(frac * 100)}%)",
+                        )
+                    else:
+                        msg = t("Đang giải nén...", "Extracting...")
+                else:
+                    msg = ""
+                try:
+                    lbl.configure(text=msg)
+                    bar.place(relx=0.0, rely=0.0, relheight=1.0, relwidth=max(0.02 if st.get("busy") else 0.0, frac))
+                except Exception:
+                    pass
+
+        # App update download progress (System tab)
+        ust = getattr(self.app, "update_state", None)
+        if isinstance(ust, dict) and ust.get("downloading"):
+            any_busy = True
+            lbl = self._update_ui_refs.get("prog_lbl")
+            bar = self._update_ui_refs.get("prog_bar")
+            if lbl and bar:
+                status_msg = ust.get("status_msg") or ""
+                done = int(ust.get("done") or 0)
+                total = int(ust.get("total") or 0)
+                frac = 0.0
+                if status_msg == "git_pull":
+                    msg = t("Đang kéo bản mới bằng git pull...", "Pulling latest changes via git pull...")
+                    frac = 0.5
+                elif status_msg == "restarting":
+                    msg = t("Đang khởi động lại với phiên bản mới...", "Restarting into new version...")
+                    frac = 1.0
+                elif total > 0:
+                    frac = max(0.0, min(1.0, done / total))
+                    msg = t(
+                        f"Đang tải bản cập nhật: {updater.format_size(done)} / {updater.format_size(total)} ({int(frac * 100)}%)",
+                        f"Downloading update: {updater.format_size(done)} / {updater.format_size(total)} ({int(frac * 100)}%)",
+                    )
+                else:
+                    msg = t(
+                        f"Đang tải bản cập nhật: {updater.format_size(done)}...",
+                        f"Downloading update: {updater.format_size(done)}...",
+                    )
+                try:
+                    lbl.configure(text=msg)
+                    bar.place(relx=0.0, rely=0.0, relheight=1.0, relwidth=max(0.02, frac))
+                except Exception:
+                    pass
+        return any_busy
+
+    def refresh_update_and_pack_ui(self, rebuild: bool = False) -> None:
+        if self.closed:
+            return
+        try:
+            upd_info = self.app.update_state.get("info") if hasattr(self.app, "update_state") else None
+            has_upd = isinstance(upd_info, updater.UpdateInfo) and upd_info.has_update
+            if has_upd and self._hdr_update_btn is None:
+                self._rebuild_all()
+                return
+            if rebuild and self.active_tab in ("audio", "system"):
+                y_pos = self.canvas.yview()[0]
+                self.select_tab(self.active_tab, play_sound=False, keep_scroll=y_pos)
+            else:
+                self._refresh_progress_widgets()
         except Exception:
             pass
 
@@ -688,10 +819,14 @@ class SettingsWindow:
         self._bind_wrap(left, labels)
 
     # --- Tab Switching & Content Builders ---
-    def select_tab(self, tab_key: str, play_sound: bool = True) -> None:
+    def select_tab(
+        self, tab_key: str, play_sound: bool = True, keep_scroll: float | None = None
+    ) -> None:
         if play_sound:
             self._play_ui_click()
         self.active_tab = tab_key
+        self._pack_ui_refs.clear()
+        self._update_ui_refs.clear()
         for k, b in self._tab_buttons.items():
             if k == tab_key:
                 b.configure(bg=ACCENT, fg="#FFFFFF")
@@ -700,7 +835,6 @@ class SettingsWindow:
 
         for w in self.inner.winfo_children():
             w.destroy()
-        self.canvas.yview_moveto(0.0)
 
         if tab_key == "movement":
             self._render_movement_tab()
@@ -714,6 +848,11 @@ class SettingsWindow:
             self._render_achievements_tab()
         elif tab_key == "system":
             self._render_system_tab()
+
+        if keep_scroll is not None:
+            self.win.after_idle(lambda: self.canvas.yview_moveto(keep_scroll))
+        else:
+            self.canvas.yview_moveto(0.0)
 
     def _set_var_and_call(self, var, val, fn: Callable[[], None]) -> None:
         var.set(val)
@@ -1114,6 +1253,8 @@ class SettingsWindow:
             lambda v: app.set_bgm_volume(v),
         )
 
+        self._render_audio_packs_section()
+
         # Built-in extracted BGM Jukebox!
         bgms = app.list_bgm_tracks()
         if bgms:
@@ -1200,6 +1341,245 @@ class SettingsWindow:
                 )
                 b.grid(row=i // 4, column=i % 4, sticky="ew", padx=2, pady=2)
                 grid_wrap.columnconfigure(i % 4, weight=1)
+
+    def _render_audio_packs_section(self) -> None:
+        app = self.app
+        t = self._t
+        statuses = updater.get_all_pack_statuses(app.audio_dir)
+        installed_cnt = sum(1 for s in statuses.values() if s.installed)
+        total_cnt = len(updater.AUDIO_PACKS)
+        any_busy = any(app.pack_state[p.pack_id].get("busy") for p in updater.AUDIO_PACKS)
+
+        self._section_title(
+            t(
+                f"Gói tài nguyên âm thanh ({installed_cnt}/{total_cnt} đã cài)",
+                f"Audio Resource Packs ({installed_cnt}/{total_cnt} installed)",
+            )
+        )
+
+        # Summary / Install All bar
+        hdr_bar = tk.Frame(
+            self.inner,
+            bg=BG_ROW,
+            padx=12,
+            pady=8,
+            highlightthickness=1,
+            highlightbackground=BORDER_GOTHIC,
+        )
+        hdr_bar.pack(fill="x", padx=14, pady=(2, 4))
+
+        tk.Label(
+            hdr_bar,
+            text=t(
+                "Tải trực tiếp từ GitHub Releases và tự động giải nén vào thư mục audio/ (dùng được cho cả .exe và source).",
+                "Downloads from GitHub Releases and extracts into audio/ automatically (works for both .exe and source).",
+            ),
+            font=("Segoe UI", 8),
+            bg=BG_ROW,
+            fg=TEXT_SUB,
+            justify="left",
+            anchor="w",
+            wraplength=360,
+        ).pack(side="left", fill="x", expand=True, padx=(0, 8))
+
+        if installed_cnt < total_cnt:
+            all_btn = tk.Button(
+                hdr_bar,
+                text=t("⬇ Tải tất cả", "⬇ Install All"),
+                font=("Segoe UI", 8, "bold"),
+                bg=OFF_BG if (any_busy or app._pack_queue_busy) else ACCENT,
+                fg=OFF_FG if (any_busy or app._pack_queue_busy) else "#FFFFFF",
+                activebackground=ACCENT_HOVER,
+                activeforeground="#FFFFFF",
+                relief="flat",
+                bd=0,
+                padx=10,
+                pady=4,
+                cursor="hand2",
+                state="disabled" if (any_busy or app._pack_queue_busy) else "normal",
+                command=lambda: (self._play_ui_click(important=True), app.install_all_missing_packs_async()),
+            )
+            all_btn.pack(side="right", padx=(4, 0))
+
+        def _confirm_remove(pid: str, title: str) -> None:
+            self._play_ui_click()
+            ok = messagebox.askyesno(
+                t("Gỡ gói âm thanh", "Remove Audio Pack"),
+                t(
+                    f"Bạn có chắc muốn xóa toàn bộ file của «{title}» để giải phóng dung lượng?",
+                    f"Remove all files from «{title}» to free disk space?",
+                ),
+                parent=self.win,
+            )
+            if ok:
+                app.remove_audio_pack(pid)
+
+        for spec in updater.AUDIO_PACKS:
+            pid = spec.pack_id
+            loc = statuses[pid]
+            st = app.pack_state[pid]
+            remote = app.pack_assets.get(pid)
+            busy = bool(st.get("busy"))
+            err = st.get("error")
+
+            title = t(spec.title_vi, spec.title_en)
+            desc = t(spec.desc_vi, spec.desc_en)
+            size_str = updater.format_size(remote.size) if (remote and remote.size > 0) else f"~{spec.approx_mb:.1f} MB"
+
+            card = tk.Frame(
+                self.inner,
+                bg=BG_ROW,
+                padx=12,
+                pady=8,
+                highlightthickness=1,
+                highlightbackground=BORDER_BRIGHT if (busy or loc.installed) else "#2C233B",
+            )
+            card.pack(fill="x", padx=14, pady=3)
+
+            top = tk.Frame(card, bg=BG_ROW)
+            top.pack(fill="x")
+
+            btn_box = tk.Frame(top, bg=BG_ROW)
+            btn_box.pack(side="right", padx=(10, 0))
+
+            if busy:
+                tk.Button(
+                    btn_box,
+                    text=t("✕ Hủy", "✕ Cancel"),
+                    font=("Segoe UI", 8, "bold"),
+                    bg=BG_BTN,
+                    fg=TEXT_MAIN,
+                    activebackground="#7A223B",
+                    activeforeground="#FFFFFF",
+                    relief="flat",
+                    bd=0,
+                    padx=10,
+                    pady=4,
+                    cursor="hand2",
+                    command=lambda p=pid: (self._play_ui_click(), app.cancel_pack_download(p)),
+                ).pack(side="right")
+            else:
+                if loc.installed:
+                    tk.Button(
+                        btn_box,
+                        text=t("Gỡ", "Remove"),
+                        font=("Segoe UI", 8),
+                        bg=OFF_BG,
+                        fg=TEXT_SUB,
+                        activebackground="#6E2238",
+                        activeforeground="#FFFFFF",
+                        relief="flat",
+                        bd=0,
+                        padx=8,
+                        pady=4,
+                        cursor="hand2",
+                        command=lambda p=pid, nm=title: _confirm_remove(p, nm),
+                    ).pack(side="right", padx=(4, 0))
+                    tk.Button(
+                        btn_box,
+                        text=t("↻ Cài lại", "↻ Reinstall"),
+                        font=("Segoe UI", 8, "bold"),
+                        bg=BG_BTN,
+                        fg=TEXT_MAIN,
+                        activebackground=ACCENT,
+                        activeforeground="#FFFFFF",
+                        relief="flat",
+                        bd=0,
+                        padx=10,
+                        pady=4,
+                        cursor="hand2",
+                        command=lambda p=pid: (self._play_ui_click(), app.install_audio_pack_async(p)),
+                    ).pack(side="right")
+                else:
+                    tk.Button(
+                        btn_box,
+                        text=t(f"⬇ Tải & Cài ({size_str})", f"⬇ Install ({size_str})"),
+                        font=("Segoe UI", 8, "bold"),
+                        bg=ACCENT,
+                        fg="#FFFFFF",
+                        activebackground=ACCENT_HOVER,
+                        activeforeground="#FFFFFF",
+                        relief="flat",
+                        bd=0,
+                        padx=10,
+                        pady=4,
+                        cursor="hand2",
+                        command=lambda p=pid: (self._play_ui_click(important=True), app.install_audio_pack_async(p)),
+                    ).pack(side="right")
+
+            info_col = tk.Frame(top, bg=BG_ROW)
+            info_col.pack(side="left", fill="x", expand=True)
+
+            title_row = tk.Frame(info_col, bg=BG_ROW)
+            title_row.pack(fill="x")
+            tk.Label(
+                title_row,
+                text=title,
+                font=("Segoe UI", 9, "bold"),
+                bg=BG_ROW,
+                fg=TEXT_MAIN,
+                anchor="w",
+            ).pack(side="left")
+
+            if loc.installed:
+                badge_txt = t(
+                    f"✓ Đã cài ({loc.file_count} file • {updater.format_size(loc.total_bytes)})",
+                    f"✓ Installed ({loc.file_count} files • {updater.format_size(loc.total_bytes)})",
+                )
+                badge_fg = TEXT_GOLD
+            else:
+                badge_txt = t("Chưa cài", "Not installed")
+                badge_fg = OFF_FG
+            tk.Label(
+                title_row,
+                text="  •  " + badge_txt,
+                font=("Segoe UI", 8, "bold" if loc.installed else "normal"),
+                bg=BG_ROW,
+                fg=badge_fg,
+            ).pack(side="left")
+
+            tk.Label(
+                info_col,
+                text=desc,
+                font=("Segoe UI", 8),
+                bg=BG_ROW,
+                fg=TEXT_SUB,
+                justify="left",
+                anchor="w",
+                wraplength=390,
+            ).pack(anchor="w", fill="x", pady=(2, 0))
+
+            if busy:
+                prog_wrap = tk.Frame(card, bg=BG_ROW)
+                prog_wrap.pack(fill="x", pady=(6, 0))
+                track = tk.Frame(prog_wrap, bg=OFF_BG, height=8)
+                track.pack(fill="x")
+                track.pack_propagate(False)
+                bar = tk.Frame(track, bg=ACCENT)
+                bar.place(relx=0.0, rely=0.0, relheight=1.0, relwidth=0.02)
+                prog_lbl = tk.Label(
+                    prog_wrap,
+                    text=t("Đang chuẩn bị...", "Preparing..."),
+                    font=("Segoe UI", 8),
+                    bg=BG_ROW,
+                    fg=TEXT_GOLD,
+                    anchor="w",
+                )
+                prog_lbl.pack(anchor="w", pady=(3, 0))
+                self._pack_ui_refs[pid] = {"prog_lbl": prog_lbl, "prog_bar": bar}
+            elif err:
+                tk.Label(
+                    card,
+                    text=t(f"Lỗi tải gói: {err}", f"Download error: {err}"),
+                    font=("Segoe UI", 8),
+                    bg=BG_ROW,
+                    fg="#FF8A80",
+                    justify="left",
+                    anchor="w",
+                    wraplength=500,
+                ).pack(anchor="w", fill="x", pady=(4, 0))
+
+        self._refresh_progress_widgets()
 
     def _render_achievements_tab(self) -> None:
         app = self.app
@@ -1344,12 +1724,229 @@ class SettingsWindow:
             lambda v: self._set_var_and_call(app.remove_bg_var, v, app.toggle_remove_bg),
         )
 
+        self._section_title(t("Cập nhật phần mềm", "Software Updates"))
+        self._toggle_row(
+            t("Tự động kiểm tra cập nhật khi mở app", "Auto-Check for Updates on Startup"),
+            t("Kiểm tra bản phát hành mới trên GitHub Releases khi khởi động", "Check GitHub Releases automatically when Femme Soule starts"),
+            lambda: app.auto_check_updates,
+            lambda v: self._set_var_and_call(app.auto_check_updates_var, v, app.toggle_auto_check_updates),
+        )
+        self._render_update_card()
+
         self._section_title(t("Dữ liệu & Khôi phục", "Data & Reset"))
         self._action_row(
             t("Khôi phục cài đặt mặc định", "Reset to Default Settings"),
             t("Đặt lại toàn bộ tùy chọn về cấu hình ban đầu", "Restore all options back to their initial defaults"),
             [(t("Khôi phục mặc định", "Reset Defaults"), self._reset_defaults)],
         )
+
+    def _render_update_card(self) -> None:
+        app = self.app
+        t = self._t
+        ust = app.update_state
+        info = ust.get("info")
+        has_upd = isinstance(info, updater.UpdateInfo) and info.has_update
+        checking = bool(ust.get("checking"))
+        downloading = bool(ust.get("downloading"))
+        err = ust.get("error")
+
+        card = tk.Frame(
+            self.inner,
+            bg=BG_ROW,
+            padx=12,
+            pady=10,
+            highlightthickness=1,
+            highlightbackground=BORDER_BRIGHT if has_upd else "#2C233B",
+        )
+        card.pack(fill="x", padx=14, pady=3)
+
+        mode_str = (
+            t("Bản .exe (tự tải & cập nhật)", ".exe build (auto-update supported)")
+            if updater.is_frozen_exe()
+            else (
+                t("Bản source Git (tự git pull)", "Git source (auto git pull)")
+                if updater.can_git_update(app.user_dir)
+                else t("Bản source", "Source build")
+            )
+        )
+
+        top = tk.Frame(card, bg=BG_ROW)
+        top.pack(fill="x")
+        tk.Label(
+            top,
+            text=t(f"Phiên bản hiện tại: v{updater.APP_VERSION}", f"Current Version: v{updater.APP_VERSION}"),
+            font=("Segoe UI", 9, "bold"),
+            bg=BG_ROW,
+            fg=TEXT_MAIN,
+        ).pack(side="left")
+        tk.Label(
+            top,
+            text=f"  •  {mode_str}",
+            font=("Segoe UI", 8),
+            bg=BG_ROW,
+            fg=TEXT_SUB,
+        ).pack(side="left")
+
+        if checking:
+            status_txt = t("Đang kiểm tra bản cập nhật trên GitHub...", "Checking GitHub Releases for updates...")
+            status_fg = TEXT_GOLD
+        elif has_upd:
+            rel_title = info.release_name or info.latest_version
+            status_txt = t(
+                f"✦ Có bản cập nhật mới: {info.latest_version} — {rel_title}",
+                f"✦ New update available: {info.latest_version} — {rel_title}",
+            )
+            status_fg = TEXT_GOLD
+        elif ust.get("checked_once") and not err:
+            status_txt = t(
+                f"✓ Bạn đang dùng phiên bản mới nhất (v{updater.APP_VERSION}).",
+                f"✓ You are up to date (v{updater.APP_VERSION}).",
+            )
+            status_fg = "#A5D6A7"
+        else:
+            status_txt = t(
+                "Bấm «Kiểm tra cập nhật» để xem có phiên bản mới trên GitHub Releases không.",
+                "Click «Check for Updates» to check GitHub Releases.",
+            )
+            status_fg = TEXT_SUB
+
+        tk.Label(
+            card,
+            text=status_txt,
+            font=("Segoe UI", 8, "bold" if has_upd else "normal"),
+            bg=BG_ROW,
+            fg=status_fg,
+            justify="left",
+            anchor="w",
+            wraplength=500,
+        ).pack(anchor="w", fill="x", pady=(4, 0))
+
+        if has_upd and info.release_notes:
+            notes_preview = "\n".join(info.release_notes.splitlines()[:4]).strip()
+            if len(notes_preview) > 260:
+                notes_preview = notes_preview[:257] + "..."
+            tk.Label(
+                card,
+                text=notes_preview,
+                font=("Segoe UI", 8),
+                bg=BG_ROW_ALT,
+                fg=TEXT_SUB,
+                justify="left",
+                anchor="w",
+                padx=8,
+                pady=6,
+                wraplength=490,
+            ).pack(fill="x", pady=(6, 0))
+
+        if downloading:
+            prog_wrap = tk.Frame(card, bg=BG_ROW)
+            prog_wrap.pack(fill="x", pady=(8, 0))
+            track = tk.Frame(prog_wrap, bg=OFF_BG, height=8)
+            track.pack(fill="x")
+            track.pack_propagate(False)
+            bar = tk.Frame(track, bg=ACCENT)
+            bar.place(relx=0.0, rely=0.0, relheight=1.0, relwidth=0.05)
+            prog_lbl = tk.Label(
+                prog_wrap,
+                text=t("Đang chuẩn bị cập nhật...", "Preparing update..."),
+                font=("Segoe UI", 8),
+                bg=BG_ROW,
+                fg=TEXT_GOLD,
+                anchor="w",
+            )
+            prog_lbl.pack(anchor="w", pady=(3, 0))
+            self._update_ui_refs = {"prog_lbl": prog_lbl, "prog_bar": bar}
+
+        if err:
+            tk.Label(
+                card,
+                text=t(f"Lỗi: {err}", f"Error: {err}"),
+                font=("Segoe UI", 8),
+                bg=BG_ROW,
+                fg="#FF8A80",
+                justify="left",
+                anchor="w",
+                wraplength=500,
+            ).pack(anchor="w", fill="x", pady=(4, 0))
+
+        btn_row = tk.Frame(card, bg=BG_ROW)
+        btn_row.pack(fill="x", pady=(8, 0))
+
+        if downloading:
+            tk.Button(
+                btn_row,
+                text=t("✕ Hủy cập nhật", "✕ Cancel Update"),
+                font=("Segoe UI", 8, "bold"),
+                bg=BG_BTN,
+                fg=TEXT_MAIN,
+                activebackground="#7A223B",
+                activeforeground="#FFFFFF",
+                relief="flat",
+                bd=0,
+                padx=10,
+                pady=4,
+                cursor="hand2",
+                command=lambda: (self._play_ui_click(), app.cancel_app_update()),
+            ).pack(side="left")
+        else:
+            tk.Button(
+                btn_row,
+                text=t("🔄 Kiểm tra cập nhật", "🔄 Check for Updates"),
+                font=("Segoe UI", 8, "bold"),
+                bg=OFF_BG if checking else BG_BTN,
+                fg=OFF_FG if checking else TEXT_MAIN,
+                activebackground=ACCENT,
+                activeforeground="#FFFFFF",
+                relief="flat",
+                bd=0,
+                padx=10,
+                pady=4,
+                cursor="hand2",
+                state="disabled" if checking else "normal",
+                command=lambda: (self._play_ui_click(), app.check_updates_async(silent=False)),
+            ).pack(side="left", padx=(0, 6))
+
+            if has_upd:
+                can_auto = (updater.is_frozen_exe() and bool(info.exe_download_url)) or updater.can_git_update(app.user_dir)
+                upd_lbl = (
+                    t("⬆ Cập nhật & Khởi động lại", "⬆ Update & Restart")
+                    if can_auto
+                    else t("🌐 Mở trang tải bản mới", "🌐 Open Download Page")
+                )
+                tk.Button(
+                    btn_row,
+                    text=upd_lbl,
+                    font=("Segoe UI", 8, "bold"),
+                    bg=ACCENT,
+                    fg="#FFFFFF",
+                    activebackground=ACCENT_HOVER,
+                    activeforeground="#FFFFFF",
+                    relief="flat",
+                    bd=0,
+                    padx=12,
+                    pady=4,
+                    cursor="hand2",
+                    command=lambda: (self._play_ui_click(important=True), app.start_app_update_async()),
+                ).pack(side="left", padx=(0, 6))
+
+            rel_url = info.html_url if isinstance(info, updater.UpdateInfo) else updater.RELEASES_PAGE_URL
+            tk.Button(
+                btn_row,
+                text=t("🌐 GitHub Releases", "🌐 GitHub Releases"),
+                font=("Segoe UI", 8),
+                bg=BG_BTN,
+                fg=TEXT_SUB,
+                activebackground=BG_BTN_HOVER,
+                activeforeground=TEXT_MAIN,
+                relief="flat",
+                bd=0,
+                padx=10,
+                pady=4,
+                cursor="hand2",
+                command=lambda u=rel_url: (self._play_ui_click(), updater.open_releases_page(u)),
+            ).pack(side="right")
+
+        self._refresh_progress_widgets()
 
     def close(self) -> None:
         if self.closed:

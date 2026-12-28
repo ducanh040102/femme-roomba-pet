@@ -153,7 +153,14 @@ The app works out of the box without any extra downloads (with built-in SFX). If
 | **`audio-bgm.zip`** | 31 Gothic-Bar background music tracks (`audio/bgm/`) | ~67.6 MB |
 | **`audio-voice.zip`** | 709 character voice lines (`audio/voice/`) | ~240.0 MB |
 
-**How to install:** Extract the downloaded `.zip` file(s) directly into the app's root folder (next to `run_roomba.bat` so the files land inside `audio/`), then restart the pet.
+**How to install:**
+- **In-app one-click install (recommended):** Open **Settings → Audio & Music → Audio Resource Packs** and click **⬇ Install** (or **⬇ Install All**). The app downloads, extracts, and reloads audio live.
+- **Manual install:** Extract the downloaded `.zip` file(s) directly into the app's root folder (next to `FemmeSouleRoomba.exe` or `run_roomba.bat` so the files land inside `audio/`), then restart the pet.
+
+### 🔄 Auto-Updates
+
+- Checks GitHub Releases automatically on startup (configurable in **Settings → System → Software Updates**).
+- Supports 1-click **Update & Restart** for both `.exe` builds and Git source checkouts.
 
 ---
 

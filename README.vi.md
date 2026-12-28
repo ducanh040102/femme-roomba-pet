@@ -153,7 +153,14 @@
 | **`audio-bgm.zip`** | 31 bản nhạc nền Gothic Bar (`audio/bgm/`) | ~67.6 MB |
 | **`audio-voice.zip`** | 709 câu lồng tiếng nhân vật (`audio/voice/`) | ~240.0 MB |
 
-**Cách cài:** Giải nén trực tiếp file `.zip` đã tải vào thư mục gốc của app (cùng chỗ với `run_roomba.bat` để các file nằm trong thư mục `audio/`), rồi mở lại pet.
+**Cách cài:**
+- **Cài tự động ngay trong app (khuyên dùng):** Mở **Cài đặt → Âm thanh & Nhạc → Gói tài nguyên âm thanh** rồi bấm **⬇ Tải & Cài** (hoặc **⬇ Tải tất cả**). App tự tải, giải nén và nạp âm thanh ngay lập tức.
+- **Cài thủ công:** Giải nén trực tiếp file `.zip` vào thư mục gốc của app (cùng chỗ với `FemmeSouleRoomba.exe` hoặc `run_roomba.bat` để các file nằm trong thư mục `audio/`), rồi mở lại pet.
+
+### 🔄 Tự động cập nhật
+
+- App tự kiểm tra bản phát hành mới trên GitHub Releases khi khởi động (có thể bật/tắt trong **Cài đặt → Hệ thống → Cập nhật phần mềm**).
+- Hỗ trợ bấm **Cập nhật & Khởi động lại** trực tiếp cho cả bản `.exe` lẫn bản chạy source từ Git.
 
 ---
 
