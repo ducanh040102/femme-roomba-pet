@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from collections import OrderedDict, deque
 import datetime
+import gc
 import glob
 import json
 import math
@@ -19,7 +20,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox
 from typing import Dict, List, Set, Tuple
 
-from PIL import Image, ImageOps, ImageSequence, ImageTk
+from PIL import Image, ImageChops, ImageOps, ImageSequence, ImageTk
 
 import audio_meter
 import coin_toss
@@ -58,7 +59,8 @@ IDLE_RANGES = {
 CW_NEXT = {"bottom": "left", "left": "top", "top": "right", "right": "bottom"}
 CCW_NEXT = {"bottom": "right", "right": "top", "top": "left", "left": "bottom"}
 
-MAX_CACHED_CLIPS = 14
+MAX_CACHED_CLIPS = 3
+MAX_CLIP_CACHE_BYTES = 18 * 1024 * 1024
 MAX_CLONES = 25
 CONFIG_NAME = "config.json"
 
@@ -163,7 +165,10 @@ def prepare_tk_frame(
     scale = target_height / h
     new_w = max(1, int(round(w * scale)))
     new_h = max(1, int(round(target_height)))
-    resized = rgba.resize((new_w, new_h), Image.Resampling.LANCZOS)
+    if w == new_w and h == new_h:
+        resized = rgba
+    else:
+        resized = rgba.resize((new_w, new_h), Image.Resampling.LANCZOS)
     if remove_bg:
         resized = strip_corner_background(resized)
     if crop_bottom_ratio > 0.0:
@@ -173,40 +178,51 @@ def prepare_tk_frame(
     oriented = orient_rgba(resized, edge, flipped, rotate_to_edge)
     ow, oh = oriented.size
 
-    out = Image.new("RGB", (ow, oh), CHROMA_RGB)
-    src_px = oriented.load()
-    out_px = out.load()
-    for y in range(oh):
-        for x in range(ow):
-            r, g, b, a = src_px[x, y]
-            if a < 128:
-                out_px[x, y] = CHROMA_RGB
-            elif (r, g, b) == CHROMA_RGB:
-                out_px[x, y] = (1, 2, 4)
-            else:
-                out_px[x, y] = (r, g, b)
-    return ImageTk.PhotoImage(out)
+    alpha = oriented.getchannel("A")
+    mask = alpha.point(lambda a: 255 if a >= 128 else 0, mode="1")
+    rgb = oriented.convert("RGB")
+    chroma_img = Image.new("RGB", (ow, oh), CHROMA_RGB)
+    diff = ImageChops.difference(rgb, chroma_img)
+    r_d, g_d, b_d = diff.split()
+    max_diff = ImageChops.lighter(r_d, ImageChops.lighter(g_d, b_d))
+    eq_mask = max_diff.point(lambda v: 255 if v == 0 else 0, mode="1")
+    if eq_mask.getbbox() is not None:
+        rgb.paste((1, 2, 4), mask=eq_mask)
+    chroma_img.paste(rgb, mask=mask)
+    return ImageTk.PhotoImage(chroma_img)
 
 
 def load_animation_frames(
-    path: str, strip_blank_edges: bool = False
+    path: str,
+    strip_blank_edges: bool = False,
+    max_height: int | None = None,
 ) -> Tuple[List[Image.Image], List[int]]:
-    """Extract composited RGBA frames and per-frame durations (ms) from GIF/WebP/PNG."""
+    """Extract composited RGBA frames and per-frame durations (ms) from GIF/WebP/PNG.
+
+    When max_height is provided, frames taller than max_height are downscaled
+    immediately during decode so full-resolution bitmaps are never retained in RAM.
+    """
     raw_frames: List[Image.Image] = []
     durations: List[int] = []
+
+    def _fit_height(im: Image.Image) -> Image.Image:
+        if max_height is not None and max_height > 0 and im.height > max_height:
+            new_w = max(1, int(round(im.width * (max_height / im.height))))
+            return im.resize((new_w, max_height), Image.Resampling.LANCZOS)
+        return im
 
     with Image.open(path) as img:
         base_duration = img.info.get("duration", 60) or 60
         is_animated = getattr(img, "is_animated", False)
 
         if not is_animated:
-            raw_frames.append(img.convert("RGBA"))
+            raw_frames.append(_fit_height(img.convert("RGBA")))
             durations.append(100)
         elif img.format == "WEBP":
             for frame in ImageSequence.Iterator(img):
                 dur = int(frame.info.get("duration", base_duration) or base_duration)
                 dur = max(20, min(dur, 2000))
-                raw_frames.append(frame.convert("RGBA"))
+                raw_frames.append(_fit_height(frame.convert("RGBA")))
                 durations.append(dur)
         else:
             canvas = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -214,9 +230,10 @@ def load_animation_frames(
                 dur = int(frame.info.get("duration", base_duration) or base_duration)
                 dur = max(20, min(dur, 2000))
                 rgba = frame.convert("RGBA")
-                canvas = Image.alpha_composite(canvas.copy(), rgba)
+                canvas = Image.alpha_composite(canvas, rgba)
                 disposal = getattr(frame, "disposal_method", img.info.get("disposal", 0))
-                raw_frames.append(canvas.copy())
+                fitted = _fit_height(canvas)
+                raw_frames.append(canvas.copy() if fitted is canvas else fitted)
                 durations.append(dur)
                 if disposal == 2:
                     canvas = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -885,6 +902,7 @@ class PetActor:
             self.last_idle_id = entry["id"]
             self.reaction_loops_left = 3 if total_ms < 700 else (2 if total_ms < 1500 else 1)
 
+        prev_clip = self.active_clip
         self.reaction_mode = mode
         self.active_clip = clip
         self.reaction_frame_idx = 0
@@ -896,6 +914,8 @@ class PetActor:
         self.hover_leave_ticks = 0
 
         self.render_current_frame()
+        if prev_clip is not None and prev_clip is not clip:
+            self.app.on_clip_released(prev_clip)
         self._realign_to_anchor()
         self.hover_box = (
             min(orig_box[0], self.x - 10),
@@ -906,6 +926,7 @@ class PetActor:
         return True
 
     def exit_reaction(self) -> None:
+        prev_clip = self.active_clip
         self.reaction_mode = None
         self.active_clip = None
         self.reaction_frame_idx = 0
@@ -916,6 +937,8 @@ class PetActor:
         self.hover_leave_ticks = 0
         self._schedule_next_idle()
         self.render_current_frame()
+        if prev_clip is not None:
+            self.app.on_clip_released(prev_clip)
         if self.app.moving:
             self._realign_to_anchor()
         else:
@@ -1008,7 +1031,7 @@ class PetActor:
         if not self.app.paused:
             if self.reaction_mode is not None and self.active_clip is not None:
                 durs = self.active_clip["durations"]
-                n = len(self.active_clip["raw_frames"])
+                n = self.active_clip.get("frame_count", len(durs))
                 if n > 0:
                     if self.reaction_mode in ("click", "idle", "corner"):
                         if self.reaction_holding:
@@ -3244,29 +3267,84 @@ class TaskbarRoombaApp:
         bags[key] = bag
         return by_id[chosen_id]
 
+    def _clip_memory_bytes(self, clip: Dict) -> int:
+        single = int(clip.get("single_edge_bytes", 0))
+        edges = len(clip.get("tk_cache", {}))
+        raw_mult = 1 if clip.get("raw_frames") else 0
+        return single * max(1, edges + raw_mult)
+
+    def _evict_clip_cache(self, force_gc: bool = False) -> None:
+        in_use = {
+            id(a.active_clip) for a in self.all_actors() if a.active_clip is not None
+        }
+        evicted = False
+        while True:
+            total_bytes = sum(
+                self._clip_memory_bytes(c) for c in self.clip_cache.values()
+            )
+            over_count = len(self.clip_cache) > MAX_CACHED_CLIPS
+            over_bytes = total_bytes > MAX_CLIP_CACHE_BYTES
+            if not over_count and not over_bytes:
+                break
+            victim_id = None
+            for cid, c in self.clip_cache.items():
+                if id(c) not in in_use:
+                    victim_id = cid
+                    break
+            if victim_id is None:
+                break
+            victim = self.clip_cache.pop(victim_id)
+            victim["raw_frames"] = None
+            victim["tk_cache"].clear()
+            evicted = True
+        if evicted or force_gc:
+            gc.collect()
+
+    def on_clip_released(self, clip: Dict) -> None:
+        in_use = {
+            id(a.active_clip) for a in self.all_actors() if a.active_clip is not None
+        }
+        if id(clip) in in_use:
+            return
+        cid = clip.get("id")
+        if self._clip_memory_bytes(clip) > MAX_CLIP_CACHE_BYTES:
+            if cid in self.clip_cache and self.clip_cache[cid] is clip:
+                self.clip_cache.pop(cid, None)
+            clip["raw_frames"] = None
+            clip["tk_cache"].clear()
+            gc.collect()
+        else:
+            self._evict_clip_cache()
+
     def get_or_load_clip(self, entry: Dict) -> Dict | None:
         cid = entry["id"]
         cached = self.clip_cache.get(cid)
         if cached is not None:
             self.clip_cache.move_to_end(cid)
             return cached
+        ch = max(48, int(round(self.target_height * entry["height_mult"])))
         try:
-            raw_frames, durs = load_animation_frames(entry["path"], strip_blank_edges=True)
+            raw_frames, durs = load_animation_frames(
+                entry["path"], strip_blank_edges=True, max_height=ch
+            )
         except Exception:
             return None
         custom_durs = entry.get("durations")
         if isinstance(custom_durs, list) and len(custom_durs) == len(raw_frames):
             durs = [max(20, min(int(d), 2000)) for d in custom_durs]
+        single_bytes = sum(fr.width * fr.height * 4 for fr in raw_frames)
         clip = {
             "id": cid,
+            "path": entry["path"],
             "raw_frames": raw_frames,
+            "frame_count": len(raw_frames),
             "durations": durs,
             "height_mult": entry["height_mult"],
+            "single_edge_bytes": single_bytes,
             "tk_cache": {},
         }
         self.clip_cache[cid] = clip
-        while len(self.clip_cache) > MAX_CACHED_CLIPS:
-            self.clip_cache.popitem(last=False)
+        self._evict_clip_cache()
         return clip
 
     def get_main_frames(self, edge: str, flipped: bool, peek: bool = False) -> List[ImageTk.PhotoImage]:
@@ -3292,6 +3370,14 @@ class TaskbarRoombaApp:
         frames = clip["tk_cache"].get(edge)
         if frames is None:
             ch = max(48, int(round(self.target_height * clip["height_mult"])))
+            raw_frames = clip.get("raw_frames")
+            if raw_frames is None:
+                try:
+                    raw_frames, _ = load_animation_frames(
+                        clip["path"], strip_blank_edges=True, max_height=ch
+                    )
+                except Exception:
+                    return []
             frames = [
                 prepare_tk_frame(
                     fr,
@@ -3301,16 +3387,26 @@ class TaskbarRoombaApp:
                     flipped=False,
                     rotate_to_edge=self.rotate_to_edge,
                 )
-                for fr in clip["raw_frames"]
+                for fr in raw_frames
             ]
             clip["tk_cache"][edge] = frames
+            # Drop intermediate PIL RGBA frames immediately; Tk PhotoImage holds the rendered pixels
+            clip["raw_frames"] = None
+            self._evict_clip_cache()
         return frames
 
     def clear_frame_caches(self) -> None:
         self.main_cache.clear()
         self.darling_main_cache.clear()
         for clip in self.clip_cache.values():
+            clip["raw_frames"] = None
             clip["tk_cache"].clear()
+        self.clip_cache.clear()
+        for actor in self.all_actors():
+            if actor.active_clip is not None:
+                actor.active_clip["raw_frames"] = None
+                actor.active_clip["tk_cache"].clear()
+        gc.collect()
 
     def build_menu(self) -> None:
         # Keep shared Tk variables initialized for SettingsWindow & config sync
